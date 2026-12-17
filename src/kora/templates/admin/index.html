@@ -1,0 +1,4 @@
+{% extends "admin/index.html" %}
+{% comment %}Django hides the sidebar on the index; Kora keeps it.{% endcomment %}
+
+{% block nav-sidebar %}{% if kora %}{% include "kora/sidebar.html" %}{% else %}{{ block.super }}{% endif %}{% endblock %}

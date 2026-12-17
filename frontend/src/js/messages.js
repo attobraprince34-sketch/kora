@@ -1,0 +1,29 @@
+/*
+ * Django messages displayed as toasts: announced politely to screen readers,
+ * dismissible, success messages auto-hidden after a delay (never errors).
+ */
+const AUTO_HIDE_MS = 6000;
+
+function closeButton(item, label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "kora-toast-close";
+  button.setAttribute("aria-label", label);
+  button.textContent = "×";
+  button.addEventListener("click", () => item.remove());
+  return button;
+}
+
+export function initMessages() {
+  const list = document.querySelector("ul.messagelist");
+  if (!list) return;
+  list.setAttribute("role", "status");
+  list.setAttribute("aria-live", "polite");
+  const label = document.documentElement.lang?.startsWith("fr") ? "Fermer" : "Close";
+  for (const item of list.querySelectorAll("li")) {
+    item.append(closeButton(item, label));
+    if (item.classList.contains("success")) {
+      window.setTimeout(() => item.remove(), AUTO_HIDE_MS);
+    }
+  }
+}

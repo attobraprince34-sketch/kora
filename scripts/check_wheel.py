@@ -9,7 +9,19 @@ import sys
 import zipfile
 from pathlib import Path
 
-REQUIRED = {"kora/__init__.py", "kora/apps.py", "kora/py.typed", "kora/conf.py"}
+REQUIRED = {
+    "kora/__init__.py",
+    "kora/apps.py",
+    "kora/py.typed",
+    "kora/conf.py",
+    "kora/templates/admin/base.html",
+    "kora/templates/kora/sidebar.html",
+    "kora/static/kora/kora.css",
+    "kora/static/kora/kora.js",
+    "kora/static/kora/kora-theme.js",
+    "kora/static/kora/fonts/inter-latin-wght-normal.woff2",
+    "kora/static/kora/fonts/OFL.txt",
+}
 FORBIDDEN_PREFIXES = ("tests/", "frontend/", "example_project/", "docs/")
 
 

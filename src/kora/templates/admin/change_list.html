@@ -1,0 +1,8 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block pagination %}{{ block.super }}{% if kora and cl.paginator.is_estimated %}
+<p class="kora-estimate">
+  <span class="kora-badge" title="{% translate 'Estimated from database statistics: filter the list to get an exact count.' %}">≈ {% translate 'estimated' %}</span>
+</p>
+{% endif %}{% endblock %}

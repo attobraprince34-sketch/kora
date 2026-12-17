@@ -1,0 +1,22 @@
+/*
+ * Kora stylesheet, compiled by Tailwind v4 (imports, nesting, minification).
+ * No Preflight: Django's admin CSS stays in place and Kora restyles it through
+ * design tokens mapped onto Django's own CSS variables, plus targeted rules.
+ * Utilities are generated only for classes used in Kora's templates. They are
+ * prefixed ("kora:flex") so that they can never collide with Django's own class
+ * names (.collapse, .hidden, .inline...), and !important so that they win over
+ * Django's unlayered admin CSS (ADR 0004).
+ */
+@import "tailwindcss/theme.css" layer(theme) prefix(kora);
+@import "tailwindcss/utilities.css" layer(utilities) important prefix(kora);
+@source "../../../src/kora/templates";
+
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./layout.css";
+@import "./sidebar.css";
+@import "./components.css";
+@import "./changelist.css";
+@import "./forms.css";
+@import "./login.css";
+@import "./motion.css";

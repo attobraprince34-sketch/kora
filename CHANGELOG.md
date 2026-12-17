@@ -30,3 +30,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - `fk_autocomplete` feature: foreign keys to large tables use an autocomplete or a
   raw id input; Kora's `/admin/kora/fk-search/` endpoint serves admins without
   `search_fields`, with Django's permission model.
+- Theme: top bar, collapsible sidebar (filter, mobile off-canvas), dark mode
+  through Django's own toggle, Inter font, toasts, restyled change lists, forms and
+  login page; `KORA` `brand`, `logo` and `accent` settings (contrasting text
+  colour computed for WCAG AA). Compatible with a strict CSP (no inline script or
+  style, `csp_nonce` honoured on Django 6+). Other `AdminSite`s stay stock.
+- "≈ estimated" badge on change lists paginated with a row estimate.
+- `assets` nox session / CI job: the committed build must match the sources.

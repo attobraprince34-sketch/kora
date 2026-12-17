@@ -1,0 +1,63 @@
+/* Change forms: airy fieldsets as cards, aligned labels, sticky submit row. */
+body.kora fieldset.module {
+  padding: 0;
+}
+
+body.kora .form-row {
+  padding: var(--kora-space-3) var(--kora-space-4);
+  border-bottom: 1px solid var(--kora-border);
+}
+
+body.kora fieldset .form-row:last-child {
+  border-bottom: 0;
+}
+
+body.kora .aligned label {
+  color: var(--kora-text);
+  font-weight: 500;
+}
+
+body.kora .help,
+body.kora .help p,
+body.kora div.help {
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+}
+
+body.kora .errornote,
+body.kora ul.errorlist li {
+  border-radius: var(--kora-radius-sm);
+  color: var(--kora-danger);
+}
+
+body.kora .errornote {
+  padding: var(--kora-space-3) var(--kora-space-4);
+  border: 1px solid var(--kora-danger);
+  background: var(--kora-danger-soft);
+}
+
+body.kora .submit-row {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kora-space-2);
+  margin: var(--kora-space-4) 0 0;
+  padding: var(--kora-space-3) var(--kora-space-4);
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+  box-shadow: var(--kora-shadow);
+}
+
+body.kora .submit-row a.deletelink {
+  height: 36px;
+  border-radius: var(--kora-radius-sm);
+  line-height: 36px;
+}
+
+body.kora .inline-group .tabular td,
+body.kora .inline-group .tabular th {
+  padding: var(--kora-space-2) var(--kora-space-3);
+}

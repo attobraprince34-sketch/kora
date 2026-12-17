@@ -1,0 +1,180 @@
+/* Change lists: card table, sticky headers, row hover, filters as a side panel. */
+body.kora #changelist {
+  display: flex;
+  gap: var(--kora-space-5);
+  align-items: flex-start;
+}
+
+body.kora #changelist .changelist-form-container {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.kora #changelist #toolbar {
+  margin: 0 0 var(--kora-space-3);
+  padding: var(--kora-space-3);
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+}
+
+body.kora #changelist .actions {
+  padding: var(--kora-space-2) 0;
+  background: none;
+  border: 0;
+}
+
+body.kora #changelist .results {
+  overflow: auto;
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+  box-shadow: var(--kora-shadow);
+}
+
+@media (min-width: 1024px) {
+  body.kora #changelist .results {
+    max-height: calc(100dvh - var(--kora-topbar-h) - 220px);
+  }
+}
+
+body.kora #result_list {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora #result_list thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0;
+  border-bottom: 1px solid var(--kora-border);
+  background: var(--kora-surface-2);
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+body.kora #result_list thead th .text a,
+body.kora #result_list thead th .text span {
+  padding: 10px var(--kora-space-3);
+}
+
+body.kora #result_list td,
+body.kora #result_list tbody th {
+  padding: 10px var(--kora-space-3);
+  border-bottom: 1px solid var(--kora-border);
+  vertical-align: middle;
+}
+
+body.kora #result_list tbody tr:last-child td,
+body.kora #result_list tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+body.kora #result_list tbody tr:hover td,
+body.kora #result_list tbody tr:hover th {
+  background: var(--kora-surface-2);
+}
+
+body.kora #result_list tbody tr.selected td,
+body.kora #result_list tbody tr.selected th {
+  background: var(--kora-accent-soft);
+}
+
+/* Filters panel */
+body.kora #changelist-filter {
+  position: sticky;
+  top: calc(var(--kora-topbar-h) + var(--kora-space-4));
+  flex: 0 0 240px;
+  order: 1;
+  margin: 0;
+  padding: var(--kora-space-3);
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+}
+
+body.kora #changelist-filter h2 {
+  margin: 0 0 var(--kora-space-2);
+  padding: 0;
+  border: 0;
+  color: var(--kora-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+body.kora #changelist-filter h3 {
+  margin: var(--kora-space-3) 0 var(--kora-space-1);
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.kora #changelist-filter li.selected a {
+  color: var(--kora-accent-text);
+  font-weight: 600;
+}
+
+/* Pagination */
+body.kora .paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kora-space-1);
+  margin: var(--kora-space-3) 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kora-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora .paginator ul {
+  display: flex;
+  gap: var(--kora-space-1);
+  margin: 0;
+  padding: 0;
+}
+
+body.kora .paginator a,
+body.kora .paginator .this-page {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: var(--kora-radius-sm);
+}
+
+body.kora .paginator a:link,
+body.kora .paginator a:visited {
+  background: var(--kora-surface);
+  color: var(--kora-text);
+  border: 1px solid var(--kora-border);
+}
+
+body.kora .paginator .this-page {
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
+}
+
+body.kora .kora-estimate {
+  margin: var(--kora-space-2) 0 0;
+}
+
+@media (max-width: 1023px) {
+  body.kora #changelist {
+    flex-direction: column;
+  }
+
+  body.kora #changelist-filter {
+    position: static;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

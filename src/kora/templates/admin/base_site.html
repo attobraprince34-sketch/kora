@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+{% comment %}
+  Recursive extends of Django's base_site.html: only the branding changes, and only
+  on Kora-enabled pages. A project's own base_site.html still wins.
+{% endcomment %}
+{% load i18n %}
+
+{% block branding %}{% if kora %}
+<a class="kora-brand" href="{% url 'admin:index' %}">
+  {% if kora.logo_url %}<img class="kora-brand__logo" src="{{ kora.logo_url }}" alt="">{% else %}<span class="kora-brand__mark" aria-hidden="true">{{ kora.brand|first|upper }}</span>{% endif %}
+  <span class="kora-brand__name">{{ kora.brand }}</span>
+</a>
+{% else %}{{ block.super }}{% endif %}{% endblock %}

@@ -1,0 +1,38 @@
+{% load i18n %}
+<aside id="kora-sidebar" class="kora-sidebar" aria-label="{% translate 'Sidebar' %}">
+  <div class="kora-sidebar__filter">
+    <input type="search" class="kora-input kora-sidebar__search" data-kora-sidebar-filter
+           placeholder="{% translate 'Filter…' %}" aria-label="{% translate 'Filter navigation items' %}">
+  </div>
+  <nav class="kora-sidebar__nav" aria-label="{% translate 'Applications' %}">
+    {% url 'admin:index' as index_url %}
+    <a class="kora-sidebar__home" href="{{ index_url }}"{% if request.path == index_url %} aria-current="page"{% endif %}>
+      <span class="kora-sidebar__badge" aria-hidden="true">⌂</span>
+      <span class="kora-sidebar__label">{% translate 'Home' %}</span>
+    </a>
+    {% for app in available_apps %}
+    <details class="kora-sidebar__app" open data-kora-sidebar-app>
+      <summary class="kora-sidebar__app-title">
+        <span class="kora-sidebar__badge" aria-hidden="true">{{ app.name|first|upper }}</span>
+        <span class="kora-sidebar__label">{{ app.name }}</span>
+      </summary>
+      <a class="kora-sidebar__app-link" href="{{ app.app_url }}" title="{{ app.name }}">
+        <span class="kora-sidebar__badge" aria-hidden="true">{{ app.name|first|upper }}</span>
+        <span class="visually-hidden">{{ app.name }}</span>
+      </a>
+      <ul class="kora-sidebar__models">
+        {% for model in app.models %}
+        <li data-kora-sidebar-item>
+          {% if model.admin_url %}
+          <a class="kora-sidebar__link" href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>{{ model.name }}</a>
+          {% else %}
+          <span class="kora-sidebar__link is-disabled">{{ model.name }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </nav>
+</aside>
+<div class="kora-sidebar-backdrop" data-kora-sidebar-close hidden></div>

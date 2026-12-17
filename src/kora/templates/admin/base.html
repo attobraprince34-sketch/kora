@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% comment %}
+  Kora shell. Recursive extends: the parent is Django's own admin/base.html.
+  Every block falls back to Django's markup when the page is not rendered by a
+  Kora-enabled admin site (no "kora" key in the context). No inline script or style.
+{% endcomment %}
+{% load i18n static %}
+
+{% block bodyclass %}{{ block.super }}{% if kora %} kora{% endif %}{% endblock %}
+
+{% block blockbots %}{{ block.super }}{% if kora %}
+<meta name="kora-accent" content="{{ kora.accent }}">
+<meta name="kora-accent-fg" content="{{ kora.accent_fg }}">
+<script src="{% static 'kora/kora-theme.js' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
+<link rel="stylesheet" href="{% static 'kora/kora.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
+<script src="{% static 'kora/kora.js' %}" defer{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
+{% endif %}{% endblock %}
+
+{% block header %}{% if kora %}
+<header id="header" class="kora-topbar">
+  {% if has_permission %}
+  <button type="button" class="kora-icon-button kora-topbar__menu" data-kora-sidebar-toggle
+          aria-controls="kora-sidebar" aria-expanded="true" aria-label="{% translate 'Toggle navigation' %}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  </button>
+  {% endif %}
+  <div id="branding" class="kora-topbar__branding">{% block branding %}{% endblock %}</div>
+  <div class="kora-topbar__actions">
+    {% include "admin/color_theme_toggle.html" %}
+    {% block usertools %}{% if has_permission %}
+    <details id="user-tools" class="kora-user-menu">
+      <summary class="kora-user-menu__summary">
+        <span class="kora-avatar" aria-hidden="true">{% firstof user.get_short_name user.get_username as display_name %}{{ display_name|first|upper }}</span>
+        <span class="kora-user-menu__name">{% block welcome-msg %}{% firstof user.get_short_name user.get_username %}{% endblock %}</span>
+      </summary>
+      <div class="kora-user-menu__panel">
+        {% block userlinks %}
+          {% if site_url %}<a href="{{ site_url }}">{% translate 'View site' %}</a>{% endif %}
+          {% if user.is_active and user.is_staff %}
+            {% url 'django-admindocs-docroot' as docsroot %}
+            {% if docsroot %}<a href="{{ docsroot }}">{% translate 'Documentation' %}</a>{% endif %}
+          {% endif %}
+          {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate 'Change password' %}</a>{% endif %}
+          <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+            {% csrf_token %}
+            <button type="submit">{% translate 'Log out' %}</button>
+          </form>
+        {% endblock %}
+      </div>
+    </details>
+    {% endif %}{% endblock %}
+  </div>
+  {% block nav-global %}{% endblock %}
+</header>
+{% else %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block nav-sidebar %}{% if kora %}{% include "kora/sidebar.html" %}{% else %}{{ block.super }}{% endif %}{% endblock %}

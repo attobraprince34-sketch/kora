@@ -1,0 +1,177 @@
+/* Page shell: top bar, sidebar and content laid out on a grid over Django's markup. */
+body.kora {
+  background: var(--kora-bg);
+  color: var(--kora-text);
+  font-family: var(--kora-font);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+body.kora #container {
+  display: grid;
+  grid-template-columns: var(--kora-sidebar-w) minmax(0, 1fr);
+  grid-template-rows: var(--kora-topbar-h) auto 1fr;
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+body.kora #container:not(:has(.kora-sidebar)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.kora #main {
+  display: contents;
+}
+
+/* Top bar */
+body.kora .kora-topbar {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-3);
+  height: var(--kora-topbar-h);
+  padding: 0 var(--kora-space-4);
+  background: var(--kora-surface);
+  border-bottom: 1px solid var(--kora-border);
+  color: var(--kora-text);
+}
+
+body.kora .kora-topbar__branding {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+body.kora .kora-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-2);
+  margin-inline-start: auto;
+}
+
+body.kora .kora-brand,
+body.kora #site-name,
+body.kora #site-name a {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-2);
+  margin: 0;
+  color: var(--kora-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.kora .kora-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--kora-radius-sm);
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-brand__logo {
+  height: 28px;
+  width: auto;
+}
+
+/* Breadcrumbs (Django's markup differs between versions: div or ol) */
+body.kora #container > nav {
+  grid-column: -2;
+  padding: var(--kora-space-4) var(--kora-space-6) 0;
+}
+
+body.kora .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kora-space-1);
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+body.kora .breadcrumbs li {
+  display: inline;
+  list-style: none;
+}
+
+body.kora ol.breadcrumbs li + li::before {
+  content: "/";
+  margin-inline: var(--kora-space-1);
+  color: var(--kora-border-strong);
+}
+
+body.kora .breadcrumbs a {
+  color: var(--kora-muted);
+}
+
+body.kora .breadcrumbs a:hover,
+body.kora .breadcrumbs a:focus-visible {
+  color: var(--kora-text);
+}
+
+/* Content */
+body.kora #content-start {
+  grid-column: -2;
+  min-width: 0;
+  padding: var(--kora-space-4) var(--kora-space-6) var(--kora-space-6);
+}
+
+body.kora #content {
+  padding: 0;
+}
+
+body.kora #content h1 {
+  margin: 0 0 var(--kora-space-4);
+  color: var(--kora-text);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+body.kora #content h2 {
+  color: var(--kora-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+body.kora #footer {
+  padding: 0;
+}
+
+body.kora a:focus-visible,
+body.kora button:focus-visible,
+body.kora summary:focus-visible,
+body.kora input:focus-visible,
+body.kora select:focus-visible,
+body.kora textarea:focus-visible {
+  outline: 2px solid var(--kora-accent);
+  outline-offset: 2px;
+}
+
+/* Popups (related objects windows) have no shell. */
+body.kora.popup #container {
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  body.kora #container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.kora #container > nav,
+  body.kora #content-start {
+    grid-column: 1;
+    padding-inline: var(--kora-space-4);
+  }
+}

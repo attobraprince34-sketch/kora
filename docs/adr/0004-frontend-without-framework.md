@@ -18,12 +18,23 @@ charts.
 * CSS: Tailwind v4 (CLI, maintainers only) for Kora partials + a hand-written layer
   restyling Django's own admin markup through design tokens (CSS custom properties).
   Tailwind's Preflight is **not** applied globally (it would fight Django's CSS).
-* esbuild bundles and minifies to `src/kora/static/kora/` (`kora.js`, `kora.css`,
-  `fonts/`). Output file names are stable; cache busting is left to
+  Only Tailwind's `theme` and `utilities` layers are imported, both with
+  `prefix(kora)`, and utilities are `important`: an unprefixed utility such as
+  `.collapse` would collide with Django's own class names (the collapsible
+  fieldsets), and `!important` lets a utility win over Django's id selectors.
+* Most of the stylesheet is hand-written CSS (`frontend/src/css/*.css`): tokens
+  mapped onto Django's own CSS variables (`--primary`, `--body-bg`, …) so that
+  Django's pages, and third-party apps using those variables, follow the theme.
+* Font: Inter variable, latin subset only (~48 KB woff2), shipped with its OFL
+  licence; no other font files.
+* `frontend/build.mjs` runs the Tailwind CLI, esbuild (IIFE bundles `kora.js`, deferred,
+  and `kora-theme.js`, blocking) and copies the font into `src/kora/static/kora/`. Output file names are stable; cache busting is left to
   `ManifestStaticFilesStorage` in projects that use it.
 * Built artefacts are **committed** (so installing from Git works and Python
-  contributors need no Node). CI rebuilds and fails if the result differs from the
-  committed files, and fails if the budget is exceeded.
+  contributors need no Node). The `assets` nox session (CI job of the same name) runs
+  `npm ci` + the build and fails if the result differs from the committed files; the
+  budget is asserted by `tests/unit/test_assets.py` in every test session. Versions
+  of the Node tools are pinned exactly in `frontend/package.json` and its lockfile.
 * Django's bundled select2/jQuery (already shipped by Django for autocomplete) is
   reused only where Django already loads it; Kora's own code never depends on it.
 

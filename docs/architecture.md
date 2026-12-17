@@ -18,7 +18,7 @@ dashboard **without the developer changing any code** beyond adding `"kora"` to
 | Never override a customisation | A feature only touches a method/attribute that the developer's class hierarchy has **not** defined (checked by MRO comparison against `django.contrib.admin.ModelAdmin`). |
 | No global monkey-patching | Augmentation creates **subclasses** of registered admin classes (ADR 0001). The only instance-level wrapping is on the `admin.site` *instance* (`get_urls`, `each_context`), see ADR 0002. |
 | Zero runtime dependency except Django | Front-end assets are pre-built and shipped in the wheel (ADR 0004). |
-| Strict CSP | No inline `<script>`/`style=""` in Kora templates; data passed with `json_script`; accent colour served via a generated stylesheet (ADR 0005). |
+| Strict CSP | No inline `<script>`/`style=""` in Kora templates; data passed with `json_script`; accent colour passed with `<meta>` tags and applied through the CSSOM (ADR 0005). |
 | One place knows Django versions | `kora/compat.py` (ADR 0007). |
 
 ## 3. Layers
@@ -213,7 +213,16 @@ immediately; `dashboard.js` fetches each widget from
 Vanilla ES modules bundled by esbuild, Tailwind v4 for Kora's own partials plus a
 hand-written layer that restyles Django's admin DOM, uPlot for charts. Built
 artefacts committed in `src/kora/static/kora/` and shipped in the wheel. Budget
-< 200 KB (JS + CSS, uncompressed, fonts excluded) enforced in CI. See ADR 0004 and 0005.
+< 200 KB (JS + CSS, uncompressed, fonts excluded) enforced by the test suite; the
+`assets` nox session checks that the committed build matches the sources. See ADR
+0004 and 0005.
+
+Theme context: `kora/ui.py` builds the `kora` template context (brand, logo URL,
+accent and its WCAG-compliant foreground, version) from `KoraSettings`. Front-end
+modules (`frontend/src/js/`): `theme.js` (blocking, applies the accent and the
+persisted sidebar state before first paint), `sidebar.js` (collapse, off-canvas on
+mobile, filter), `messages.js` (dismissible toasts). Motion is disabled under
+`prefers-reduced-motion`.
 
 ## 11. Failure isolation summary
 
@@ -224,4 +233,4 @@ artefacts committed in `src/kora/static/kora/` and shipped in the wheel. Budget
 | Augmentation | exception for a model/feature | original admin kept / feature dropped |
 | Counting | catalog query fails | real `count()` |
 | Widget endpoint | query error | JSON `{"error": ...}` → error state in the card; page still renders |
-| Template context | `kora` key missing (other AdminSite) | templates render `{{ block.super }}`, i.e. stock Django |
+| Template context | `kora` key missing (other AdminSite, or `build_ui_context` failed and was logged) | templates render `{{ block.super }}`, i.e. stock Django |

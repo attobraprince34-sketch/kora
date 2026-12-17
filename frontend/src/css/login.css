@@ -1,0 +1,77 @@
+/* Login page: centred card. */
+body.kora.login {
+  background: var(--kora-bg);
+}
+
+body.kora.login #container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(400px, calc(100vw - 32px));
+  min-height: 100dvh;
+  margin: 0 auto;
+  border: 0;
+  background: none;
+}
+
+body.kora.login .kora-topbar {
+  position: static;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
+  padding: 0 0 var(--kora-space-4);
+  border: 0;
+  background: none;
+}
+
+body.kora.login .kora-topbar__actions {
+  margin: 0;
+}
+
+body.kora.login #content-start {
+  width: 100%;
+  padding: var(--kora-space-6);
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+  box-shadow: var(--kora-shadow);
+  box-sizing: border-box;
+}
+
+body.kora.login #content {
+  padding: 0;
+}
+
+body.kora.login .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kora-space-1);
+  padding: 0 0 var(--kora-space-3);
+  border: 0;
+}
+
+body.kora.login .form-row label {
+  padding: 0;
+  font-weight: 500;
+}
+
+body.kora.login .form-row input {
+  width: 100%;
+}
+
+body.kora.login .submit-row {
+  position: static;
+  margin: var(--kora-space-2) 0 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+
+body.kora.login .submit-row input {
+  width: 100%;
+  border-color: var(--kora-accent);
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
+}

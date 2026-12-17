@@ -1,0 +1,132 @@
+/*
+ * Design tokens. --kora-accent and --kora-accent-fg are set from settings.KORA
+ * by kora-theme.js (CSSOM, CSP-safe); the values below are the defaults.
+ * Light theme: :root and data-theme="light". Dark theme: data-theme="dark", or
+ * the system preference when the theme is "auto" (Django's own convention).
+ */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --kora-bg: #f6f6f8;
+  --kora-surface: #ffffff;
+  --kora-surface-2: #f2f2f5;
+  --kora-border: #e3e3e8;
+  --kora-border-strong: #c9c9d1;
+  --kora-text: #18181b;
+  --kora-muted: #55555f;
+  --kora-success: #15803d;
+  --kora-danger: #b91c1c;
+  --kora-warning: #92400e;
+  --kora-accent-text: color-mix(in oklab, var(--kora-accent) 72%, black);
+  --kora-shadow: 0 1px 2px rgb(24 24 27 / 0.06), 0 1px 1px rgb(24 24 27 / 0.04);
+  --kora-shadow-overlay: 0 12px 32px rgb(24 24 27 / 0.14);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --kora-bg: #0c0c10;
+  --kora-surface: #15151c;
+  --kora-surface-2: #1c1c25;
+  --kora-border: #2a2a35;
+  --kora-border-strong: #3d3d4a;
+  --kora-text: #ededf0;
+  --kora-muted: #a5a5b2;
+  --kora-success: #4ade80;
+  --kora-danger: #f87171;
+  --kora-warning: #fbbf24;
+  --kora-accent-text: color-mix(in oklab, var(--kora-accent) 55%, white);
+  --kora-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --kora-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --kora-bg: #0c0c10;
+    --kora-surface: #15151c;
+    --kora-surface-2: #1c1c25;
+    --kora-border: #2a2a35;
+    --kora-border-strong: #3d3d4a;
+    --kora-text: #ededf0;
+    --kora-muted: #a5a5b2;
+    --kora-success: #4ade80;
+    --kora-danger: #f87171;
+    --kora-warning: #fbbf24;
+    --kora-accent-text: color-mix(in oklab, var(--kora-accent) 55%, white);
+    --kora-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    --kora-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Theme-independent tokens, and Django's admin variables mapped onto Kora's. */
+:root,
+html[data-theme] {
+  --kora-accent: #4f46e5;
+  --kora-accent-fg: #ffffff;
+  --kora-accent-hover: color-mix(in oklab, var(--kora-accent) 88%, black);
+  --kora-accent-soft: color-mix(in oklab, var(--kora-accent) 14%, transparent);
+  --kora-success-soft: color-mix(in oklab, var(--kora-success) 14%, transparent);
+  --kora-danger-soft: color-mix(in oklab, var(--kora-danger) 14%, transparent);
+  --kora-warning-soft: color-mix(in oklab, var(--kora-warning) 16%, transparent);
+  --kora-radius: 12px;
+  --kora-radius-sm: 8px;
+  --kora-space-1: 4px;
+  --kora-space-2: 8px;
+  --kora-space-3: 12px;
+  --kora-space-4: 16px;
+  --kora-space-5: 24px;
+  --kora-space-6: 32px;
+  --kora-topbar-h: 56px;
+  --kora-sidebar-w: 260px;
+  --kora-transition: 150ms ease;
+  --kora-font: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --kora-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --primary: var(--kora-accent);
+  --secondary: var(--kora-accent);
+  --accent: var(--kora-accent-text);
+  --primary-fg: var(--kora-accent-fg);
+  --body-fg: var(--kora-text);
+  --body-bg: var(--kora-surface);
+  --body-quiet-color: var(--kora-muted);
+  --body-medium-color: var(--kora-muted);
+  --body-loud-color: var(--kora-text);
+  --header-color: var(--kora-muted);
+  --header-branding-color: var(--kora-text);
+  --header-bg: var(--kora-surface);
+  --header-link-color: var(--kora-text);
+  --breadcrumbs-fg: var(--kora-muted);
+  --breadcrumbs-link-fg: var(--kora-accent-text);
+  --breadcrumbs-bg: transparent;
+  --link-fg: var(--kora-accent-text);
+  --link-hover-color: var(--kora-text);
+  --link-selected-fg: var(--kora-accent-text);
+  --hairline-color: var(--kora-border);
+  --border-color: var(--kora-border);
+  --error-fg: var(--kora-danger);
+  --message-success-bg: var(--kora-success-soft);
+  --message-warning-bg: var(--kora-warning-soft);
+  --message-error-bg: var(--kora-danger-soft);
+  --darkened-bg: var(--kora-surface-2);
+  --selected-bg: var(--kora-surface-2);
+  --selected-row: var(--kora-accent-soft);
+  --button-fg: var(--kora-accent-fg);
+  --button-bg: var(--kora-accent);
+  --button-hover-bg: var(--kora-accent-hover);
+  --default-button-bg: var(--kora-accent);
+  --default-button-hover-bg: var(--kora-accent-hover);
+  --close-button-bg: #52525b;
+  --close-button-hover-bg: #3f3f46;
+  --delete-button-bg: #b91c1c;
+  --delete-button-hover-bg: #991b1b;
+  --object-tools-fg: var(--kora-text);
+  --object-tools-bg: var(--kora-surface-2);
+  --object-tools-hover-bg: var(--kora-border);
+  --font-family-primary: var(--kora-font);
+  --font-family-monospace: var(--kora-font-mono);
+}
+
+html.kora-sidebar-collapsed {
+  --kora-sidebar-w: 72px;
+}

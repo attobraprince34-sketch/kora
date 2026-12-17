@@ -70,6 +70,18 @@ def typecheck(session: nox.Session) -> None:
     session.run("mypy")
 
 
+@nox.session(python=False)
+def assets(session: nox.Session) -> None:
+    """Rebuild the front-end and fail if the committed assets are stale (needs Node.js)."""
+    session.run("npm", "ci", "--prefix", "frontend", external=True)
+    session.run("npm", "run", "build", "--prefix", "frontend", external=True)
+    status = session.run(
+        "git", "status", "--porcelain", "--", "src/kora/static", external=True, silent=True
+    )
+    if status:
+        session.error(f"Committed assets differ from a fresh build:\n{status}")
+
+
 @nox.session(python="3.13")
 def build(session: nox.Session) -> None:
     """Build the sdist and wheel, check metadata and wheel contents."""

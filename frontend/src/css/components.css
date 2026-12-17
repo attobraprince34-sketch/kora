@@ -1,0 +1,316 @@
+/* Shared components: buttons, inputs, cards (modules), user menu, toasts, badges. */
+body.kora .kora-icon-button,
+body.kora .theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--kora-radius-sm);
+  background: transparent;
+  color: var(--kora-muted);
+  cursor: pointer;
+  transition: background var(--kora-transition), color var(--kora-transition);
+}
+
+body.kora .kora-icon-button:hover,
+body.kora .theme-toggle:hover {
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+}
+
+body.kora .theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Buttons */
+body.kora .button,
+body.kora input[type="submit"],
+body.kora input[type="button"],
+body.kora .submit-row input,
+body.kora a.button {
+  min-height: 36px;
+  padding: 0 var(--kora-space-4);
+  border: 1px solid var(--kora-border-strong);
+  border-radius: var(--kora-radius-sm);
+  background: var(--kora-surface);
+  color: var(--kora-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 34px;
+  cursor: pointer;
+  transition: background var(--kora-transition), border-color var(--kora-transition);
+}
+
+body.kora .button:hover,
+body.kora input[type="submit"]:hover,
+body.kora input[type="button"]:hover {
+  background: var(--kora-surface-2);
+}
+
+body.kora .button.default,
+body.kora input[type="submit"].default,
+body.kora .submit-row input.default {
+  border-color: var(--kora-accent);
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
+}
+
+body.kora .button.default:hover,
+body.kora input[type="submit"].default:hover {
+  background: var(--kora-accent-hover);
+}
+
+/* Inputs */
+body.kora .kora-input,
+body.kora input[type="text"],
+body.kora input[type="password"],
+body.kora input[type="email"],
+body.kora input[type="url"],
+body.kora input[type="number"],
+body.kora input[type="tel"],
+body.kora input[type="search"],
+body.kora textarea,
+body.kora select,
+body.kora .vTextField {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--kora-border-strong);
+  border-radius: var(--kora-radius-sm);
+  background: var(--kora-surface);
+  color: var(--kora-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+}
+
+body.kora textarea {
+  min-height: 96px;
+}
+
+body.kora input:focus,
+body.kora textarea:focus,
+body.kora select:focus {
+  border-color: var(--kora-accent);
+  outline: 2px solid var(--kora-accent-soft);
+  outline-offset: 0;
+}
+
+/* Cards */
+body.kora .module {
+  margin-bottom: var(--kora-space-5);
+  overflow: hidden;
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+  box-shadow: var(--kora-shadow);
+}
+
+body.kora .module h2,
+body.kora .module caption,
+body.kora .inline-group h2 {
+  padding: var(--kora-space-3) var(--kora-space-4);
+  border-bottom: 1px solid var(--kora-border);
+  background: var(--kora-surface);
+  color: var(--kora-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: start;
+  text-transform: none;
+}
+
+body.kora .module caption a {
+  color: var(--kora-text);
+}
+
+body.kora #content-related .module h2 {
+  background: var(--kora-surface-2);
+}
+
+/* App list on the index page */
+body.kora .app-list table {
+  width: 100%;
+}
+
+body.kora .app-list th,
+body.kora .app-list td {
+  padding: 10px var(--kora-space-4);
+  border-bottom: 1px solid var(--kora-border);
+}
+
+body.kora .app-list tr:last-child th,
+body.kora .app-list tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Object tools */
+body.kora .object-tools a,
+body.kora .object-tools a:link,
+body.kora .object-tools a:visited {
+  border-radius: var(--kora-radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.kora .object-tools a.addlink {
+  background-color: var(--kora-accent);
+  color: var(--kora-accent-fg);
+}
+
+/* User menu */
+body.kora .kora-user-menu {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  color: var(--kora-text);
+  font-size: 0.875rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body.kora .kora-user-menu__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-2);
+  padding: 4px 8px 4px 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+}
+
+body.kora .kora-user-menu__summary::-webkit-details-marker {
+  display: none;
+}
+
+body.kora .kora-user-menu__summary:hover {
+  background: var(--kora-surface-2);
+}
+
+body.kora .kora-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--kora-accent-soft);
+  color: var(--kora-accent-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.kora .kora-user-menu__panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: var(--kora-space-1);
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+  box-shadow: var(--kora-shadow-overlay);
+}
+
+body.kora .kora-user-menu__panel a,
+body.kora .kora-user-menu__panel button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--kora-radius-sm);
+  background: none;
+  color: var(--kora-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+body.kora .kora-user-menu__panel a:hover,
+body.kora .kora-user-menu__panel button:hover {
+  background: var(--kora-surface-2);
+}
+
+body.kora #logout-form {
+  margin: 0;
+}
+
+/* Messages as toasts */
+body.kora ul.messagelist {
+  position: fixed;
+  inset-inline-end: var(--kora-space-4);
+  top: calc(var(--kora-topbar-h) + var(--kora-space-3));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kora-space-2);
+  width: min(380px, calc(100vw - 2 * var(--kora-space-4)));
+  margin: 0;
+  padding: 0;
+}
+
+body.kora ul.messagelist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kora-space-2);
+  margin: 0;
+  padding: var(--kora-space-3) var(--kora-space-4);
+  border: 1px solid var(--kora-border);
+  border-inline-start: 4px solid var(--kora-success);
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+  background-image: none;
+  color: var(--kora-text);
+  box-shadow: var(--kora-shadow-overlay);
+  font-size: 0.875rem;
+}
+
+body.kora ul.messagelist li.warning {
+  border-inline-start-color: var(--kora-warning);
+}
+
+body.kora ul.messagelist li.error {
+  border-inline-start-color: var(--kora-danger);
+}
+
+body.kora .kora-toast-close {
+  margin-inline-start: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--kora-muted);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Badges */
+body.kora .kora-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--kora-accent-soft);
+  color: var(--kora-accent-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.kora .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

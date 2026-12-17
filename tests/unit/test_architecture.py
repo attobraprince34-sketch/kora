@@ -23,6 +23,7 @@ LAYERS: dict[str, int] = {
     "search": 3,
     "checks": 4,
     "views": 4,
+    "ui": 4,
     "urls": 5,
     "templatetags": 5,
     "bootstrap": 6,

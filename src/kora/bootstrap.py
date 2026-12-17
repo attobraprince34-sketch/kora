@@ -22,10 +22,12 @@ from kora.checks import (
     check_settings,
 )
 from kora.conf import get_settings
+from kora.ui import build_ui_context
 from kora.urls import kora_urlpatterns
 
 if TYPE_CHECKING:
     from django.contrib.admin import AdminSite
+    from django.http import HttpRequest
     from django.urls import URLPattern, URLResolver
 
     from kora.augment import AugmentResult
@@ -46,7 +48,11 @@ def ensure_augmented(site: AdminSite) -> tuple[AugmentResult, ...]:
 
 
 def install(site: AdminSite) -> None:
-    """Wrap ``site.get_urls``: augment admins first, then prepend Kora's routes.
+    """Install Kora's hooks on ``site``.
+
+    ``get_urls`` augments the registered admins and prepends Kora's routes;
+    ``each_context`` adds the ``kora`` theme context (templates render stock Django
+    without it).
 
     Only this site *instance* is touched; other admin sites keep stock behaviour.
     """
@@ -66,8 +72,19 @@ def install(site: AdminSite) -> None:
             kora_urls = []
         return [*kora_urls, *original_get_urls()]
 
+    original_each_context = site.each_context
+
+    def each_context(request: HttpRequest) -> dict[str, object]:
+        context: dict[str, object] = original_each_context(request)
+        try:
+            context["kora"] = build_ui_context(site, get_settings())
+        except Exception:
+            logger.exception("Kora could not build its theme context; stock admin rendering.")
+        return context
+
     # Instance attributes, as documented in ADR 0002: Django's classes stay untouched.
     setattr(site, "get_urls", get_urls)  # noqa: B010 - instance attribute, see above
+    setattr(site, "each_context", each_context)  # noqa: B010 - same
     setattr(site, _INSTALLED_FLAG, True)
 
 

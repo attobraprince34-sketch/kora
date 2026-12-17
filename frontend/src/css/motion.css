@@ -1,0 +1,10 @@
+/* Respect the user's motion preference: no transitions or animations. */
+@media (prefers-reduced-motion: reduce) {
+  body.kora *,
+  body.kora *::before,
+  body.kora *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
