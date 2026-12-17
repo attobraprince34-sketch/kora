@@ -15,3 +15,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Query-free model introspection (`kora.introspection`): reference date field,
   choices, booleans, numerics, foreign keys and searchable fields, with the
   `kora_date_field` override and the `kora.E002` system check.
+- Augmentation engine: every admin registered on `admin.site` is replaced by a
+  generated `Kora<Admin>` subclass, triggered on the first `get_urls()` call;
+  customisations are never overridden, failures keep the original admin, and an
+  augmentation that would add admin check errors is reverted.
+- `smart_list_display` feature: useful columns instead of the default `__str__`.
+- `select_related` feature: joins exactly the relations shown in change lists
+  (nullable FKs and `a__b` lookups included), removing N+1 queries.
+- Opt-outs: `kora_enabled = False`, `kora_disabled_features`,
+  `KORA["disabled_features"]`; system checks `kora.W004` and `kora.W005`.

@@ -13,7 +13,8 @@ from django.contrib import admin
 from django.core import checks
 
 from kora import compat
-from kora.conf import get_setting_issues
+from kora.augment.registry import default_registry
+from kora.conf import get_setting_issues, get_settings
 from kora.introspection.heuristics import date_override
 
 if TYPE_CHECKING:
@@ -66,6 +67,16 @@ def check_settings(
             messages.append(checks.Error(issue.message, obj="settings.KORA", id="kora.E001"))
         else:
             messages.append(checks.Warning(issue.message, obj="settings.KORA", id="kora.W003"))
+    unknown = sorted(get_settings().disabled_features - set(default_registry().keys))
+    if unknown:
+        messages.append(
+            checks.Warning(
+                f"KORA['disabled_features'] contains unknown features {unknown}.",
+                hint=f"Known features: {', '.join(default_registry().keys)}.",
+                obj="settings.KORA",
+                id="kora.W004",
+            )
+        )
     return messages
 
 
@@ -75,19 +86,44 @@ def model_admin_messages(
     """Validate the optional ``kora_*`` attributes of registered admins."""
     messages: list[checks.CheckMessage] = []
     for model, model_admin in registry.items():
-        name = getattr(model_admin, "kora_date_field", None)
-        if name is None:
-            continue
-        if not isinstance(name, str) or date_override(model._meta.concrete_fields, name) is None:
-            messages.append(
-                checks.Error(
-                    f"kora_date_field = {name!r} is not a date field of {model._meta.label}; "
-                    "Kora falls back to automatic detection.",
-                    obj=type(model_admin),
-                    id="kora.E002",
-                )
-            )
+        messages += _date_field_messages(model, type(model_admin))
+        messages += _disabled_features_messages(type(model_admin))
     return messages
+
+
+def _date_field_messages(model: type[Model], admin_class: type) -> list[checks.CheckMessage]:
+    name = getattr(admin_class, "kora_date_field", None)
+    if name is None:
+        return []
+    if isinstance(name, str) and date_override(model._meta.concrete_fields, name) is not None:
+        return []
+    return [
+        checks.Error(
+            f"kora_date_field = {name!r} is not a date field of {model._meta.label}; "
+            "Kora falls back to automatic detection.",
+            obj=admin_class,
+            id="kora.E002",
+        )
+    ]
+
+
+def _disabled_features_messages(admin_class: type) -> list[checks.CheckMessage]:
+    value = getattr(admin_class, "kora_disabled_features", ())
+    known = set(default_registry().keys)
+    valid = isinstance(value, (list, tuple, set, frozenset)) and all(
+        isinstance(item, str) and item in known for item in value
+    )
+    if valid:
+        return []
+    return [
+        checks.Warning(
+            f"kora_disabled_features = {value!r} must be a list of known feature keys; "
+            "it is ignored.",
+            hint=f"Known features: {', '.join(sorted(known))}.",
+            obj=admin_class,
+            id="kora.W005",
+        )
+    ]
 
 
 def check_model_admins(

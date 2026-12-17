@@ -117,24 +117,33 @@ any admin view can run, and after every `admin.py` was imported. See ADR 0002.
 
 ## 5. Augmentation engine (`augment/`)
 
-* `base.Feature` — abstract class: `key`, `applies(ctx)`, `mixin(ctx)`, `attrs(ctx)`.
-* `registry.FeatureRegistry` — ordered list; filters by `KORA["disabled_features"]`
-  and `admin.kora_disabled_features`; `admin.kora_enabled = False` skips the model.
-* `engine.AugmentationEngine` — builds subclasses, isolates failures per model *and*
-  per feature (a failing feature is dropped, the others still apply).
-* `features/*` — one file per feature:
+* `base.Feature` — abstract class: `key`, `applies(ctx)`, `mixin(ctx)`, `attrs(ctx)`;
+  `AugmentContext(model, admin_class, profile, settings, site)`.
+* `base.is_customised(cls, name)` — the first class of the MRO defining `name` wins;
+  customised unless that class is `ModelAdmin`/`BaseModelAdmin`. Kora's own classes
+  (marked `_kora_internal`) are skipped, so augmenting twice is stable.
+* `registry.FeatureRegistry` — ordered features; `default_registry()` lists them.
+  `KORA["disabled_features"]` and `ModelAdmin.kora_disabled_features` filter them;
+  `kora_enabled = False` skips the model entirely.
+* `engine.AugmentationEngine` — per admin: build the context, collect contributions
+  (a feature raising is logged and skipped), create
+  `Kora<Admin>(*mixins, Admin)`, run Django's admin checks on it (revert if it adds
+  errors), then swap the instance in the registry. Result statuses: `augmented`,
+  `unchanged`, `already_augmented`, `opted_out`, `failed`, `reverted`.
 
 | Feature | What it does | Never applies when |
 |---|---|---|
-| `select_related` | Adds the FKs shown in `list_display` to `list_select_related`. | `list_select_related` set, or `get_queryset` / `get_changelist` overridden. |
-| `smart_list_display` | Replaces the default `("__str__",)` by `__str__` + up to 4 introspected columns. | `list_display` set by the developer. |
-| `estimated_count` | Uses `EstimatedCountPaginator`; disables the extra unfiltered count (`show_full_result_count`). | `paginator`, `get_paginator` or `show_full_result_count` set by the developer. |
-| `fk_autocomplete` | Large FKs rendered as autocomplete (or raw id) widgets, decided lazily per request. | Field in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or `formfield_for_foreignkey` overridden. |
-| `csv_export` | Adds a streaming "Export CSV" action (view permission). | `actions = None`, or an action named `kora_export_csv` already exists. |
+| `smart_list_display` | Replaces Django's default `("__str__",)` by `__str__` + first FK, first choices field, first boolean, date field (max 4). | `list_display` / `get_list_display` customised, or nothing to add. |
+| `select_related` | `get_list_select_related()` returns the exact relation paths displayed in `list_display` (nullable FKs and `a__b` lookups included); falls back to Django's value on error. | Model has no FK, or `list_select_related`, `get_list_select_related`, `get_changelist`, `get_changelist_instance` customised. |
+| `estimated_count` (phase 4) | Uses `EstimatedCountPaginator`; disables the extra unfiltered count (`show_full_result_count`). | `paginator`, `get_paginator` or `show_full_result_count` customised. |
+| `fk_autocomplete` (phase 4) | Large FKs rendered as autocomplete (or raw id) widgets, decided lazily per request. | Field in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or `formfield_for_foreignkey` customised. |
+| `csv_export` (phase 7) | Adds a streaming "Export CSV" action (view permission). | `actions = None`, or an action named `kora_export_csv` already exists. |
 
-"Set by the developer" = the attribute/method is found in the `__dict__` of any class
-in the MRO **before** `django.contrib.admin.options.ModelAdmin` (or
-`BaseModelAdmin`). Implemented once in `augment/base.py` (`is_customised(cls, name)`).
+Why `select_related` is still useful on recent Django: up to 6.0 the change list
+calls `select_related()` without arguments when a FK is displayed, which skips
+nullable FKs (N+1) and joins every non-null FK recursively; 6.1 joins the FK
+columns of `list_display` but not lookups such as `order__customer__email`.
+Callables in `list_display` cannot be analysed and are left alone.
 
 ## 6. Introspection (`introspection/`)
 

@@ -29,7 +29,7 @@ KORA = {
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. |
-| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model. |
+| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related` (more in later phases). |
 
 Settings are read once and cached. Invalid values never raise at runtime: the
 default value is used and a system check reports the problem.
@@ -55,6 +55,8 @@ class OrderAdmin(admin.ModelAdmin):
 | `kora.W001` | Warning | `kora` is listed after `django.contrib.admin` in `INSTALLED_APPS`: Django's templates win over Kora's. |
 | `kora.W002` | Warning | `django.contrib.admin` is not installed: Kora has nothing to enhance. |
 | `kora.W003` | Warning | Unknown key in `KORA` (ignored). |
+| `kora.W004` | Warning | `KORA["disabled_features"]` names an unknown feature. |
+| `kora.W005` | Warning | A `ModelAdmin.kora_disabled_features` is not a list of known feature keys (ignored). |
 | `kora.E001` | Error | `KORA` is not a dict, or a value is invalid (the default is used). |
 | `kora.E002` | Error | A `ModelAdmin.kora_date_field` does not name a `DateField`/`DateTimeField` of its model (automatic detection is used). |
 

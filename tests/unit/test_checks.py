@@ -80,3 +80,25 @@ def test_invalid_kora_date_field(value: object) -> None:
 def test_model_admin_check_without_admin_app() -> None:
     with modify_settings(INSTALLED_APPS={"remove": ["django.contrib.admin"]}):
         assert check_model_admins() == []
+
+
+@override_settings(KORA={"disabled_features": ["select_related", "nope"]})
+def test_unknown_globally_disabled_feature() -> None:
+    messages = check_settings()
+    assert _ids(messages) == ["kora.W004"]
+    assert "nope" in messages[0].msg
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (["select_related"], []),
+        ((), []),
+        (["unknown"], ["kora.W005"]),
+        ("select_related", ["kora.W005"]),
+        ([3], ["kora.W005"]),
+    ],
+)
+def test_admin_disabled_features_check(value: object, expected: list[str]) -> None:
+    site = _site_with(type("OrderAdmin", (admin.ModelAdmin,), {"kora_disabled_features": value}))
+    assert _ids(model_admin_messages(compat.get_registry(site))) == expected

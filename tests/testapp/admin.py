@@ -2,7 +2,15 @@ from django.contrib import admin
 from django.db.models import QuerySet
 from django.http import HttpRequest
 
-from tests.testapp.models import Category, Customer, Order, OrderLine, Product, Shipment, Tag
+from tests.testapp.models import (
+    Category,
+    Customer,
+    Order,
+    OrderLine,
+    Product,
+    Shipment,
+    Tag,
+)
 
 
 @admin.register(Category)
@@ -36,6 +44,24 @@ class OrderAdmin(admin.ModelAdmin):
         return queryset.exclude(status=Order.Status.CANCELLED)
 
 
-admin.site.register(OrderLine)
-admin.site.register(Shipment)
-admin.site.register(Tag)
+@admin.register(Shipment)
+class ShipmentAdmin(admin.ModelAdmin):
+    """Displays a nullable FK: Django < 6.1 does not join it (N+1)."""
+
+    list_display = ("id", "order", "supplier", "shipped_on")
+
+
+@admin.register(Tag)
+class FragileTagAdmin(admin.ModelAdmin):
+    """Refuses to be subclassed: Kora must keep it as is and it must keep working."""
+
+    def __init_subclass__(cls, **kwargs: object) -> None:
+        message = "FragileTagAdmin cannot be subclassed"
+        raise TypeError(message)
+
+
+@admin.register(OrderLine)
+class OrderLineAdmin(admin.ModelAdmin):
+    """Explicit opt-out."""
+
+    kora_enabled = False

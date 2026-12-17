@@ -105,6 +105,7 @@ class Tag(models.Model):
     """No date field at all."""
 
     label = models.CharField(max_length=50, unique=True)
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
 
     def __str__(self) -> str:
         return self.label

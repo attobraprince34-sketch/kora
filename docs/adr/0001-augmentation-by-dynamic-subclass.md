@@ -32,9 +32,13 @@ instantiates it with `(model, site)` and stores it in place of the original.
   admin (or the subclass without that feature) is kept and the error is logged.
 * Registry access (`site._registry`, a private API) goes through
   `compat.get_registry()` / `compat.replace_registered_admin()`.
-* `__module__` and `__qualname__` of the subclass point to the original class so
-  that tracebacks and `repr` remain recognisable; the original class is exposed as
-  `Sub.kora_original_class`.
+* The subclass keeps the original `__module__` and is named `Kora<AdminName>`, so
+  tracebacks show both Kora's involvement and the original class; the original
+  class is exposed as `Sub.kora_original_class`, the applied feature keys as
+  `Sub.kora_features`.
+* Safety net: the candidate subclass is run through Django's admin system checks;
+  if it introduces a serious check message the original admin did not have, the
+  augmentation is dropped for that model (status `reverted`, logged).
 
 ## Consequences
 
