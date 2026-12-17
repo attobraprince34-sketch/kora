@@ -1,0 +1,207 @@
+# Architecture
+
+> Status: **draft (Phase 0)**, pending maintainer validation.
+> Decisions referenced here are recorded in [`docs/adr/`](adr/).
+
+## 1. Goal in one sentence
+
+Kora turns the *existing* `django.contrib.admin` default site into a modern, fast
+dashboard **without the developer changing any code** beyond adding `"kora"` to
+`INSTALLED_APPS` (before `django.contrib.admin`).
+
+## 2. Guiding constraints
+
+| Constraint | Consequence on the design |
+|---|---|
+| Zero config | Everything is derived from introspection; `settings.KORA` and `kora_*` attributes are optional overrides. |
+| Never break the admin | Every Kora entry point is wrapped in a fail-safe boundary: on exception, log to `logging.getLogger("kora")` and fall back to Django's behaviour. |
+| Never override a customisation | A feature only touches a method/attribute that the developer's class hierarchy has **not** defined (checked by MRO comparison against `django.contrib.admin.ModelAdmin`). |
+| No global monkey-patching | Augmentation creates **subclasses** of registered admin classes (ADR 0001). The only instance-level wrapping is on the `admin.site` *instance* (`get_urls`, `each_context`), see ADR 0002. |
+| Zero runtime dependency except Django | Front-end assets are pre-built and shipped in the wheel (ADR 0004). |
+| Strict CSP | No inline `<script>`/`style=""` in Kora templates; data passed with `json_script`; accent colour served via a generated stylesheet (ADR 0005). |
+| One place knows Django versions | `kora/compat.py` (ADR 0007). |
+
+## 3. Layers
+
+Dependencies point **downwards only**. This is enforced by a test that parses
+imports (an `import-linter`-style contract implemented with `ast`, so no extra
+dependency is needed).
+
+```mermaid
+flowchart TD
+    subgraph Web["Web layer"]
+        V[views.py / urls.py / templatetags]
+    end
+    subgraph Services["Service layer"]
+        D[dashboard/]
+        S[search/]
+        A[augment/ engine + features]
+    end
+    subgraph Foundation["Foundation layer"]
+        I[introspection/]
+        DB[db/ counting strategies]
+        P[paginator.py]
+        PERM[permissions.py]
+    end
+    subgraph Base["Base layer"]
+        C[conf.py]
+        X[compat.py]
+    end
+
+    V --> D & S & PERM
+    A --> I & DB & P
+    D --> I & DB & PERM
+    S --> I & PERM
+    P --> DB
+    I --> X
+    DB --> X
+    PERM --> X
+    D & S & A & I & DB --> C
+    BOOT[apps.py → bootstrap.py] --> A & V & C
+```
+
+ASCII fallback:
+
+```
+ apps.py ─► bootstrap.py ─► conf ─► augment ─► urls
+                                    │
+ views / urls / templatetags        │
+        │                           ▼
+        ├──► dashboard ──┐   introspection ◄──┐
+        ├──► search ─────┼──►  db (counting)  │
+        └──► permissions ┘      paginator ────┘
+                                    │
+                              compat / conf
+```
+
+### Rules
+
+1. `views.py` contains no business logic: parse/validate GET parameters
+   (whitelist), check permissions via `permissions.py`, call a service,
+   serialise the result.
+2. `introspection/` performs **no SQL**. `build_profile(model)` is pure and
+   memoised per model class.
+3. `db/` is the only package that issues vendor-specific SQL (catalog queries for
+   estimated counts). Table names go through `connection.ops.quote_name`, values
+   are always bound parameters.
+4. `compat.py` is the only module allowed to read `django.VERSION` or to touch
+   private Django APIs (`AdminSite._registry`, ChangeList internals…).
+
+## 4. Runtime lifecycle
+
+```
+Django startup
+ ├─ KoraConfig.ready()                       (kora is BEFORE admin in INSTALLED_APPS,
+ │   ├─ build KoraSettings (never raises)      so admin.autodiscover() has NOT run yet)
+ │   ├─ register system checks
+ │   └─ install hooks on the admin.site instance:
+ │        get_urls  → wrapped (prepends Kora routes + triggers augmentation)
+ │        each_context → wrapped (adds the "kora" context, marks pages as Kora-enabled)
+ ├─ AdminConfig.ready() → autodiscover()     (all admin.py modules register their admins)
+ └─ … other apps
+First URLconf load (first request, or `check --deploy`, or test client)
+ └─ admin.site.urls → wrapped get_urls()
+      └─ bootstrap.ensure_augmented(admin.site)   (idempotent, thread-safe)
+           for each (model, admin) in compat.get_registry(site):
+               ctx = AugmentContext(model, type(admin), profile, settings)
+               features = [f for f in registry.enabled() if f.applies(ctx)]
+               Sub = type(f"Kora{AdminCls.__name__}", (*mixins, AdminCls), attrs)
+               compat.replace_registered_admin(site, model, Sub(model, site))
+               (on any exception: keep the original admin, log at ERROR)
+```
+
+Why augmentation happens at URLconf load and not in `ready()`: `ready()` methods run
+in `INSTALLED_APPS` order, and `"kora"` must come first (template precedence), so at
+that point no `ModelAdmin` is registered yet. The URLconf is always loaded before
+any admin view can run, and after every `admin.py` was imported. See ADR 0002.
+
+## 5. Augmentation engine (`augment/`)
+
+* `base.Feature` — abstract class: `key`, `applies(ctx)`, `mixin(ctx)`, `attrs(ctx)`.
+* `registry.FeatureRegistry` — ordered list; filters by `KORA["disabled_features"]`
+  and `admin.kora_disabled_features`; `admin.kora_enabled = False` skips the model.
+* `engine.AugmentationEngine` — builds subclasses, isolates failures per model *and*
+  per feature (a failing feature is dropped, the others still apply).
+* `features/*` — one file per feature:
+
+| Feature | What it does | Never applies when |
+|---|---|---|
+| `select_related` | Adds the FKs shown in `list_display` to `list_select_related`. | `list_select_related` set, or `get_queryset` / `get_changelist` overridden. |
+| `smart_list_display` | Replaces the default `("__str__",)` by `__str__` + up to 4 introspected columns. | `list_display` set by the developer. |
+| `estimated_count` | Uses `EstimatedCountPaginator`; disables the extra unfiltered count (`show_full_result_count`). | `paginator`, `get_paginator` or `show_full_result_count` set by the developer. |
+| `fk_autocomplete` | Large FKs rendered as autocomplete (or raw id) widgets, decided lazily per request. | Field in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or `formfield_for_foreignkey` overridden. |
+| `csv_export` | Adds a streaming "Export CSV" action (view permission). | `actions = None`, or an action named `kora_export_csv` already exists. |
+
+"Set by the developer" = the attribute/method is found in the `__dict__` of any class
+in the MRO **before** `django.contrib.admin.options.ModelAdmin` (or
+`BaseModelAdmin`). Implemented once in `augment/base.py` (`is_customised(cls, name)`).
+
+## 6. Introspection (`introspection/`)
+
+`ModelProfile` (frozen dataclass):
+
+```
+model_label, verbose names
+date_field        : str | None    (+ reason: "override" | "auto_now_add" | "name" | "first")
+choice_fields     : tuple[str, ...]
+boolean_fields    : tuple[str, ...]
+numeric_fields    : tuple[str, ...]
+foreign_keys      : tuple[FKInfo, ...]   (name, related model label, nullable)
+searchable_fields : tuple[str, ...]      (CharField/EmailField/SlugField…, unique first)
+```
+
+Heuristics live in `heuristics.py` as small pure functions taking `Field` objects,
+each with a docstring stating the rule; one unit test per rule. Date field priority:
+`kora_date_field` > `auto_now_add=True` > known names (`created_at`, `created`,
+`date_joined`, `timestamp`, `date`) > first `DateTimeField` > first `DateField`.
+
+## 7. Database counting (`db/`)
+
+`CountStrategy` protocol: `estimate(model) -> int | None`. Selected from
+`connection.vendor` (per database alias). PostgreSQL reads `pg_class.reltuples`,
+MySQL/MariaDB reads `information_schema.TABLES.TABLE_ROWS`, everything else
+returns `None` (→ real count). `None` also when the catalog has no statistics
+(`reltuples < 0`, partitioned parent, view…). See ADR 0003.
+
+## 8. Dashboard (`dashboard/`)
+
+`builders` turn visible `ModelProfile`s into serialisable `WidgetSpec`s (KPI,
+time series, distribution, top-N, activity). The index page renders skeletons
+immediately; `dashboard.js` fetches each widget from
+`/admin/kora/widget/<widget_id>/?range=7|30|90`. Aggregations:
+
+* always run on `model_admin.get_queryset(request)` (respects row-level filtering);
+* cached with key `kora:<version>:<widget_id>:<range>:<scope>` where `scope` is
+  `"global"` unless `get_queryset` is customised, in which case it is the user id;
+* bounded: at most N models, date-range filters only on the detected date field.
+
+## 9. Security model
+
+* Every Kora view is registered through `admin_site.admin_view(...)` (staff login,
+  CSRF, `never_cache`).
+* `permissions.visible_model_admins(request)` is the **single** source of truth:
+  `has_module_permission` + `has_view_permission` per model. Dashboard, palette,
+  search and widget endpoints all go through it; widget ids encode a model label
+  that is re-checked on every request (an id is not a capability).
+* GET parameters are parsed with explicit whitelists (`range ∈ {7,30,90}`,
+  `q` length 2–100, `page` ≤ 20…). Result counts are capped.
+* No `mark_safe`/`|safe` on data; JSON passed with `json_script`; CSV cells
+  starting with `= + - @ \t \r` are prefixed with `'` (formula injection).
+
+## 10. Front-end
+
+Vanilla ES modules bundled by esbuild, Tailwind v4 for Kora's own partials plus a
+hand-written layer that restyles Django's admin DOM, uPlot for charts. Built
+artefacts committed in `src/kora/static/kora/` and shipped in the wheel. Budget
+< 200 KB (JS + CSS, uncompressed, fonts excluded) enforced in CI. See ADR 0004 and 0005.
+
+## 11. Failure isolation summary
+
+| Where | Failure | Fallback |
+|---|---|---|
+| Settings | invalid key/value | default value + system check warning/error |
+| Introspection | exception for one model | model gets an empty profile; Kora skips widgets for it |
+| Augmentation | exception for a model/feature | original admin kept / feature dropped |
+| Counting | catalog query fails | real `count()` |
+| Widget endpoint | query error | JSON `{"error": ...}` → error state in the card; page still renders |
+| Template context | `kora` key missing (other AdminSite) | templates render `{{ block.super }}`, i.e. stock Django |
