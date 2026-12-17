@@ -7,15 +7,16 @@ in Django is handled in one place.
 from __future__ import annotations
 
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Final
+from typing import TYPE_CHECKING, Any, Final, cast
 
 import django
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Callable, Mapping
 
     from django.contrib.admin import AdminSite, ModelAdmin
     from django.db.models import Model, QuerySet
+    from django.http import HttpRequest
 
 DJANGO_VERSION: Final[tuple[int, int]] = (django.VERSION[0], django.VERSION[1])
 
@@ -56,3 +57,36 @@ def queryset_is_unfiltered(queryset: QuerySet[Any]) -> bool:
         and query.group_by is None
         and query.combinator is None
     )
+
+
+# Admin actions. Django 6.1 adds ``action_location`` to ``get_actions`` and
+# ``get_action`` (and warns when an override lacks it); before, there is no
+# location and actions are plain tuples.
+ACTIONS_HAVE_LOCATION: Final = DJANGO_VERSION >= (6, 1)
+
+
+def default_action_location() -> object:
+    """Django's default location (the change list), or ``None`` before 6.1."""
+    if not ACTIONS_HAVE_LOCATION:
+        return None
+    from django.contrib.admin import ActionLocation  # noqa: PLC0415 - Django >= 6.1 only
+
+    return ActionLocation.CHANGE_LIST
+
+
+def parent_actions(parent: object, request: HttpRequest, location: object) -> dict[str, Any]:
+    """Call ``parent.get_actions`` (``parent`` is a ``super()`` proxy) for ``location``."""
+    get_actions: Callable[..., dict[str, Any]] = cast("Any", parent).get_actions
+    if location is None:
+        return get_actions(request)
+    return get_actions(request, action_location=location)
+
+
+def build_action(
+    model_admin: ModelAdmin[Any], func: Callable[..., Any], location: object
+) -> object | None:
+    """Return Django's representation of the action ``func`` for ``location``, or ``None``."""
+    get_action: Callable[..., object | None] = model_admin.get_action
+    if location is None:
+        return get_action(func)
+    return get_action(func, location)

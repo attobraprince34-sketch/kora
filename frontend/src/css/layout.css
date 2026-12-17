@@ -73,6 +73,7 @@ body.kora #site-name a {
 }
 
 body.kora .kora-brand__mark {
+  flex: none;
   display: grid;
   place-items: center;
   width: 28px;
@@ -84,8 +85,15 @@ body.kora .kora-brand__mark {
 }
 
 body.kora .kora-brand__logo {
+  flex: none;
   height: 28px;
   width: auto;
+}
+
+body.kora .kora-brand__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Breadcrumbs (Django's markup differs between versions: div or ol) */

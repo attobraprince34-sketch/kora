@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Any, Final
 
 from django.templatetags.static import static
+from django.urls import reverse
+from django.utils.translation import gettext
 
 from kora import __version__
 from kora.dashboard import dashboard_view
@@ -84,8 +86,48 @@ class LazyDashboard:
         return self._value
 
 
+def _palette_items(site: AdminSite, available_apps: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Navigation entries: home, then each model's list and add page the user may open."""
+    items = [{"label": gettext("Home"), "group": "", "url": reverse(f"{site.name}:index")}]
+    for app in available_apps:
+        for model in app.get("models", ()):
+            name = str(model.get("name", ""))
+            if model.get("admin_url"):
+                items.append({"label": name, "group": str(app["name"]), "url": model["admin_url"]})
+            if model.get("add_url"):
+                verbose = model["model"]._meta.verbose_name if "model" in model else name
+                items.append(
+                    {
+                        "label": gettext("Add %(model)s") % {"model": verbose},
+                        "group": str(app["name"]),
+                        "url": model["add_url"],
+                    }
+                )
+    return items
+
+
+def palette_context(site: AdminSite, available_apps: list[dict[str, Any]]) -> dict[str, object]:
+    """Build the command palette data, passed to ``palette.js`` with ``json_script``."""
+    return {
+        "searchUrl": reverse(f"{site.name}:kora_search"),
+        "items": _palette_items(site, available_apps),
+        "strings": {
+            "pages": gettext("Pages"),
+            "objects": gettext("Objects"),
+            "searching": gettext("Searching…"),
+            "noResults": gettext("No results."),
+            "truncated": gettext("Only the first results are shown: refine your search."),
+            "error": gettext("The search failed."),
+            "count": gettext("%(count)s results"),
+        },
+    }
+
+
 def build_ui_context(
-    site: AdminSite, settings: KoraSettings, request: HttpRequest | None = None
+    site: AdminSite,
+    settings: KoraSettings,
+    request: HttpRequest | None = None,
+    available_apps: list[dict[str, Any]] | None = None,
 ) -> dict[str, object]:
     """Values used by Kora's templates; their presence marks a page as Kora-enabled."""
     context: dict[str, object] = {
@@ -97,4 +139,6 @@ def build_ui_context(
     }
     if request is not None and settings.dashboard:
         context["dashboard"] = LazyDashboard(request, site, settings)
+    if settings.command_palette and available_apps:
+        context["palette"] = palette_context(site, available_apps)
     return context

@@ -77,7 +77,10 @@ def install(site: AdminSite) -> None:
     def each_context(request: HttpRequest) -> dict[str, object]:
         context: dict[str, object] = original_each_context(request)
         try:
-            context["kora"] = build_ui_context(site, get_settings(), request)
+            apps_list = context.get("available_apps")
+            context["kora"] = build_ui_context(
+                site, get_settings(), request, apps_list if isinstance(apps_list, list) else None
+            )
         except Exception:
             logger.exception("Kora could not build its theme context; stock admin rendering.")
         return context

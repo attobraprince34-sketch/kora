@@ -42,6 +42,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   can view, on the admins' `get_queryset`, cached globally or per user;
   `kora_dashboard` admin attribute, `kora.dashboard.invalidate()`, system checks
   `kora.E003` and `kora.E004`.
+- Command palette (`Ctrl+K` / `⌘K`, top bar button): every page the sidebar offers
+  and a global object search (`/admin/kora/search/`) over the visible admins that
+  declare `search_fields`, with their own `get_search_results` and `get_queryset`
+  and per-object view permission; results capped, accessible combobox.
+- `csv_export` feature: a streaming "Export selected … as CSV" action on every
+  change list, with the change list's columns, readable values and protection
+  against formula injection.
 
 ### Fixed
 

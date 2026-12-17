@@ -105,6 +105,7 @@ def test_default_registry_order() -> None:
         "select_related",
         "estimated_count",
         "fk_autocomplete",
+        "csv_export",
     )
 
 
@@ -114,6 +115,7 @@ def test_enabled_for_respects_settings_and_admin() -> None:
     assert [f.key for f in registry.enabled_for(_ctx(Plain, settings))] == [
         "smart_list_display",
         "estimated_count",
+        "csv_export",
     ]
 
     class OptOut(admin.ModelAdmin):
@@ -122,8 +124,9 @@ def test_enabled_for_respects_settings_and_admin() -> None:
     assert [f.key for f in registry.enabled_for(_ctx(OptOut))] == [
         "select_related",
         "fk_autocomplete",
+        "csv_export",
     ]
-    assert registry.enabled_for(_ctx(OptOut, settings)) == ()
+    assert [f.key for f in registry.enabled_for(_ctx(OptOut, settings))] == ["csv_export"]
 
 
 @pytest.mark.parametrize(

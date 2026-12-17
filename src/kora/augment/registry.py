@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from kora.augment.features.csv_export import CsvExportFeature
 from kora.augment.features.estimated_count import EstimatedCountFeature
 from kora.augment.features.fk_autocomplete import FkAutocompleteFeature
 from kora.augment.features.select_related import SelectRelatedFeature
@@ -57,5 +58,6 @@ def default_registry() -> FeatureRegistry:
             SelectRelatedFeature(),
             EstimatedCountFeature(),
             FkAutocompleteFeature(),
+            CsvExportFeature(),
         ]
     )

@@ -26,4 +26,9 @@ def kora_urlpatterns(site: AdminSite) -> list[URLPattern]:
             site.admin_view(partial(views.dashboard_widget, site=site)),
             name="kora_widget",
         ),
+        path(
+            "kora/search/",
+            site.admin_view(partial(views.global_search, site=site)),
+            name="kora_search",
+        ),
     ]

@@ -26,6 +26,13 @@
   {% endif %}
   <div id="branding" class="kora-topbar__branding">{% block branding %}{% endblock %}</div>
   <div class="kora-topbar__actions">
+    {% if kora.palette %}
+    <button type="button" class="kora-palette-trigger" data-kora-palette-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+      <span class="kora-palette-trigger__label">{% translate 'Search…' %}</span>
+      <kbd class="kora-palette-trigger__keys" data-kora-shortcut>Ctrl K</kbd>
+    </button>
+    {% endif %}
     {% include "admin/color_theme_toggle.html" %}
     {% block usertools %}{% if has_permission %}
     <details id="user-tools" class="kora-user-menu">
@@ -52,6 +59,7 @@
   </div>
   {% block nav-global %}{% endblock %}
 </header>
+{% if kora.palette %}{% include "kora/palette.html" %}{% endif %}
 {% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block nav-sidebar %}{% if kora %}{% include "kora/sidebar.html" %}{% else %}{{ block.super }}{% endif %}{% endblock %}

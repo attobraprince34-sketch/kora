@@ -1,0 +1,15 @@
+{% load i18n %}
+<dialog class="kora-palette" data-kora-palette aria-label="{% translate 'Command palette' %}">
+  <div class="kora-palette__search">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+    <input type="text" class="kora-palette__input" data-kora-palette-input
+           role="combobox" aria-expanded="true" aria-controls="kora-palette-list" aria-autocomplete="list"
+           autocomplete="off" spellcheck="false" maxlength="100"
+           placeholder="{% translate 'Go to a page or search objects…' %}"
+           aria-label="{% translate 'Go to a page or search objects' %}">
+    <kbd class="kora-palette__esc">Esc</kbd>
+  </div>
+  <ul id="kora-palette-list" class="kora-palette__list" role="listbox" aria-label="{% translate 'Results' %}" data-kora-palette-list></ul>
+  <p class="kora-palette__status" role="status" aria-live="polite" data-kora-palette-status></p>
+</dialog>
+{{ kora.palette|json_script:"kora-palette-data" }}

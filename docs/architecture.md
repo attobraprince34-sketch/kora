@@ -137,7 +137,7 @@ any admin view can run, and after every `admin.py` was imported. See ADR 0002.
 | `select_related` | `get_list_select_related()` returns the exact relation paths displayed in `list_display` (nullable FKs and `a__b` lookups included); falls back to Django's value on error. | Model has no FK, or `list_select_related`, `get_list_select_related`, `get_changelist`, `get_changelist_instance` customised. |
 | `estimated_count` | `EstimatedCountPaginator`; on tables whose estimate reaches the threshold, skips Django's extra unfiltered count. | `paginator` / `get_paginator` customised (the full-count part also when `show_full_result_count` is). |
 | `fk_autocomplete` | Per request, FKs to tables above the threshold get Django's autocomplete widget (related admin with `search_fields`), Kora's (without), or a raw id input (unregistered / not viewable). | Model has no FK; `formfield_for_foreignkey` customised; per field: in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or a `widget` passed explicitly. |
-| `csv_export` (phase 7) | Adds a streaming "Export CSV" action (view permission). | `actions = None`, or an action named `kora_export_csv` already exists. |
+| `csv_export` | Adds a streaming "Export as CSV" action with the change list's columns, for users with the view permission. | `get_actions` customised. At runtime: `actions = None`, popups, or an action named `kora_export_csv` already exists. |
 
 Why `select_related` is still useful on recent Django: up to 6.0 the change list
 calls `select_related()` without arguments when a FK is displayed, which skips
@@ -208,6 +208,18 @@ for the request and serves the id only if it is part of it. Aggregations:
   admin involved customises `get_queryset`, then the user;
 * are bounded: 4 KPIs, 4 series, 2 donuts, 1 top list, 10 activity entries,
   90-day periods filtered on the reference date.
+
+## 8b. Command palette and global search (`search/`)
+
+`ui.palette_context` turns the `available_apps` Django already computed for the
+page (module and model permissions applied) into navigation items, injected with
+`json_script`; `palette.js` filters them locally. Object search hits
+`/admin/kora/search/?q=` (only parameter, 2–100 characters): `search_objects`
+queries, in `label_lower` order, at most 10 visible admins that declare
+`search_fields`, through `get_search_results(request, get_queryset(request), q)`,
+5 rows per model and 20 in all, each row re-checked with
+`has_view_permission(request, obj)`. Each model runs in a savepoint; a failure is
+logged and skipped. See ADR 0009.
 
 ## 9. Security model
 

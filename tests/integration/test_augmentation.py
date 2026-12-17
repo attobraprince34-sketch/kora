@@ -58,7 +58,7 @@ def test_contrib_auth_admins_are_augmented(
     generated: Any = type(_registered(admin.site, model))
     assert issubclass(generated, original)
     assert generated.kora_original_class is original
-    assert generated.kora_features == ("estimated_count",)
+    assert generated.kora_features == ("estimated_count", "csv_export")
 
 
 def test_generated_subclass_identity() -> None:
@@ -83,7 +83,12 @@ def test_customised_list_display_is_kept_but_relations_are_joined() -> None:
     product_admin = _registered(admin.site, Product)
     generated: Any = type(product_admin)
     assert isinstance(product_admin, ProductAdmin)
-    assert generated.kora_features == ("select_related", "estimated_count", "fk_autocomplete")
+    assert generated.kora_features == (
+        "select_related",
+        "estimated_count",
+        "fk_autocomplete",
+        "csv_export",
+    )
     assert product_admin.list_display == ProductAdmin.list_display
 
 
@@ -134,7 +139,7 @@ def test_globally_disabled_feature() -> None:
     site = _site(Customer)
     settings = KoraSettings(disabled_features=frozenset({"smart_list_display"}))
     (result,) = _engine(settings).augment_site(site)
-    assert result.features == ("estimated_count",)
+    assert result.features == ("estimated_count", "csv_export")
     assert _registered(site, Customer).list_display == ("__str__",)
 
 
@@ -142,7 +147,12 @@ def test_admin_disabled_feature() -> None:
     admin_class = type("A", (admin.ModelAdmin,), {"kora_disabled_features": ["select_related"]})
     site = _site(Shipment, admin_class)
     (result,) = _engine().augment_site(site)
-    assert result.features == ("smart_list_display", "estimated_count", "fk_autocomplete")
+    assert result.features == (
+        "smart_list_display",
+        "estimated_count",
+        "fk_autocomplete",
+        "csv_export",
+    )
 
 
 def test_kora_date_field_is_used_by_features() -> None:

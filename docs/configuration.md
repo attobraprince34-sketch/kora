@@ -29,7 +29,7 @@ KORA = {
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. `0` disables the cache. |
-| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete` (`csv_export` in a later phase). |
+| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `csv_export`. |
 
 Settings are read once and cached. Invalid values never raise at runtime: the
 default value is used and a system check reports the problem.
@@ -87,5 +87,31 @@ filtering applies. Results are cached `dashboard_cache_ttl` seconds, shared by a
 users when the admins use Django's own `get_queryset`, per user otherwise. Call
 `kora.dashboard.invalidate()` to drop every cached result (after a bulk import, for
 instance).
+
+## Command palette
+
+`Ctrl+K` (`⌘K` on macOS) or the search button of the top bar opens the palette:
+
+* **Pages**: the admin home, each model list and its "Add" page, exactly as in the
+  sidebar (Django's own permissions);
+* **Objects**: from 2 characters, a search in every model the user can view whose
+  admin declares `search_fields`, using the admin's own `get_search_results` and
+  `get_queryset`. At most 10 models, 5 results per model and 20 in all. Admins
+  without `search_fields` are only reachable as pages.
+
+`"command_palette": False` removes the palette and its endpoint.
+
+## CSV export
+
+Every change list gets an "Export selected … as CSV" action for users with the
+view permission. The columns are those of the change list (`get_list_display`);
+choices are written as labels, booleans as Yes/No, dates in ISO 8601 (local time),
+HTML from display callables as plain text. Text cells starting with `= + - @`, a
+tab or a carriage return are prefixed with `'` so spreadsheets do not run them as
+formulas. Rows are streamed: memory stays flat on large selections.
+
+The action is not added when the admin sets `actions = None`, customises
+`get_actions`, already has an action named `kora_export_csv`, or disables the
+`csv_export` feature.
 
 Silence a check with Django's `SILENCED_SYSTEM_CHECKS`, e.g. `["kora.W003"]`.

@@ -12,7 +12,13 @@ from django.utils.translation import gettext
 
 from kora.conf import get_settings
 from kora.dashboard import DEFAULT_RANGE, RANGES, widget_payload
-from kora.search import FkSearchQuery, search_related
+from kora.search import MAX_TERM_LENGTH as MAX_SEARCH_LENGTH
+from kora.search import (
+    MIN_TERM_LENGTH,
+    FkSearchQuery,
+    search_objects,
+    search_related,
+)
 
 if TYPE_CHECKING:
     from django.contrib.admin import AdminSite
@@ -23,6 +29,7 @@ logger = logging.getLogger("kora")
 _IDENTIFIER: Final = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,99}")
 _WIDGET_ID: Final = re.compile(r"[a-z0-9_]{1,100}(?:\.[a-z0-9_]{1,100}){0,3}")
 _WIDGET_PARAMETERS: Final = frozenset({"range"})
+_SEARCH_PARAMETERS: Final = frozenset({"q"})
 MAX_TERM_LENGTH: Final = 100
 MAX_PAGE: Final = 100
 
@@ -85,3 +92,29 @@ def dashboard_widget(request: HttpRequest, widget_id: str, *, site: AdminSite) -
         logger.exception("Kora could not compute dashboard widget %s.", widget_id)
         return JsonResponse({"error": gettext("This widget could not be loaded.")}, status=500)
     return JsonResponse(payload)
+
+
+def _search_term(request: HttpRequest) -> str:
+    if set(request.GET) - _SEARCH_PARAMETERS:
+        message = "Unknown parameter."
+        raise BadRequest(message)
+    term = request.GET.get("q", "").strip()
+    if not MIN_TERM_LENGTH <= len(term) <= MAX_SEARCH_LENGTH:
+        message = "Invalid search term."
+        raise BadRequest(message)
+    return term
+
+
+def global_search(request: HttpRequest, *, site: AdminSite) -> JsonResponse:
+    """Search objects for the command palette (404 when the palette is disabled)."""
+    if not get_settings().command_palette:
+        raise Http404
+    result = search_objects(request, site, _search_term(request))
+    return JsonResponse(
+        {
+            "results": [
+                {"label": hit.label, "model": hit.model, "url": hit.url} for hit in result.hits
+            ],
+            "truncated": result.truncated,
+        }
+    )

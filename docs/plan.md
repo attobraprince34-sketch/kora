@@ -181,7 +181,7 @@ want me to push at the end of each phase or only commit locally?
 international audience. *Proposal:* code, docs, ADRs and README in English; French
 provided as a UI translation (F9). Phase-end summaries to you in French.
 
-**Q12 — Global search on admins without `search_fields`.** `get_search_results` returns the
+**Q12 — Global search on admins without `search_fields`. RESOLVED (phase 7): implemented as proposed.** `get_search_results` returns the
 whole queryset when `search_fields` is empty. *Proposal:* such models appear in the
 palette for navigation only, not in object search (FK search, ADR 0006, is the only
 place where Kora searches introspected fields).
