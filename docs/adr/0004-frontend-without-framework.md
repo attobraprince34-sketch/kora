@@ -13,8 +13,11 @@ charts.
 
 * Vanilla JavaScript ES modules, one entry `main.js` that initialises modules found
   via `data-kora-*` attributes. No React/Vue/jQuery/htmx.
-* Charts: **uPlot** (MIT, ~50 KB min), wrapped by `charts.js`; donuts drawn with
-  plain SVG (uPlot has no pie chart) to avoid a second library.
+* Charts: **uPlot** (MIT, ~50 KB min, pinned), wrapped by `charts.js`; donuts and
+  sparklines drawn with plain SVG (uPlot has no pie chart) to avoid a second
+  library. uPlot creates no `<style>` element and sets styles only through the
+  CSSOM, so it works under a strict CSP. Its licence ships in
+  `static/kora/licenses/` because the bundle strips legal comments.
 * CSS: Tailwind v4 (CLI, maintainers only) for Kora partials + a hand-written layer
   restyling Django's own admin markup through design tokens (CSS custom properties).
   Tailwind's Preflight is **not** applied globally (it would fight Django's CSS).

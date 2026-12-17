@@ -36,4 +36,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   colour computed for WCAG AA). Compatible with a strict CSP (no inline script or
   style, `csp_nonce` honoured on Django 6+). Other `AdminSite`s stay stock.
 - "≈ estimated" badge on change lists paginated with a row estimate.
+- Dashboard on the admin index: KPI cards (total, variation over 7/30/90 days,
+  sparkline, `kora_kpi_sum`), activity curve, donuts, top list, recent activity.
+  Widgets load lazily from `/admin/kora/widget/<id>/`, only for models the user
+  can view, on the admins' `get_queryset`, cached globally or per user;
+  `kora_dashboard` admin attribute, `kora.dashboard.invalidate()`, system checks
+  `kora.E003` and `kora.E004`.
+
+### Fixed
+
+- Theme: the top bar collapsed into a column below 1024px (Django's responsive
+  `#header` rules won), and the light/dark toggle icon was invisible.
 - `assets` nox session / CI job: the committed build must match the sources.

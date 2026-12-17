@@ -2,19 +2,27 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from typing import TYPE_CHECKING, Final
 
 from django.core.exceptions import BadRequest
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
+from django.utils.translation import gettext
 
+from kora.conf import get_settings
+from kora.dashboard import DEFAULT_RANGE, RANGES, widget_payload
 from kora.search import FkSearchQuery, search_related
 
 if TYPE_CHECKING:
     from django.contrib.admin import AdminSite
     from django.http import HttpRequest
 
+logger = logging.getLogger("kora")
+
 _IDENTIFIER: Final = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,99}")
+_WIDGET_ID: Final = re.compile(r"[a-z0-9_]{1,100}(?:\.[a-z0-9_]{1,100}){0,3}")
+_WIDGET_PARAMETERS: Final = frozenset({"range"})
 MAX_TERM_LENGTH: Final = 100
 MAX_PAGE: Final = 100
 
@@ -51,3 +59,29 @@ def fk_search(request: HttpRequest, *, site: AdminSite) -> JsonResponse:
             "pagination": {"more": result.more},
         }
     )
+
+
+def _widget_range(request: HttpRequest) -> int:
+    if set(request.GET) - _WIDGET_PARAMETERS:
+        message = "Unknown parameter."
+        raise BadRequest(message)
+    value = request.GET.get("range", str(DEFAULT_RANGE))
+    if not value.isdigit() or int(value) not in RANGES:
+        message = "Invalid range."
+        raise BadRequest(message)
+    return int(value)
+
+
+def dashboard_widget(request: HttpRequest, widget_id: str, *, site: AdminSite) -> JsonResponse:
+    """Serve the data of one dashboard widget (404 unless the user's dashboard has it)."""
+    if not _WIDGET_ID.fullmatch(widget_id):
+        raise Http404
+    days = _widget_range(request)
+    try:
+        payload = widget_payload(request, site, get_settings(), widget_id, days)
+    except Http404:
+        raise
+    except Exception:
+        logger.exception("Kora could not compute dashboard widget %s.", widget_id)
+        return JsonResponse({"error": gettext("This widget could not be loaded.")}, status=500)
+    return JsonResponse(payload)

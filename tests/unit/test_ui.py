@@ -1,9 +1,12 @@
+from typing import cast
+
 import pytest
 from django.contrib import admin
 from django.test import override_settings
 
 from kora import ui
 from kora.conf import DEFAULT_ACCENT, KoraSettings
+from kora.dashboard import DashboardView
 
 
 @pytest.mark.parametrize(
@@ -64,3 +67,37 @@ def test_missing_logo_in_manifest_is_ignored(
     context = ui.build_ui_context(admin.site, KoraSettings(logo="img/missing.svg"))
     assert context["logo_url"] is None
     assert "img/missing.svg" in caplog.text
+
+
+def test_lazy_dashboard_is_computed_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[object] = []
+    dashboard = cast("DashboardView", object())
+
+    def fake(*args: object) -> DashboardView:
+        calls.append(args)
+        return dashboard
+
+    monkeypatch.setattr(ui, "dashboard_view", fake)
+    lazy = ui.LazyDashboard(object(), admin.site, KoraSettings())  # type: ignore[arg-type]
+    assert lazy() is dashboard
+    assert lazy() is dashboard
+    assert len(calls) == 1
+
+
+def test_lazy_dashboard_failure_gives_none(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    def explode(*args: object) -> None:
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(ui, "dashboard_view", explode)
+    assert ui.LazyDashboard(object(), admin.site, KoraSettings())() is None  # type: ignore[arg-type]
+    assert "could not build the dashboard" in caplog.text
+
+
+def test_dashboard_only_with_a_request_and_when_enabled() -> None:
+    assert "dashboard" not in ui.build_ui_context(admin.site, KoraSettings())
+    request = object()
+    assert "dashboard" in ui.build_ui_context(admin.site, KoraSettings(), request)  # type: ignore[arg-type]
+    disabled = KoraSettings(dashboard=False)
+    assert "dashboard" not in ui.build_ui_context(admin.site, disabled, request)  # type: ignore[arg-type]

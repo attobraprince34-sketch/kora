@@ -20,6 +20,15 @@ html[data-theme="light"] {
   --kora-accent-text: color-mix(in oklab, var(--kora-accent) 72%, black);
   --kora-shadow: 0 1px 2px rgb(24 24 27 / 0.06), 0 1px 1px rgb(24 24 27 / 0.04);
   --kora-shadow-overlay: 0 12px 32px rgb(24 24 27 / 0.14);
+  /* Chart series: validated categorical order (never cycled), then neutral "other". */
+  --kora-chart-1: #257de0;
+  --kora-chart-2: #f47230;
+  --kora-chart-3: #00b894;
+  --kora-chart-4: #f2a600;
+  --kora-chart-5: #ee7fac;
+  --kora-chart-6: #008a17;
+  --kora-chart-other: #b4b4bd;
+  --kora-chart-grid: #ececf0;
 }
 
 html[data-theme="dark"] {
@@ -37,6 +46,14 @@ html[data-theme="dark"] {
   --kora-accent-text: color-mix(in oklab, var(--kora-accent) 55%, white);
   --kora-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   --kora-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+  --kora-chart-1: #338ced;
+  --kora-chart-2: #e76624;
+  --kora-chart-3: #00a888;
+  --kora-chart-4: #d28e05;
+  --kora-chart-5: #e24d8b;
+  --kora-chart-6: #0aac23;
+  --kora-chart-other: #5a5a66;
+  --kora-chart-grid: #25252f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,6 +72,14 @@ html[data-theme="dark"] {
     --kora-accent-text: color-mix(in oklab, var(--kora-accent) 55%, white);
     --kora-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
     --kora-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+    --kora-chart-1: #338ced;
+    --kora-chart-2: #e76624;
+    --kora-chart-3: #00a888;
+    --kora-chart-4: #d28e05;
+    --kora-chart-5: #e24d8b;
+    --kora-chart-6: #0aac23;
+    --kora-chart-other: #5a5a66;
+    --kora-chart-grid: #25252f;
   }
 }
 

@@ -18,6 +18,7 @@ def test_built_assets_are_present() -> None:
         assert (STATIC / name).stat().st_size > 0
     assert (STATIC / "fonts" / "inter-latin-wght-normal.woff2").exists()
     assert "Open Font License" in (STATIC / "fonts" / "OFL.txt").read_text(encoding="utf-8")
+    assert "MIT License" in (STATIC / "licenses" / "uPlot.txt").read_text(encoding="utf-8")
 
 
 def test_js_and_css_fit_the_budget() -> None:
@@ -25,12 +26,15 @@ def test_js_and_css_fit_the_budget() -> None:
     assert total < BUDGET_BYTES, f"{total} bytes of JS + CSS, budget {BUDGET_BYTES}"
 
 
+# URLs that are identifiers, never fetched: Tailwind's licence banner and the SVG
+# namespace passed to document.createElementNS.
+NOT_FETCHED = r"https?://(?!tailwindcss\.com\b|www\.w3\.org/2000/svg\b)"
+
+
 def test_assets_load_nothing_from_a_cdn() -> None:
     for path in STATIC.rglob("*"):
         if path.suffix in {".js", ".css"}:
-            assert not re.search(
-                r"https?://(?!tailwindcss\.com)", path.read_text(encoding="utf-8")
-            )
+            assert not re.search(NOT_FETCHED, path.read_text(encoding="utf-8"))
 
 
 def test_no_preflight_and_only_prefixed_utilities() -> None:
@@ -52,3 +56,9 @@ def test_templates_have_no_inline_code_or_unsafe_output(template: Path) -> None:
     for tag in re.findall(r"<script\b[^>]*>", source):
         assert "src=" in tag, tag
     assert not re.search(r"\son[a-z]+=", source), "inline event handler"
+
+
+def test_topbar_outweighs_djangos_responsive_header_rules() -> None:
+    # Django's responsive.css styles "#header" (an id) as a column below 1024px.
+    css = (STATIC / "kora.css").read_text(encoding="utf-8")
+    assert "#header.kora-topbar" in css

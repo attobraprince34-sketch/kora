@@ -18,5 +18,7 @@
 @import "./components.css";
 @import "./changelist.css";
 @import "./forms.css";
+@import "uplot/dist/uPlot.min.css";
+@import "./dashboard.css";
 @import "./login.css";
 @import "./motion.css";

@@ -15,7 +15,7 @@ from django.core import checks
 from kora import compat
 from kora.augment.registry import default_registry
 from kora.conf import get_setting_issues, get_settings
-from kora.introspection.heuristics import date_override
+from kora.introspection.heuristics import date_override, numeric_fields
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -88,6 +88,8 @@ def model_admin_messages(
     for model, model_admin in registry.items():
         messages += _date_field_messages(model, type(model_admin))
         messages += _disabled_features_messages(type(model_admin))
+        messages += _kpi_sum_messages(model, type(model_admin))
+        messages += _dashboard_messages(type(model_admin))
     return messages
 
 
@@ -122,6 +124,35 @@ def _disabled_features_messages(admin_class: type) -> list[checks.CheckMessage]:
             hint=f"Known features: {', '.join(sorted(known))}.",
             obj=admin_class,
             id="kora.W005",
+        )
+    ]
+
+
+def _kpi_sum_messages(model: type[Model], admin_class: type) -> list[checks.CheckMessage]:
+    value = getattr(admin_class, "kora_kpi_sum", ())
+    numeric = set(numeric_fields(model._meta.concrete_fields))
+    if isinstance(value, (list, tuple)) and all(name in numeric for name in value):
+        return []
+    return [
+        checks.Error(
+            f"kora_kpi_sum = {value!r} must be a list of numeric fields of "
+            f"{model._meta.label}; invalid names are ignored.",
+            hint=f"Numeric fields: {', '.join(sorted(numeric)) or 'none'}.",
+            obj=admin_class,
+            id="kora.E003",
+        )
+    ]
+
+
+def _dashboard_messages(admin_class: type) -> list[checks.CheckMessage]:
+    value = getattr(admin_class, "kora_dashboard", None)
+    if value is None or isinstance(value, bool):
+        return []
+    return [
+        checks.Error(
+            f"kora_dashboard = {value!r} must be True, False or None; it is ignored.",
+            obj=admin_class,
+            id="kora.E004",
         )
     ]
 

@@ -23,13 +23,16 @@ body.kora #main {
   display: contents;
 }
 
-/* Top bar */
-body.kora .kora-topbar {
+/* Top bar. The id in the selector outweighs Django's own "#header" rules, which
+   switch the header to a column below 1024px (responsive.css). */
+body.kora #header.kora-topbar {
   grid-column: 1 / -1;
   position: sticky;
   top: 0;
   z-index: 30;
   display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
   gap: var(--kora-space-3);
   height: var(--kora-topbar-h);
@@ -58,7 +61,10 @@ body.kora #site-name a {
   display: flex;
   align-items: center;
   gap: var(--kora-space-2);
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--kora-text);
   font-size: 0.9375rem;
   font-weight: 600;

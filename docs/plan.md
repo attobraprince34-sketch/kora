@@ -150,7 +150,7 @@ override that file themselves (branding), which would silently disable the Kora 
 *Proposal:* hook into `admin/base.html` via recursive extends (ADR 0005); also add
 `nav_sidebar.html` and `pagination.html` to the list of minimal overrides.
 
-**Q6 — Recent activity feed scope.** Django's index shows only the *current user's*
+**Q6 — Recent activity feed scope. RESOLVED (phase 6): implemented as proposed.** Django's index shows only the *current user's*
 actions. Showing everyone's actions exposes other staff activity and `object_repr` of
 possibly filtered objects. *Proposal:* all actions if the user has
 `admin.view_logentry` (superusers included), otherwise only their own; in both cases
@@ -166,7 +166,7 @@ your call.
 feature table. *Proposal:* only when `list_display` is the default `("__str__",)`:
 show `__str__` + date field + up to 3 of (first choices field, first boolean, first FK).
 
-**Q9 — Which models appear on the dashboard by default?** "4 KPI cards" but a project may
+**Q9 — Which models appear on the dashboard by default? RESOLVED (phase 6):** implemented as proposed, except the ordering by estimated size, dropped so that the index page renders without any query and in a stable order (see `docs/configuration.md`, Dashboard). Admins with `kora_enabled = False` are excluded too. "4 KPI cards" but a project may
 have 40 models. *Proposal:* models with `kora_dashboard = True` first; otherwise
 automatic selection among visible models that have a date field, project apps before
 `django.contrib.*`, ordered by estimated size, max 4 KPIs; main curve = first KPI model;

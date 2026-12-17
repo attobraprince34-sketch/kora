@@ -38,6 +38,7 @@ class OrderAdmin(admin.ModelAdmin):
     list_select_related = ("customer",)
     raw_id_fields = ("customer",)
     list_filter = ("status",)
+    kora_kpi_sum = ("total",)
 
     def get_queryset(self, request: HttpRequest) -> QuerySet[Order]:
         queryset: QuerySet[Order] = super().get_queryset(request)

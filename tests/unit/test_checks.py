@@ -102,3 +102,29 @@ def test_unknown_globally_disabled_feature() -> None:
 def test_admin_disabled_features_check(value: object, expected: list[str]) -> None:
     site = _site_with(type("OrderAdmin", (admin.ModelAdmin,), {"kora_disabled_features": value}))
     assert _ids(model_admin_messages(compat.get_registry(site))) == expected
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (["total"], []),
+        ((), []),
+        (["status"], ["kora.E003"]),
+        (["missing"], ["kora.E003"]),
+        ("total", ["kora.E003"]),
+    ],
+)
+def test_kpi_sum_check(value: object, expected: list[str]) -> None:
+    site = _site_with(type("OrderAdmin", (admin.ModelAdmin,), {"kora_kpi_sum": value}))
+    messages = model_admin_messages(compat.get_registry(site))
+    assert _ids(messages) == expected
+    if expected:
+        assert "total" in (messages[0].hint or "")
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"), [(True, []), (False, []), (None, []), ("yes", ["kora.E004"])]
+)
+def test_dashboard_attribute_check(value: object, expected: list[str]) -> None:
+    site = _site_with(type("OrderAdmin", (admin.ModelAdmin,), {"kora_dashboard": value}))
+    assert _ids(model_admin_messages(compat.get_registry(site))) == expected

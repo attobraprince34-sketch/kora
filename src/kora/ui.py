@@ -8,11 +8,14 @@ from typing import TYPE_CHECKING, Final
 from django.templatetags.static import static
 
 from kora import __version__
+from kora.dashboard import dashboard_view
 
 if TYPE_CHECKING:
     from django.contrib.admin import AdminSite
+    from django.http import HttpRequest
 
     from kora.conf import KoraSettings
+    from kora.dashboard import DashboardView
 
 logger = logging.getLogger("kora")
 
@@ -57,12 +60,41 @@ def _logo_url(path: str | None) -> str | None:
         return None
 
 
-def build_ui_context(site: AdminSite, settings: KoraSettings) -> dict[str, object]:
+class LazyDashboard:
+    """The index dashboard, computed on first use by a template, then remembered.
+
+    Templates call it when they resolve ``kora.dashboard`` (Django calls callables),
+    so pages that never mention it pay nothing. A failure is logged and yields
+    ``None``: the index then renders Django's own content.
+    """
+
+    def __init__(self, request: HttpRequest, site: AdminSite, settings: KoraSettings) -> None:
+        self._arguments = (request, site, settings)
+        self._computed = False
+        self._value: DashboardView | None = None
+
+    def __call__(self) -> DashboardView | None:
+        """Return the dashboard, computing it on the first call."""
+        if not self._computed:
+            self._computed = True
+            try:
+                self._value = dashboard_view(*self._arguments)
+            except Exception:
+                logger.exception("Kora could not build the dashboard; stock index page.")
+        return self._value
+
+
+def build_ui_context(
+    site: AdminSite, settings: KoraSettings, request: HttpRequest | None = None
+) -> dict[str, object]:
     """Values used by Kora's templates; their presence marks a page as Kora-enabled."""
-    return {
+    context: dict[str, object] = {
         "brand": settings.brand or str(site.site_header),
         "logo_url": _logo_url(settings.logo),
         "accent": settings.accent,
         "accent_fg": accent_foreground(settings.accent),
         "version": __version__,
     }
+    if request is not None and settings.dashboard:
+        context["dashboard"] = LazyDashboard(request, site, settings)
+    return context

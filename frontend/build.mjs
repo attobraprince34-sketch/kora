@@ -32,6 +32,13 @@ function copyFonts() {
   copyFileSync(join(inter, "LICENSE"), join(fonts, "OFL.txt"));
 }
 
+// Bundled third-party code keeps its licence next to the bundle (legal comments are stripped).
+function copyLicenses() {
+  const licenses = join(out, "licenses");
+  mkdirSync(licenses, { recursive: true });
+  copyFileSync(join(here, "node_modules", "uplot", "LICENSE"), join(licenses, "uPlot.txt"));
+}
+
 const scripts = {
   bundle: true,
   minify: true,
@@ -45,6 +52,7 @@ const scripts = {
 mkdirSync(out, { recursive: true });
 for (const entry of readdirSync(out)) rmSync(join(out, entry), { recursive: true, force: true });
 copyFonts();
+copyLicenses();
 buildCss();
 
 const builds = [

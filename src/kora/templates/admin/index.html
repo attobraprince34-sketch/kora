@@ -1,4 +1,16 @@
 {% extends "admin/index.html" %}
-{% comment %}Django hides the sidebar on the index; Kora keeps it.{% endcomment %}
+{% comment %}
+Kora keeps the sidebar on the index and replaces the app list and "Recent actions"
+with the dashboard. kora.dashboard is computed lazily, once, only on this page;
+without it (dashboard disabled, nothing visible, another AdminSite) the page is stock.
+{% endcomment %}
+
+{% block bodyclass %}{{ block.super }}{% if kora.dashboard %} kora-has-dashboard{% endif %}{% endblock %}
+
+{% block coltype %}{% if kora.dashboard %}colM{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block nav-sidebar %}{% if kora %}{% include "kora/sidebar.html" %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block content %}{% if kora.dashboard %}{% include "kora/dashboard/dashboard.html" with dashboard=kora.dashboard %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block sidebar %}{% if not kora.dashboard %}{{ block.super }}{% endif %}{% endblock %}

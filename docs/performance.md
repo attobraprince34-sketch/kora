@@ -35,6 +35,19 @@ Above `KORA["fk_autocomplete_threshold"]` related rows (default 500), the
 best results, give the related admin `search_fields`; otherwise Kora searches the
 text fields it detects. Unregistered related models get a raw id input.
 
+## 4. Dashboard aggregations
+
+The index page renders without querying any model: each widget then loads its
+data from its own endpoint, and the results are cached (`dashboard_cache_ttl`).
+Each widget runs one or two `GROUP BY` queries filtered on the model's reference
+date over at most 180 days. **Index the reference date** (`created_at`,
+`kora_date_field`…) of large tables. KPI totals of large unfiltered tables use the
+same estimates as change lists; sums (`kora_kpi_sum`) scan the table, cached.
+
+Days are calendar days in the current time zone. On MySQL/MariaDB with
+`USE_TZ = True`, load the time zone tables (`mysql_tzinfo_to_sql`), as Django
+requires for any date lookup.
+
 ## Not covered in 0.1
 
 * `list_filter` on a foreign key (`RelatedFieldListFilter`) still loads every related

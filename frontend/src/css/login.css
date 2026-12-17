@@ -15,7 +15,7 @@ body.kora.login #container {
   background: none;
 }
 
-body.kora.login .kora-topbar {
+body.kora.login #header.kora-topbar {
   position: static;
   justify-content: space-between;
   width: 100%;

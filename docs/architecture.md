@@ -185,15 +185,29 @@ returns `None` (→ real count). `None` also when the catalog has no statistics
 
 ## 8. Dashboard (`dashboard/`)
 
-`builders` turn visible `ModelProfile`s into serialisable `WidgetSpec`s (KPI,
-time series, distribution, top-N, activity). The index page renders skeletons
-immediately; `dashboard.js` fetches each widget from
-`/admin/kora/widget/<widget_id>/?range=7|30|90`. Aggregations:
+See ADR 0008. Modules:
+
+| Module | Role |
+|---|---|
+| `widgets.py` | `WidgetSpec` (kind, title, model labels, field) and `DashboardLayout`; limits and periods. |
+| `builders.py` | Pure: `Candidate`s (profile + `kora_dashboard` / `kora_kpi_sum`) → `DashboardLayout`. |
+| `queries.py` | ORM aggregations: rows or sums per day (`TruncDate` in the current time zone), totals, group counts. |
+| `payloads.py` | JSON data of each kind, from the admins' querysets. |
+| `cache.py` | Versioned keys, scope (global / per user), generation counter for `invalidate()`. |
+| `service.py` | `DashboardRequest` (visible admins of a request), `dashboard_view`, `widget_payload`. |
+
+Flow: `each_context` adds a `LazyDashboard` to the `kora` context; only
+`admin/index.html` resolves it, so other pages pay nothing. The index renders
+skeletons; `dashboard.js` fetches each widget from
+`/admin/kora/widget/<widget_id>/?range=7|30|90`. The endpoint rebuilds the layout
+for the request and serves the id only if it is part of it. Aggregations:
 
 * always run on `model_admin.get_queryset(request)` (respects row-level filtering);
-* cached with key `kora:<version>:<widget_id>:<range>:<scope>` where `scope` is
-  `"global"` unless `get_queryset` is customised, in which case it is the user id;
-* bounded: at most N models, date-range filters only on the detected date field.
+* are cached under a key holding Kora's version, a generation, the widget, the
+  period, the current day, time zone, language and a scope: `"global"` unless an
+  admin involved customises `get_queryset`, then the user;
+* are bounded: 4 KPIs, 4 series, 2 donuts, 1 top list, 10 activity entries,
+  90-day periods filtered on the reference date.
 
 ## 9. Security model
 

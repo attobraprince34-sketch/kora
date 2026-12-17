@@ -21,6 +21,8 @@ REQUIRED = {
     "kora/static/kora/kora-theme.js",
     "kora/static/kora/fonts/inter-latin-wght-normal.woff2",
     "kora/static/kora/fonts/OFL.txt",
+    "kora/static/kora/licenses/uPlot.txt",
+    "kora/templates/kora/dashboard/dashboard.html",
 }
 FORBIDDEN_PREFIXES = ("tests/", "frontend/", "example_project/", "docs/")
 

@@ -21,10 +21,17 @@ body.kora .theme-toggle:hover {
   color: var(--kora-text);
 }
 
+/* Django's icons draw a full square in "color" (meant to match the header) under
+   the glyph drawn in "fill": keep the square transparent, the glyph in our ink. */
 body.kora .theme-toggle svg {
   width: 18px;
   height: 18px;
-  fill: currentColor;
+  fill: var(--kora-muted);
+  color: transparent;
+}
+
+body.kora .theme-toggle:hover svg {
+  fill: var(--kora-text);
 }
 
 /* Buttons */

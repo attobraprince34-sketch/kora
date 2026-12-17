@@ -1,0 +1,11 @@
+{% load i18n %}
+<article id="{{ widget.dom_id }}" class="kora-widget kora-widget--{{ widget.kind }}" data-kora-widget="{{ widget.url }}" data-kora-ranged="{% if widget.uses_range %}true{% else %}false{% endif %}" aria-labelledby="{{ widget.dom_id }}-title" aria-busy="true">
+  <div class="kora-widget-head">
+    <h3 id="{{ widget.dom_id }}-title" class="kora-widget-title" data-kora-title>{{ widget.title }}</h3>
+    {% if widget.uses_range %}<span class="kora-widget-note" data-kora-note hidden>{% translate "All time" %}</span>{% endif %}
+  </div>
+  <div class="kora-widget-body" data-kora-body>
+    <div class="kora-skeleton kora-skeleton--{{ widget.kind }}" aria-hidden="true"></div>
+    <span class="kora-sr-only">{% translate "Loading…" %}</span>
+  </div>
+</article>

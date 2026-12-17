@@ -14,13 +14,24 @@ from django.test import Client, override_settings
 from kora import compat
 from kora.augment.features import fk_autocomplete
 from kora.augment.features.fk_autocomplete import KoraAutocompleteSelect
+from kora.db import counting
 from tests.conftest import grant
 from tests.testapp.models import Category, Customer, Order, Product, Shipment, Supplier, Tag
 
 URL = "/admin/kora/fk-search/"
 NOW = datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc)
 
-pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("rows")]
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("rows", "_exact_counts")]
+
+
+@pytest.fixture
+def _exact_counts(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Count rows exactly: catalog statistics depend on earlier tests and autovacuum.
+
+    Test transactions roll back, but PostgreSQL may analyse a table meanwhile and
+    record ``reltuples = 0``. Estimates are covered by ``tests/db``.
+    """
+    monkeypatch.setattr(counting, "estimate_rows", lambda model, using: None)
 
 
 @pytest.fixture
