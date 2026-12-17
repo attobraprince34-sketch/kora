@@ -40,6 +40,7 @@ test = [
     "pytest-cov>=6.0",
 ]
 postgres = ["psycopg[binary]>=3.2"]
+e2e = ["playwright>=1.49"]
 mysql = ["mysqlclient>=2.2"]
 lint = [
     "ruff>=0.17",
@@ -49,6 +50,7 @@ lint = [
 dev = [
     { include-group = "test" },
     { include-group = "lint" },
+    { include-group = "e2e" },
     "nox>=2024.10.9",
     "pre-commit>=4.0",
     "build>=1.2",

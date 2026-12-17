@@ -1,0 +1,254 @@
+# Translations of django-kora (fr).
+# This file is distributed under the same license as the django-kora package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-kora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 21:11+0000\n"
+"PO-Revision-Date: 2026-12-17 00:00+0000\n"
+"Last-Translator: django-kora maintainers\n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
+"1000000 == 0 ? 1 : 2;\n"
+
+#: augment/features/csv_export.py dashboard/payloads.py
+msgid "Yes"
+msgstr "Oui"
+
+#: augment/features/csv_export.py dashboard/payloads.py
+msgid "No"
+msgstr "Non"
+
+#: augment/features/csv_export.py
+#, python-format
+msgid "Export selected %(verbose_name_plural)s as CSV"
+msgstr "Exporter les %(verbose_name_plural)s sélectionnés en CSV"
+
+#: dashboard/builders.py
+#, python-format
+msgid "%(field)s (%(model)s)"
+msgstr "%(field)s (%(model)s)"
+
+#: dashboard/builders.py
+msgid "Activity"
+msgstr "Activité"
+
+#: dashboard/builders.py
+#, python-format
+msgid "%(model)s by %(field)s"
+msgstr "%(model)s par %(field)s"
+
+#: dashboard/builders.py
+#, python-format
+msgid "Top %(related)s by %(model)s"
+msgstr "Top %(related)s par %(model)s"
+
+#: dashboard/builders.py
+msgid "Recent activity"
+msgstr "Activité récente"
+
+#: dashboard/payloads.py
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: dashboard/payloads.py
+msgid "Other"
+msgstr "Autres"
+
+#: dashboard/service.py
+msgid "Estimated"
+msgstr "Estimation"
+
+#: dashboard/service.py
+msgid "in this period"
+msgstr "sur la période"
+
+#: dashboard/service.py
+msgid "vs. the previous period"
+msgstr "par rapport à la période précédente"
+
+#: dashboard/service.py
+msgid "Trend over the period"
+msgstr "Évolution sur la période"
+
+#: dashboard/service.py
+msgid "Date"
+msgstr "Date"
+
+#: dashboard/service.py
+msgid "Show as a table"
+msgstr "Afficher sous forme de tableau"
+
+#: dashboard/service.py
+msgid "Hide the table"
+msgstr "Masquer le tableau"
+
+#: dashboard/service.py
+msgid "No data for this period."
+msgstr "Aucune donnée sur cette période."
+
+#: dashboard/service.py
+msgid "No recent activity."
+msgstr "Aucune activité récente."
+
+#: dashboard/service.py
+msgid "Total"
+msgstr "Total"
+
+#: dashboard/service.py views.py
+msgid "This widget could not be loaded."
+msgstr "Ce widget n’a pas pu être chargé."
+
+#: dashboard/service.py
+msgid "Retry"
+msgstr "Réessayer"
+
+#: dashboard/service.py
+msgid "Added"
+msgstr "Ajout"
+
+#: dashboard/service.py
+msgid "Changed"
+msgstr "Modification"
+
+#: dashboard/service.py
+msgid "Deleted"
+msgstr "Suppression"
+
+#: templates/admin/base.html
+msgid "Close"
+msgstr "Fermer"
+
+#: templates/admin/base.html
+msgid "Toggle navigation"
+msgstr "Afficher ou masquer la navigation"
+
+#: templates/admin/base.html
+msgid "Search…"
+msgstr "Rechercher…"
+
+#: templates/admin/base.html
+msgid "View site"
+msgstr "Voir le site"
+
+#: templates/admin/base.html
+msgid "Documentation"
+msgstr "Documentation"
+
+#: templates/admin/base.html
+msgid "Change password"
+msgstr "Modifier le mot de passe"
+
+#: templates/admin/base.html
+msgid "Log out"
+msgstr "Déconnexion"
+
+#: templates/admin/change_list.html
+msgid ""
+"Estimated from database statistics: filter the list to get an exact count."
+msgstr ""
+"Estimation tirée des statistiques de la base de données : filtrez la liste "
+"pour obtenir un total exact."
+
+#: templates/admin/change_list.html
+msgid "estimated"
+msgstr "estimation"
+
+#: templates/kora/dashboard/dashboard.html
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+#: templates/kora/dashboard/dashboard.html
+msgid "Period"
+msgstr "Période"
+
+#: templates/kora/dashboard/dashboard.html
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s jour"
+msgstr[1] "%(days)s jours"
+msgstr[2] "%(days)s jours"
+
+#: templates/kora/dashboard/widget.html
+msgid "All time"
+msgstr "Depuis le début"
+
+#: templates/kora/dashboard/widget.html
+msgid "Loading…"
+msgstr "Chargement…"
+
+#: templates/kora/palette.html
+msgid "Command palette"
+msgstr "Palette de commandes"
+
+#: templates/kora/palette.html
+msgid "Go to a page or search objects…"
+msgstr "Aller à une page ou rechercher des objets…"
+
+#: templates/kora/palette.html
+msgid "Go to a page or search objects"
+msgstr "Aller à une page ou rechercher des objets"
+
+#: templates/kora/palette.html
+msgid "Results"
+msgstr "Résultats"
+
+#: templates/kora/sidebar.html
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+#: templates/kora/sidebar.html
+msgid "Filter…"
+msgstr "Filtrer…"
+
+#: templates/kora/sidebar.html
+msgid "Filter navigation items"
+msgstr "Filtrer les éléments de navigation"
+
+#: templates/kora/sidebar.html
+msgid "Applications"
+msgstr "Applications"
+
+#: templates/kora/sidebar.html ui.py
+msgid "Home"
+msgstr "Accueil"
+
+#: ui.py
+#, python-format
+msgid "Add %(model)s"
+msgstr "Ajouter %(model)s"
+
+#: ui.py
+msgid "Pages"
+msgstr "Pages"
+
+#: ui.py
+msgid "Objects"
+msgstr "Objets"
+
+#: ui.py
+msgid "Searching…"
+msgstr "Recherche…"
+
+#: ui.py
+msgid "No results."
+msgstr "Aucun résultat."
+
+#: ui.py
+msgid "Only the first results are shown: refine your search."
+msgstr "Seuls les premiers résultats sont affichés : affinez votre recherche."
+
+#: ui.py
+msgid "The search failed."
+msgstr "La recherche a échoué."
+
+#: ui.py
+#, python-format
+msgid "Results: %(count)s"
+msgstr "Résultats : %(count)s"

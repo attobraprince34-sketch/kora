@@ -87,7 +87,7 @@ body.kora select,
 body.kora .vTextField {
   min-height: 36px;
   padding: 6px 10px;
-  border: 1px solid var(--kora-border-strong);
+  border: 1px solid var(--kora-input-border);
   border-radius: var(--kora-radius-sm);
   background: var(--kora-surface);
   color: var(--kora-text);

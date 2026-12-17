@@ -27,6 +27,8 @@ uv venv && uv pip install -e . --group dev
 pytest                       # SQLite
 KORA_TEST_DB=postgres pytest # needs the services from docker-compose.yml
 nox -l                       # full matrix
+nox -s e2e                   # Playwright smoke tests (KORA_E2E_CHANNEL=msedge: use Edge)
+nox -s i18n                  # regenerate translations (needs GNU gettext)
 ```
 
 License: MIT.

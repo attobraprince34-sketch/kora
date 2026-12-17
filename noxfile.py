@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 import nox
 
 nox.options.default_venv_backend = "uv|virtualenv"
@@ -9,6 +12,7 @@ nox.options.reuse_existing_virtualenvs = True
 nox.options.sessions = ["lint", "typecheck", "tests"]
 
 PYPROJECT = nox.project.load_toml("pyproject.toml")
+ROOT = Path(__file__).parent
 
 # Python versions supported by each Django release (ADR 0007).
 # 5.0 and 5.1 are end of life: tested on a single Python version, best effort.
@@ -66,7 +70,7 @@ def lint(session: nox.Session) -> None:
 @nox.session(python="3.13")
 def typecheck(session: nox.Session) -> None:
     """mypy --strict against the latest Django."""
-    _install(session, "6.1", "lint", "test")
+    _install(session, "6.1", "lint", "test", "e2e")
     session.run("mypy")
 
 
@@ -80,6 +84,56 @@ def assets(session: nox.Session) -> None:
     )
     if status:
         session.error(f"Committed assets differ from a fresh build:\n{status}")
+
+
+@nox.session(python="3.13")
+def e2e(session: nox.Session) -> None:
+    """Playwright smoke tests on a live server. ``KORA_E2E_CHANNEL=msedge``: use Edge."""
+    _install(session, "6.1", "test", "e2e")
+    if not os.environ.get("KORA_E2E_CHANNEL"):
+        session.run("playwright", "install", "--with-deps", "chromium")
+    session.run(
+        "pytest",
+        "tests/e2e",
+        *session.posargs,
+        env={"KORA_TEST_DB": "sqlite-file", "KORA_E2E": "1"},
+    )
+
+
+LOCALES = ["en", "fr"]
+
+
+@nox.session(python="3.13")
+def i18n(session: nox.Session) -> None:
+    """Regenerate the catalogs (needs GNU gettext). ``-- --check``: fail if a ``.po`` is stale."""
+    _install(session, "6.1")
+    env = {"DJANGO_SETTINGS_MODULE": "tests.settings", "PYTHONPATH": str(ROOT)}
+    locales = [arg for code in LOCALES for arg in ("-l", code)]
+    with session.chdir(ROOT / "src" / "kora"):
+        session.run(
+            "django-admin",
+            "makemessages",
+            *locales,
+            "--extension=html,py",
+            "--add-location=file",
+            "--no-obsolete",
+            env=env,
+        )
+        if "--check" not in session.posargs:
+            session.run("django-admin", "compilemessages", env=env)
+    if "--check" in session.posargs:
+        diff = session.run(
+            "git",
+            "diff",
+            "--stat",
+            "--ignore-matching-lines=POT-Creation-Date",
+            "--",
+            "src/kora/locale",
+            external=True,
+            silent=True,
+        )
+        if diff:
+            session.error(f"Translation catalogs are stale, run `nox -s i18n`:\n{diff}")
 
 
 @nox.session(python="3.13")

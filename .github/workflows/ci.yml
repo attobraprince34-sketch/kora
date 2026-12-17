@@ -38,6 +38,23 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uvx nox -s assets
 
+  i18n:
+    name: i18n (catalogs up to date)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gettext
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx nox -s i18n -- --check
+
+  e2e:
+    name: e2e (Playwright, Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx nox -s e2e
+
   list-sessions:
     runs-on: ubuntu-latest
     outputs:

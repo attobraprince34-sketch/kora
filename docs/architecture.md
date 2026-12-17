@@ -244,11 +244,13 @@ artefacts committed in `src/kora/static/kora/` and shipped in the wheel. Budget
 0004 and 0005.
 
 Theme context: `kora/ui.py` builds the `kora` template context (brand, logo URL,
-accent and its WCAG-compliant foreground, version) from `KoraSettings`. Front-end
+accent, its WCAG-compliant foreground and per-theme link colours (ADR 0010),
+version) from `KoraSettings`. Front-end
 modules (`frontend/src/js/`): `theme.js` (blocking, applies the accent and the
 persisted sidebar state before first paint), `sidebar.js` (collapse, off-canvas on
 mobile, filter), `messages.js` (dismissible toasts). Motion is disabled under
-`prefers-reduced-motion`.
+`prefers-reduced-motion`. Every user-visible string comes from Python or the
+templates (`kora/locale/{en,fr}`); the scripts carry none.
 
 ## 11. Failure isolation summary
 

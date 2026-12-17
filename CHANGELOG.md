@@ -49,9 +49,24 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - `csv_export` feature: a streaming "Export selected … as CSV" action on every
   change list, with the change list's columns, readable values and protection
   against formula injection.
+- French and English translations of every Kora string (`kora/locale`), with the
+  `i18n` nox session and CI check.
+- Playwright smoke tests (`nox -s e2e`): login, dashboard, error states, command
+  palette, theme, change list and CSV download, forms, mobile sidebar, French.
+
+### Changed
+
+- Accessibility (WCAG 2.2 AA, tested): links use an accent colour computed per
+  theme to stay readable on every background whatever the configured accent;
+  button text on the accent is white or black (was near-black, too light on
+  mid-tone accents); form fields have a 3:1 border; the light "success" colour is
+  slightly darker.
 
 ### Fixed
 
 - Theme: the top bar collapsed into a column below 1024px (Django's responsive
   `#header` rules won), and the light/dark toggle icon was invisible.
 - `assets` nox session / CI job: the committed build must match the sources.
+- The close button of messages was labelled from the page language in JavaScript
+  ("Fermer"/"Close" only); it now uses the translated catalog. The palette no
+  longer says "1 results".

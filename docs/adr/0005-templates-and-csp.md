@@ -32,7 +32,7 @@ leave other `AdminSite`s untouched, and render without inline script or style.
     (prevents the flash of the wrong theme without inline code);
   * the accent colour and its contrasting foreground (computed in `kora/ui.py` to
     meet WCAG AA) are emitted as `<meta name="kora-accent">` /
-    `<meta name="kora-accent-fg">` tags; `kora-theme.js` copies them into CSS custom
+    `<meta name="kora-accent-fg">` tags (plus per-theme link colours, ADR 0010); `kora-theme.js` copies them into CSS custom
     properties through the CSSOM, which a CSP does not restrict. This replaces the
     `theme.css` endpoint first planned: no extra request, no cache invalidation;
   * on Django ≥ 6.0, when the CSP middleware and context processor are enabled,

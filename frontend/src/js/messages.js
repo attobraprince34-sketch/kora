@@ -19,7 +19,7 @@ export function initMessages() {
   if (!list) return;
   list.setAttribute("role", "status");
   list.setAttribute("aria-live", "polite");
-  const label = document.documentElement.lang?.startsWith("fr") ? "Fermer" : "Close";
+  const label = document.querySelector('meta[name="kora-close-label"]')?.content || "Close";
   for (const item of list.querySelectorAll("li")) {
     item.append(closeButton(item, label));
     if (item.classList.contains("success")) {

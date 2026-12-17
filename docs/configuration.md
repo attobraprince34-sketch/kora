@@ -23,7 +23,7 @@ KORA = {
 |---|---|---|---|
 | `brand` | non-empty `str` or `None` | `None` | Name shown in the sidebar. `None` uses `admin.site.site_header`. |
 | `logo` | non-empty `str` or `None` | `None` | Static file path of the logo. |
-| `accent` | `"#rgb"` / `"#rrggbb"` | `"#4f46e5"` | Accent colour. The default (indigo 600) meets WCAG AA with white text. |
+| `accent` | `"#rgb"` / `"#rrggbb"` | `"#4f46e5"` | Accent colour, any value. Kora derives readable button text (white or black) and, per theme, a link colour that reaches WCAG AA on every background (ADR 0010). |
 | `dashboard` | `bool` | `True` | Enable the dashboard on the admin index. |
 | `command_palette` | `bool` | `True` | Enable the command palette. |
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
@@ -100,6 +100,12 @@ instance).
   without `search_fields` are only reachable as pages.
 
 `"command_palette": False` removes the palette and its endpoint.
+
+## Languages
+
+Kora's own strings are translated in English and French (`kora/locale`); Django's
+`LANGUAGE_CODE`, `LocaleMiddleware` and `USE_I18N` decide which one is used, as for
+the rest of the admin. Dates and numbers in the dashboard follow the page language.
 
 ## CSV export
 

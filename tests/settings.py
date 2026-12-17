@@ -1,6 +1,7 @@
 """Settings for Kora's test suite. The database is selected with ``KORA_TEST_DB``."""
 
 import os
+from pathlib import Path
 from typing import Any
 
 SECRET_KEY = "kora-test-suite-not-a-secret"  # noqa: S105 - test-only value, never deployed
@@ -69,7 +70,14 @@ def _database(engine: str) -> dict[str, Any]:
         }
     if engine == "sqlite":
         return {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}
-    message = f"Unsupported KORA_TEST_DB value: {engine!r} (sqlite, postgres or mysql)."
+    if engine == "sqlite-file":
+        # The live server of the end-to-end tests answers from several threads: an
+        # in-memory database is shared by all of them and serialises (or blocks) requests.
+        name = str(Path(__file__).parent / ".e2e.sqlite3")
+        return {"ENGINE": "django.db.backends.sqlite3", "NAME": name, "TEST": {"NAME": name}}
+    message = (
+        f"Unsupported KORA_TEST_DB value: {engine!r} (sqlite, sqlite-file, postgres or mysql)."
+    )
     raise ValueError(message)
 
 

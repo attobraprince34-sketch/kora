@@ -23,6 +23,10 @@ REQUIRED = {
     "kora/static/kora/fonts/OFL.txt",
     "kora/static/kora/licenses/uPlot.txt",
     "kora/templates/kora/dashboard/dashboard.html",
+    "kora/templates/kora/palette.html",
+    "kora/locale/fr/LC_MESSAGES/django.mo",
+    "kora/locale/fr/LC_MESSAGES/django.po",
+    "kora/locale/en/LC_MESSAGES/django.mo",
 }
 FORBIDDEN_PREFIXES = ("tests/", "frontend/", "example_project/", "docs/")
 

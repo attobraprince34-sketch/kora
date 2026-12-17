@@ -11,6 +11,9 @@
 {% block blockbots %}{{ block.super }}{% if kora %}
 <meta name="kora-accent" content="{{ kora.accent }}">
 <meta name="kora-accent-fg" content="{{ kora.accent_fg }}">
+<meta name="kora-accent-text-light" content="{{ kora.accent_text_light }}">
+<meta name="kora-accent-text-dark" content="{{ kora.accent_text_dark }}">
+<meta name="kora-close-label" content="{% translate 'Close' %}">
 <script src="{% static 'kora/kora-theme.js' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
 <link rel="stylesheet" href="{% static 'kora/kora.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
 <script src="{% static 'kora/kora.js' %}" defer{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>

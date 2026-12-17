@@ -89,7 +89,10 @@ def test_settings_drive_brand_and_accent(client: Client, superuser: User) -> Non
     html = _get(client, "/admin/", superuser)
     assert "Acme &lt;Shop&gt;" in html  # escaped
     assert '<meta name="kora-accent" content="#facc15">' in html
-    assert '<meta name="kora-accent-fg" content="#111827">' in html
+    assert '<meta name="kora-accent-fg" content="#000000">' in html
+    # #facc15 is too light for links on a light page: darkened, still yellow-ish.
+    assert '<meta name="kora-accent-text-light" content="#7d660a">' in html
+    assert '<meta name="kora-accent-text-dark" content="#facc15">' in html
 
 
 def test_default_brand_is_the_site_header(client: Client, superuser: User) -> None:
