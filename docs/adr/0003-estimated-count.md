@@ -1,6 +1,6 @@
 # ADR 0003 — Estimated row counts
 
-* Status: proposed
+* Status: accepted (2026-12-17)
 * Date: 2026-12-17
 
 ## Context

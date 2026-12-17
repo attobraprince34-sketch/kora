@@ -1,6 +1,6 @@
 # ADR 0007 — Supported Django / Python versions
 
-* Status: **pending maintainer decision** (see plan, Q2)
+* Status: accepted (2026-12-17, maintainer approved the proposed defaults)
 * Date: 2026-12-17
 
 ## Context
@@ -18,7 +18,7 @@ The brief asks for Django 4.2 → 6.1 and Python 3.10 → 3.14. As of 2026-12-17
 
 Python 3.10 reached end of life in October 2026.
 
-## Proposed decision
+## Decision
 
 * Officially supported and tested in CI: **Django 4.2, 5.2, 6.0, 6.1** (4.2 kept
   because it is still widely deployed), on the Python versions each one supports.
@@ -26,6 +26,10 @@ Python 3.10 reached end of life in October 2026.
   their admin is close to 5.2), not advertised in classifiers.
 * All version branches live in `kora/compat.py`; `mypy --strict` runs against the
   latest supported Django (stubs track the latest version).
+* Because the Django 6.x stubs require it, mypy uses `python_version = "3.12"`
+  (with 3.10 the stubs silently degrade managers and querysets to `Any`).
+  Python 3.10 compatibility is enforced by ruff (`target-version = "py310"`) and by
+  running the test suite on 3.10.
 
 ## Consequences
 

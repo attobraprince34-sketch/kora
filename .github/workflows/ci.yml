@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: ${{ matrix.session }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        session: [lint, typecheck, build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx nox -s ${{ matrix.session }}
+
+  list-sessions:
+    runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.list.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - id: list
+        run: echo "tests=$(uvx nox -s tests -l --json | jq -c '[.[].session]')" >> "$GITHUB_OUTPUT"
+
+  tests:
+    name: ${{ matrix.session }}
+    needs: list-sessions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        session: ${{ fromJson(needs.list-sessions.outputs.tests) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx nox -s "${{ matrix.session }}"
+
+  tests-db:
+    name: ${{ matrix.session }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        session:
+          - tests_db(py3.12-dj4.2-postgres)
+          - tests_db(py3.12-dj4.2-mysql)
+          - tests_db(py3.14-dj6.1-postgres)
+          - tests_db(py3.14-dj6.1-mysql)
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: kora
+          POSTGRES_PASSWORD: kora
+          POSTGRES_DB: kora
+        ports: ["54329:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kora" --health-interval 5s --health-retries 20
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: kora
+          MYSQL_DATABASE: kora
+        ports: ["33069:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -pkora" --health-interval 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libmysqlclient-dev pkg-config
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx nox -s "${{ matrix.session }}"

@@ -1,6 +1,6 @@
 # ADR 0001 — Augmentation by dynamic subclass
 
-* Status: proposed
+* Status: accepted (2026-12-17)
 * Date: 2026-12-17
 
 ## Context

@@ -1,0 +1,60 @@
+# Configuration
+
+Kora works without any configuration. Everything below is optional.
+
+## Project settings: `KORA`
+
+```python
+# settings.py
+KORA = {
+    "brand": "My project",  # default: admin.site.site_header
+    "logo": "img/logo.svg",  # static path, default: none
+    "accent": "#4f46e5",  # accent colour, #rgb or #rrggbb
+    "dashboard": True,  # replace the admin index with the dashboard
+    "command_palette": True,  # Ctrl+K / Cmd+K palette
+    "estimated_count_threshold": 100_000,
+    "fk_autocomplete_threshold": 500,
+    "dashboard_cache_ttl": 300,  # seconds
+    "disabled_features": [],  # e.g. ["csv_export"]
+}
+```
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `brand` | non-empty `str` or `None` | `None` | Name shown in the sidebar. `None` uses `admin.site.site_header`. |
+| `logo` | non-empty `str` or `None` | `None` | Static file path of the logo. |
+| `accent` | `"#rgb"` / `"#rrggbb"` | `"#4f46e5"` | Accent colour. The default (indigo 600) meets WCAG AA with white text. |
+| `dashboard` | `bool` | `True` | Enable the dashboard on the admin index. |
+| `command_palette` | `bool` | `True` | Enable the command palette. |
+| `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
+| `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
+| `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. |
+| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model. |
+
+Settings are read once and cached. Invalid values never raise at runtime: the
+default value is used and a system check reports the problem.
+
+## Per-admin attributes
+
+Any `ModelAdmin` may define these attributes (all optional). They are added in
+the coming phases; the contract is listed here so it stays stable.
+
+```python
+class OrderAdmin(admin.ModelAdmin):
+    kora_enabled = True  # False: Kora leaves this admin untouched
+    kora_date_field = "placed_at"  # reference date for the dashboard
+    kora_kpi_sum = ["total"]  # sum these fields in the dashboard
+    kora_dashboard = True  # force inclusion (False: exclusion)
+    kora_disabled_features = ["smart_list_display"]
+```
+
+## System checks
+
+| Id | Level | Meaning |
+|---|---|---|
+| `kora.W001` | Warning | `kora` is listed after `django.contrib.admin` in `INSTALLED_APPS`: Django's templates win over Kora's. |
+| `kora.W002` | Warning | `django.contrib.admin` is not installed: Kora has nothing to enhance. |
+| `kora.W003` | Warning | Unknown key in `KORA` (ignored). |
+| `kora.E001` | Error | `KORA` is not a dict, or a value is invalid (the default is used). |
+
+Silence a check with Django's `SILENCED_SYSTEM_CHECKS`, e.g. `["kora.W003"]`.

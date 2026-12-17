@@ -1,6 +1,6 @@
 # ADR 0002 — URL wiring and augmentation trigger, without touching `urls.py`
 
-* Status: proposed
+* Status: accepted (2026-12-17)
 * Date: 2026-12-17
 
 ## Context

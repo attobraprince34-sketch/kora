@@ -1,6 +1,6 @@
 # ADR 0004 — Front-end without framework, pre-built assets
 
-* Status: proposed
+* Status: accepted (2026-12-17)
 * Date: 2026-12-17
 
 ## Context

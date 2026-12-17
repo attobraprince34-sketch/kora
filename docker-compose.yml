@@ -1,0 +1,24 @@
+# Local databases for `KORA_TEST_DB=postgres|mysql pytest` and `nox -s tests_db`.
+# Test-only credentials, never use them elsewhere.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kora
+      POSTGRES_PASSWORD: kora
+      POSTGRES_DB: kora
+    ports: ["54329:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kora"]
+      interval: 2s
+      retries: 30
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: kora
+      MYSQL_DATABASE: kora
+    ports: ["33069:3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pkora"]
+      interval: 2s
+      retries: 60

@@ -1,0 +1,38 @@
+"""Verify that the built wheel ships what Kora needs at runtime, and nothing else.
+
+Usage: ``python scripts/check_wheel.py dist``
+"""
+
+from __future__ import annotations
+
+import sys
+import zipfile
+from pathlib import Path
+
+REQUIRED = {"kora/__init__.py", "kora/apps.py", "kora/py.typed", "kora/conf.py"}
+FORBIDDEN_PREFIXES = ("tests/", "frontend/", "example_project/", "docs/")
+
+
+def check(wheel: Path) -> list[str]:
+    """Return the list of problems found in ``wheel``."""
+    with zipfile.ZipFile(wheel) as archive:
+        names = set(archive.namelist())
+    problems = [f"missing {name}" for name in sorted(REQUIRED - names)]
+    problems += [f"unexpected {n}" for n in sorted(names) if n.startswith(FORBIDDEN_PREFIXES)]
+    return problems
+
+
+def main(dist: str) -> int:
+    """Check the single wheel found in ``dist``."""
+    wheels = sorted(Path(dist).glob("django_kora-*.whl"))
+    if len(wheels) != 1:
+        sys.stderr.write(f"expected exactly one wheel in {dist}, found {len(wheels)}\n")
+        return 1
+    problems = check(wheels[0])
+    for problem in problems:
+        sys.stderr.write(f"{wheels[0].name}: {problem}\n")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1]))

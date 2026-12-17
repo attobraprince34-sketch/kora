@@ -1,6 +1,6 @@
 # ADR 0005 — Template overrides and CSP
 
-* Status: proposed
+* Status: accepted (2026-12-17)
 * Date: 2026-12-17
 
 ## Context
