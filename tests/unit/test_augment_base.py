@@ -100,18 +100,29 @@ def test_registry_rejects_duplicated_keys() -> None:
 
 
 def test_default_registry_order() -> None:
-    assert default_registry().keys == ("smart_list_display", "select_related")
+    assert default_registry().keys == (
+        "smart_list_display",
+        "select_related",
+        "estimated_count",
+        "fk_autocomplete",
+    )
 
 
 def test_enabled_for_respects_settings_and_admin() -> None:
     registry = default_registry()
-    settings = KoraSettings(disabled_features=frozenset({"select_related"}))
-    assert [f.key for f in registry.enabled_for(_ctx(Plain, settings))] == ["smart_list_display"]
+    settings = KoraSettings(disabled_features=frozenset({"select_related", "fk_autocomplete"}))
+    assert [f.key for f in registry.enabled_for(_ctx(Plain, settings))] == [
+        "smart_list_display",
+        "estimated_count",
+    ]
 
     class OptOut(admin.ModelAdmin):
-        kora_disabled_features = ("smart_list_display",)
+        kora_disabled_features = ("smart_list_display", "estimated_count")
 
-    assert [f.key for f in registry.enabled_for(_ctx(OptOut))] == ["select_related"]
+    assert [f.key for f in registry.enabled_for(_ctx(OptOut))] == [
+        "select_related",
+        "fk_autocomplete",
+    ]
     assert registry.enabled_for(_ctx(OptOut, settings)) == ()
 
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from kora.augment.features.estimated_count import EstimatedCountFeature
+from kora.augment.features.fk_autocomplete import FkAutocompleteFeature
 from kora.augment.features.select_related import SelectRelatedFeature
 from kora.augment.features.smart_list_display import SmartListDisplayFeature
 
@@ -49,4 +51,11 @@ def default_registry() -> FeatureRegistry:
     Order matters: ``smart_list_display`` changes the columns that ``select_related``
     then reads at request time.
     """
-    return FeatureRegistry([SmartListDisplayFeature(), SelectRelatedFeature()])
+    return FeatureRegistry(
+        [
+            SmartListDisplayFeature(),
+            SelectRelatedFeature(),
+            EstimatedCountFeature(),
+            FkAutocompleteFeature(),
+        ]
+    )

@@ -91,9 +91,14 @@ class Supplier(models.Model):
 
 
 class Shipment(models.Model):
-    """FK to a model that is not registered in the admin."""
+    """FK to an unregistered model, and a FK restricted by ``limit_choices_to``."""
 
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="shipments")
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name="shipments",
+        limit_choices_to=~models.Q(status="pending"),
+    )
     supplier = models.ForeignKey(Supplier, on_delete=models.PROTECT, null=True, blank=True)
     shipped_on = models.DateField()
 

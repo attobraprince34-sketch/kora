@@ -1,0 +1,24 @@
+"""Kora's routes, prepended to the admin site's own (ADR 0002)."""
+
+from __future__ import annotations
+
+from functools import partial
+from typing import TYPE_CHECKING
+
+from django.urls import URLPattern, path
+
+from kora import views
+
+if TYPE_CHECKING:
+    from django.contrib.admin import AdminSite
+
+
+def kora_urlpatterns(site: AdminSite) -> list[URLPattern]:
+    """Return Kora's URL patterns for ``site``; every view goes through ``admin_view``."""
+    return [
+        path(
+            "kora/fk-search/",
+            site.admin_view(partial(views.fk_search, site=site)),
+            name="kora_fk_search",
+        ),
+    ]

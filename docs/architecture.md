@@ -135,8 +135,8 @@ any admin view can run, and after every `admin.py` was imported. See ADR 0002.
 |---|---|---|
 | `smart_list_display` | Replaces Django's default `("__str__",)` by `__str__` + first FK, first choices field, first boolean, date field (max 4). | `list_display` / `get_list_display` customised, or nothing to add. |
 | `select_related` | `get_list_select_related()` returns the exact relation paths displayed in `list_display` (nullable FKs and `a__b` lookups included); falls back to Django's value on error. | Model has no FK, or `list_select_related`, `get_list_select_related`, `get_changelist`, `get_changelist_instance` customised. |
-| `estimated_count` (phase 4) | Uses `EstimatedCountPaginator`; disables the extra unfiltered count (`show_full_result_count`). | `paginator`, `get_paginator` or `show_full_result_count` customised. |
-| `fk_autocomplete` (phase 4) | Large FKs rendered as autocomplete (or raw id) widgets, decided lazily per request. | Field in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or `formfield_for_foreignkey` customised. |
+| `estimated_count` | `EstimatedCountPaginator`; on tables whose estimate reaches the threshold, skips Django's extra unfiltered count. | `paginator` / `get_paginator` customised (the full-count part also when `show_full_result_count` is). |
+| `fk_autocomplete` | Per request, FKs to tables above the threshold get Django's autocomplete widget (related admin with `search_fields`), Kora's (without), or a raw id input (unregistered / not viewable). | Model has no FK; `formfield_for_foreignkey` customised; per field: in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or a `widget` passed explicitly. |
 | `csv_export` (phase 7) | Adds a streaming "Export CSV" action (view permission). | `actions = None`, or an action named `kora_export_csv` already exists. |
 
 Why `select_related` is still useful on recent Django: up to 6.0 the change list

@@ -51,13 +51,14 @@ def test_every_project_admin_is_processed(results: dict[str, Any]) -> None:
     assert set(results) == {m._meta.label for m in compat.get_registry(admin.site)}
 
 
-def test_contrib_auth_admins_are_processed_and_left_intact(results: dict[str, Any]) -> None:
-    # Users and groups have no foreign key and customised columns: none of the
-    # current features applies. Later features (counts, CSV export) will.
-    assert results["auth.User"].status in {"unchanged", "already_augmented"}
-    assert results["auth.Group"].status in {"unchanged", "already_augmented"}
-    assert type(_registered(admin.site, User)) is UserAdmin
-    assert type(_registered(admin.site, Group)) is GroupAdmin
+@pytest.mark.parametrize(("model", "original"), [(User, UserAdmin), (Group, GroupAdmin)])
+def test_contrib_auth_admins_are_augmented(
+    results: dict[str, Any], model: type, original: type
+) -> None:
+    generated: Any = type(_registered(admin.site, model))
+    assert issubclass(generated, original)
+    assert generated.kora_original_class is original
+    assert generated.kora_features == ("estimated_count",)
 
 
 def test_generated_subclass_identity() -> None:
@@ -82,7 +83,7 @@ def test_customised_list_display_is_kept_but_relations_are_joined() -> None:
     product_admin = _registered(admin.site, Product)
     generated: Any = type(product_admin)
     assert isinstance(product_admin, ProductAdmin)
-    assert generated.kora_features == ("select_related",)
+    assert generated.kora_features == ("select_related", "estimated_count", "fk_autocomplete")
     assert product_admin.list_display == ProductAdmin.list_display
 
 
@@ -133,7 +134,7 @@ def test_globally_disabled_feature() -> None:
     site = _site(Customer)
     settings = KoraSettings(disabled_features=frozenset({"smart_list_display"}))
     (result,) = _engine(settings).augment_site(site)
-    assert result.status == "unchanged"
+    assert result.features == ("estimated_count",)
     assert _registered(site, Customer).list_display == ("__str__",)
 
 
@@ -141,7 +142,7 @@ def test_admin_disabled_feature() -> None:
     admin_class = type("A", (admin.ModelAdmin,), {"kora_disabled_features": ["select_related"]})
     site = _site(Shipment, admin_class)
     (result,) = _engine().augment_site(site)
-    assert result.features == ("smart_list_display",)
+    assert result.features == ("smart_list_display", "estimated_count", "fk_autocomplete")
 
 
 def test_kora_date_field_is_used_by_features() -> None:
@@ -278,3 +279,26 @@ def test_get_urls_survives_engine_errors(
 
 def test_other_admin_sites_are_not_hooked() -> None:
     assert not hasattr(_site(Customer), "_kora_installed")
+
+
+def test_get_urls_survives_kora_url_errors(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    site = _site(Customer)
+    bootstrap.install(site)
+
+    def explode(site: object) -> list[object]:
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(bootstrap, "kora_urlpatterns", explode)
+    with caplog.at_level(logging.ERROR, logger="kora"):
+        names = [getattr(p, "name", None) for p in site.get_urls()]
+    assert "kora_fk_search" not in names
+    assert "index" in names
+    assert "could not build its URLs" in caplog.text
+
+
+def test_kora_urls_come_first() -> None:
+    site = _site(Customer)
+    bootstrap.install(site)
+    assert getattr(site.get_urls()[0], "name", None) == "kora_fk_search"

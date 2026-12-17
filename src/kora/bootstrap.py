@@ -22,6 +22,7 @@ from kora.checks import (
     check_settings,
 )
 from kora.conf import get_settings
+from kora.urls import kora_urlpatterns
 
 if TYPE_CHECKING:
     from django.contrib.admin import AdminSite
@@ -45,7 +46,7 @@ def ensure_augmented(site: AdminSite) -> tuple[AugmentResult, ...]:
 
 
 def install(site: AdminSite) -> None:
-    """Wrap ``site.get_urls`` so that admins are augmented before any admin view runs.
+    """Wrap ``site.get_urls``: augment admins first, then prepend Kora's routes.
 
     Only this site *instance* is touched; other admin sites keep stock behaviour.
     """
@@ -58,7 +59,12 @@ def install(site: AdminSite) -> None:
             ensure_augmented(site)
         except Exception:
             logger.exception("Kora could not augment the admin site; it is left as is.")
-        return original_get_urls()
+        try:
+            kora_urls: list[URLResolver | URLPattern] = list(kora_urlpatterns(site))
+        except Exception:
+            logger.exception("Kora could not build its URLs; its endpoints are disabled.")
+            kora_urls = []
+        return [*kora_urls, *original_get_urls()]
 
     # Instance attributes, as documented in ADR 0002: Django's classes stay untouched.
     setattr(site, "get_urls", get_urls)  # noqa: B010 - instance attribute, see above

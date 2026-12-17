@@ -26,7 +26,13 @@ database query, which is forbidden at app-loading time.
     `limit_choices_to`, and performs the same permission checks as Django's
     `AutocompleteJsonView` (view permission on the related model, source field
     belongs to a registered admin the user can access);
-  * related model not registered → `ForeignKeyRawIdWidget`.
+  * related model not registered, or the user cannot view it → `ForeignKeyRawIdWidget`
+    (an autocomplete would only return 403 to that user).
+* Kora's endpoint requires add or change permission on the source model, view
+  permission on the related model, and `to_field_allowed`; it searches
+  `get_queryset(request)` of the related admin (row-level rules apply), applies
+  `limit_choices_to`, pages by slicing (no `COUNT`), and matches the primary key
+  for numeric terms.
 * `autocomplete_fields` is never written as a class attribute, so admin checks stay
   green.
 

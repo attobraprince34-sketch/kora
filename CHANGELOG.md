@@ -24,3 +24,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   (nullable FKs and `a__b` lookups included), removing N+1 queries.
 - Opt-outs: `kora_enabled = False`, `kora_disabled_features`,
   `KORA["disabled_features"]`; system checks `kora.W004` and `kora.W005`.
+- Row estimates from PostgreSQL and MySQL/MariaDB statistics (`kora.db`) and
+  `EstimatedCountPaginator`: unfiltered change lists of large tables run no
+  `COUNT(*)` (`estimated_count` feature).
+- `fk_autocomplete` feature: foreign keys to large tables use an autocomplete or a
+  raw id input; Kora's `/admin/kora/fk-search/` endpoint serves admins without
+  `search_fields`, with Django's permission model.
