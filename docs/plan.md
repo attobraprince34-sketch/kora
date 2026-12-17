@@ -125,7 +125,7 @@ smoke test in CI.
 
 ## Contradictions and ambiguities found in the brief (with proposed resolution)
 
-**Q1 — Conflicting project rules (blocking).** `C:\Users\…\Desktop\CLAUDE.md` belongs to
+**Q1 — Conflicting project rules. RESOLVED (2026-12-17): Kora is a new, independent project; `kora/CLAUDE.md` states that the Desktop file does not apply.** Original note: `C:\Users\…\Desktop\CLAUDE.md` belongs to
 the *Tontine REMUCI* project but sits in a parent folder, so it is loaded for Kora too.
 It conflicts with this brief: it requires Django REST Framework, PostgreSQL only and
 "never SQLite" in tests, `uv`, French docs, a `src/modules/` layout, `make check`, etc.
