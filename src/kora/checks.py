@@ -6,17 +6,22 @@ raising at runtime.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from django.apps import apps
+from django.contrib import admin
 from django.core import checks
 
+from kora import compat
 from kora.conf import get_setting_issues
+from kora.introspection.heuristics import date_override
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
     from django.apps import AppConfig
+    from django.contrib.admin import ModelAdmin
+    from django.db.models import Model
 
 KORA_APP = "kora"
 ADMIN_APP = "django.contrib.admin"
@@ -62,3 +67,33 @@ def check_settings(
         else:
             messages.append(checks.Warning(issue.message, obj="settings.KORA", id="kora.W003"))
     return messages
+
+
+def model_admin_messages(
+    registry: Mapping[type[Model], ModelAdmin[Any]],
+) -> list[checks.CheckMessage]:
+    """Validate the optional ``kora_*`` attributes of registered admins."""
+    messages: list[checks.CheckMessage] = []
+    for model, model_admin in registry.items():
+        name = getattr(model_admin, "kora_date_field", None)
+        if name is None:
+            continue
+        if not isinstance(name, str) or date_override(model._meta.concrete_fields, name) is None:
+            messages.append(
+                checks.Error(
+                    f"kora_date_field = {name!r} is not a date field of {model._meta.label}; "
+                    "Kora falls back to automatic detection.",
+                    obj=type(model_admin),
+                    id="kora.E002",
+                )
+            )
+    return messages
+
+
+def check_model_admins(
+    app_configs: Sequence[AppConfig] | None = None, **kwargs: object
+) -> list[checks.CheckMessage]:
+    """Check the ``kora_*`` attributes of the admins registered on ``admin.site``."""
+    if not apps.is_installed(ADMIN_APP):
+        return []
+    return model_admin_messages(compat.get_registry(admin.site))

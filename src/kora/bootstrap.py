@@ -10,7 +10,7 @@ import logging
 
 from django.core import checks
 
-from kora.checks import check_installed_apps, check_settings
+from kora.checks import check_installed_apps, check_model_admins, check_settings
 from kora.conf import get_settings
 
 logger = logging.getLogger("kora")
@@ -21,6 +21,7 @@ def run() -> None:
     try:
         checks.register(check_installed_apps, checks.Tags.compatibility)
         checks.register(check_settings, checks.Tags.compatibility)
+        checks.register(check_model_admins, checks.Tags.admin)
         get_settings()
     except Exception:
         logger.exception("Kora failed to start; the Django admin is left untouched.")

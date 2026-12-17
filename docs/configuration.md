@@ -56,5 +56,6 @@ class OrderAdmin(admin.ModelAdmin):
 | `kora.W002` | Warning | `django.contrib.admin` is not installed: Kora has nothing to enhance. |
 | `kora.W003` | Warning | Unknown key in `KORA` (ignored). |
 | `kora.E001` | Error | `KORA` is not a dict, or a value is invalid (the default is used). |
+| `kora.E002` | Error | A `ModelAdmin.kora_date_field` does not name a `DateField`/`DateTimeField` of its model (automatic detection is used). |
 
 Silence a check with Django's `SILENCED_SYSTEM_CHECKS`, e.g. `["kora.W003"]`.

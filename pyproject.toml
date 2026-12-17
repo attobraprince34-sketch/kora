@@ -114,7 +114,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "D", "ANN", "PLR2004", "FBT"]
+# DJ008: throwaway models declared inside tests need no __str__.
+"tests/**" = ["S101", "D", "ANN", "PLR2004", "FBT", "DJ008"]
 "noxfile.py" = ["D", "ANN"]
 
 [tool.ruff.lint.flake8-tidy-imports]

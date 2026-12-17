@@ -1,7 +1,17 @@
+import pytest
+from django.contrib import admin
 from django.core import checks
-from django.test import override_settings
+from django.test import modify_settings, override_settings
 
-from kora.checks import check_installed_apps, check_settings, installed_apps_messages
+from kora import compat
+from kora.checks import (
+    check_installed_apps,
+    check_model_admins,
+    check_settings,
+    installed_apps_messages,
+    model_admin_messages,
+)
+from tests.testapp.models import Order
 
 
 def _ids(messages: list[checks.CheckMessage]) -> list[str | None]:
@@ -40,3 +50,33 @@ def test_settings_check_reports_errors_and_warnings() -> None:
 @override_settings(KORA=["not", "a", "dict"])
 def test_settings_check_reports_non_dict() -> None:
     assert _ids(check_settings()) == ["kora.E001"]
+
+
+def test_model_admin_check_is_silent_for_the_test_project() -> None:
+    assert check_model_admins() == []
+
+
+def _site_with(admin_class: type[admin.ModelAdmin]) -> admin.AdminSite:
+    site = admin.AdminSite(name="checks_test")
+    site.register(Order, admin_class)
+    return site
+
+
+@pytest.mark.parametrize("value", ["placed_at", "updated_at", None])
+def test_valid_kora_date_field(value: str | None) -> None:
+    attrs = {} if value is None else {"kora_date_field": value}
+    site = _site_with(type("OrderAdmin", (admin.ModelAdmin,), attrs))
+    assert model_admin_messages(compat.get_registry(site)) == []
+
+
+@pytest.mark.parametrize("value", ["missing", "total", 3])
+def test_invalid_kora_date_field(value: object) -> None:
+    site = _site_with(type("OrderAdmin", (admin.ModelAdmin,), {"kora_date_field": value}))
+    messages = model_admin_messages(compat.get_registry(site))
+    assert _ids(messages) == ["kora.E002"]
+    assert "testapp.Order" in messages[0].msg
+
+
+def test_model_admin_check_without_admin_app() -> None:
+    with modify_settings(INSTALLED_APPS={"remove": ["django.contrib.admin"]}):
+        assert check_model_admins() == []

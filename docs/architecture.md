@@ -138,22 +138,33 @@ in the MRO **before** `django.contrib.admin.options.ModelAdmin` (or
 
 ## 6. Introspection (`introspection/`)
 
+`build_profile(model, date_field=None) -> ModelProfile` is pure (no SQL, proven by a
+`django_assert_num_queries(0)` test). `get_profile()` is the cached, fail-safe entry
+point used by the other layers: on error it logs and returns an empty profile.
+
 `ModelProfile` (frozen dataclass):
 
 ```
-model_label, verbose names
-date_field        : str | None    (+ reason: "override" | "auto_now_add" | "name" | "first")
-choice_fields     : tuple[str, ...]
-boolean_fields    : tuple[str, ...]
-numeric_fields    : tuple[str, ...]
-foreign_keys      : tuple[FKInfo, ...]   (name, related model label, nullable)
-searchable_fields : tuple[str, ...]      (CharField/EmailField/SlugField…, unique first)
+model, label           : the model class and "app_label.ModelName"
+date_field             : DateFieldInfo(name, reason, has_time) | None
+choice_fields          : tuple[str, ...]
+boolean_fields         : tuple[str, ...]
+numeric_fields         : tuple[str, ...]
+foreign_keys           : tuple[ForeignKeyInfo(name, related_label, nullable), ...]
+searchable_fields      : tuple[str, ...]
 ```
 
-Heuristics live in `heuristics.py` as small pure functions taking `Field` objects,
-each with a docstring stating the rule; one unit test per rule. Date field priority:
-`kora_date_field` > `auto_now_add=True` > known names (`created_at`, `created`,
-`date_joined`, `timestamp`, `date`) > first `DateTimeField` > first `DateField`.
+Rules (`heuristics.py`, one function per rule, one test per rule). Only concrete,
+non-primary-key columns are considered.
+
+| Profile entry | Rule |
+|---|---|
+| Date field | `kora_date_field` (if it names a date field) > `auto_now_add=True` > known names `created_at`, `created`, `date_joined`, `timestamp`, `date` (in this order) > first `DateTimeField` > first `DateField`. `auto_now=True` fields (modification dates) are never chosen automatically. |
+| Choices | Non-relational fields with `choices`. |
+| Booleans | `BooleanField` (nullable included). |
+| Numerics | Integer, decimal and float fields without `choices`; primary and foreign keys excluded. |
+| Foreign keys | Forward `ForeignKey` / `OneToOneField`, except multi-table inheritance parent links and unresolved lazy references. |
+| Searchable | `CharField` and subclasses (`EmailField`, `SlugField`…), unique ones first; `TextField` (too costly to scan), choices fields and names containing `password`, `secret`, `token`, `api_key`, `hash`, `otp` are excluded. |
 
 ## 7. Database counting (`db/`)
 
