@@ -156,7 +156,7 @@ possibly filtered objects. *Proposal:* all actions if the user has
 `admin.view_logentry` (superusers included), otherwise only their own; in both cases
 restricted to content types they can view.
 
-**Q7 — Inlines.** Large FK `<select>`s also appear in inlines (e.g. OrderLine → Product),
+**Q7 — Inlines. RESOLVED (before phase 9): `fk_autocomplete` extended to inlines (`inline_fk_autocomplete`); `select_related` for inlines not needed (inline forms render widgets, not related objects).** Large FK `<select>`s also appear in inlines (e.g. OrderLine → Product),
 but inlines are not in `admin.site._registry`. *Proposal:* apply `fk_autocomplete`
 (and `select_related` for tabular inlines) to inline classes through the parent admin's
 `get_inline_instances` mixin, same "never override" rule. This slightly widens F5 —

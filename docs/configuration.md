@@ -29,7 +29,7 @@ KORA = {
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. `0` disables the cache. |
-| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `csv_export`. |
+| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `inline_fk_autocomplete`, `csv_export`. Disabling `fk_autocomplete` disables it in inlines too. |
 
 Settings are read once and cached. Invalid values never raise at runtime: the
 default value is used and a system check reports the problem.

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from kora.augment.base import admin_disabled_features
 from kora.augment.features.csv_export import CsvExportFeature
 from kora.augment.features.estimated_count import EstimatedCountFeature
 from kora.augment.features.fk_autocomplete import FkAutocompleteFeature
+from kora.augment.features.inline_fk_autocomplete import InlineFkAutocompleteFeature
 from kora.augment.features.select_related import SelectRelatedFeature
 from kora.augment.features.smart_list_display import SmartListDisplayFeature
 
@@ -38,14 +40,6 @@ class FeatureRegistry:
         return tuple(feature for feature in self._features if feature.key not in disabled)
 
 
-def admin_disabled_features(admin_class: type) -> frozenset[str]:
-    """Read ``kora_disabled_features``; an invalid value disables nothing (see kora.W005)."""
-    value = getattr(admin_class, "kora_disabled_features", ())
-    if isinstance(value, (list, tuple, set, frozenset)) and all(isinstance(v, str) for v in value):
-        return frozenset(value)
-    return frozenset()
-
-
 def default_registry() -> FeatureRegistry:
     """Kora's features. To add one: create a module in ``features/`` and list it here.
 
@@ -58,6 +52,7 @@ def default_registry() -> FeatureRegistry:
             SelectRelatedFeature(),
             EstimatedCountFeature(),
             FkAutocompleteFeature(),
+            InlineFkAutocompleteFeature(),
             CsvExportFeature(),
         ]
     )

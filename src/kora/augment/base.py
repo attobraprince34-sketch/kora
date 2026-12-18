@@ -53,6 +53,14 @@ def any_customised(admin_class: type, *names: str) -> bool:
     return any(is_customised(admin_class, name) for name in names)
 
 
+def admin_disabled_features(admin_class: type) -> frozenset[str]:
+    """Read ``kora_disabled_features``; an invalid value disables nothing (see kora.W005)."""
+    value = getattr(admin_class, "kora_disabled_features", ())
+    if isinstance(value, (list, tuple, set, frozenset)) and all(isinstance(v, str) for v in value):
+        return frozenset(value)
+    return frozenset()
+
+
 class Feature(ABC):
     """One improvement Kora can bring to a ``ModelAdmin``.
 

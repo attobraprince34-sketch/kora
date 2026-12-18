@@ -28,7 +28,8 @@ database query, which is forbidden at app-loading time.
     belongs to a registered admin the user can access);
   * related model not registered, or the user cannot view it → `ForeignKeyRawIdWidget`
     (an autocomplete would only return 403 to that user).
-* Kora's endpoint requires add or change permission on the source model, view
+* Kora's endpoint requires add or change permission on the source model (through
+  its admin, or its model permissions when the model is only edited as an inline), view
   permission on the related model, and `to_field_allowed`; it searches
   `get_queryset(request)` of the related admin (row-level rules apply), applies
   `limit_choices_to`, pages by slicing (no `COUNT`), and matches the primary key
@@ -41,4 +42,9 @@ database query, which is forbidden at app-loading time.
 * + No giant `<select>`; reuses Django's widget and assets (no new JS).
 * − Kora's search endpoint must be kept in sync with Django's autocomplete JSON
   contract across versions (covered by integration tests on the matrix).
-* − Inlines are not covered in V1 unless validated (open question Q7 in the plan).
+* Inlines (Q7, resolved): the `inline_fk_autocomplete` feature makes the parent
+  admin's `get_inlines` return generated `Kora<Inline>` subclasses carrying the same
+  mixin. Django still instantiates and permission-checks them (`max_num`, add/change
+  rights). An inline with its own `formfield_for_foreignkey`, `kora_enabled = False`
+  or a `kora_disabled_features` entry is kept as is, and so is a parent whose
+  `get_inlines` is customised.

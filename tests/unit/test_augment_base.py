@@ -5,8 +5,14 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import User
 
-from kora.augment.base import AugmentContext, Feature, any_customised, is_customised
-from kora.augment.registry import FeatureRegistry, admin_disabled_features, default_registry
+from kora.augment.base import (
+    AugmentContext,
+    Feature,
+    admin_disabled_features,
+    any_customised,
+    is_customised,
+)
+from kora.augment.registry import FeatureRegistry, default_registry
 from kora.conf import KoraSettings
 from kora.introspection import build_profile
 
@@ -105,6 +111,7 @@ def test_default_registry_order() -> None:
         "select_related",
         "estimated_count",
         "fk_autocomplete",
+        "inline_fk_autocomplete",
         "csv_export",
     )
 
@@ -115,6 +122,7 @@ def test_enabled_for_respects_settings_and_admin() -> None:
     assert [f.key for f in registry.enabled_for(_ctx(Plain, settings))] == [
         "smart_list_display",
         "estimated_count",
+        "inline_fk_autocomplete",
         "csv_export",
     ]
 
@@ -124,9 +132,13 @@ def test_enabled_for_respects_settings_and_admin() -> None:
     assert [f.key for f in registry.enabled_for(_ctx(OptOut))] == [
         "select_related",
         "fk_autocomplete",
+        "inline_fk_autocomplete",
         "csv_export",
     ]
-    assert [f.key for f in registry.enabled_for(_ctx(OptOut, settings))] == ["csv_export"]
+    assert [f.key for f in registry.enabled_for(_ctx(OptOut, settings))] == [
+        "inline_fk_autocomplete",
+        "csv_export",
+    ]
 
 
 @pytest.mark.parametrize(

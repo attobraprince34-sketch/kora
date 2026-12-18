@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final
 
 from django.apps import apps
+from django.contrib.auth import get_permission_codename
 from django.core.exceptions import FieldDoesNotExist, PermissionDenied
 from django.db.models import Q
 
@@ -56,15 +57,31 @@ def _source_field(query: FkSearchQuery) -> tuple[type[Model], ForeignKey[Any, An
     return model, field
 
 
+def _can_edit(
+    request: HttpRequest, source_admin: ModelAdmin[Any] | None, source: type[Model]
+) -> bool:
+    """Whether the user may fill the foreign key: add or change permission on ``source``.
+
+    An unregistered model is edited through an inline: its model permissions apply,
+    as in Django's ``InlineModelAdmin``.
+    """
+    if source_admin is not None:
+        return source_admin.has_add_permission(request) or source_admin.has_change_permission(
+            request
+        )
+    opts = source._meta
+    return any(
+        request.user.has_perm(f"{opts.app_label}.{get_permission_codename(action, opts)}")
+        for action in ("add", "change")
+    )
+
+
 def _check_access(
     request: HttpRequest, site: AdminSite, source: type[Model], field: ForeignKey[Any, Any]
 ) -> ModelAdmin[Any]:
     """Return the related admin, or raise ``PermissionDenied``."""
     registry = compat.get_registry(site)
-    source_admin = registry.get(source)
-    if source_admin is None or not (
-        source_admin.has_add_permission(request) or source_admin.has_change_permission(request)
-    ):
+    if not _can_edit(request, registry.get(source), source):
         raise PermissionDenied
     related_admin = registry.get(field.remote_field.model)
     if related_admin is None or not related_admin.has_view_permission(request):

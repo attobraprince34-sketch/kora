@@ -51,6 +51,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   against formula injection.
 - French and English translations of every Kora string (`kora/locale`), with the
   `i18n` nox session and CI check.
+- `inline_fk_autocomplete` feature: foreign keys to large tables in inlines get
+  the same autocomplete or raw id widgets as in forms; Kora's search endpoint
+  accepts models only edited through an inline (their model permissions apply).
 - Playwright smoke tests (`nox -s e2e`): login, dashboard, error states, command
   palette, theme, change list and CSV download, forms, mobile sidebar, French.
 
