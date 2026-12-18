@@ -90,7 +90,8 @@ choose a heavier toolkit if you want to redesign the admin itself.
 * [Configuration](docs/configuration.md) · [Performance](docs/performance.md) ·
   [Architecture](docs/architecture.md) · [Decisions (ADRs)](docs/adr/) ·
   [Development](docs/development.md) · [Changelog](CHANGELOG.md)
-* Build the site locally: `nox -s docs` (MkDocs Material, output in `site/`).
+* Online: <https://attobraprince34-sketch.github.io/kora/> · build it locally with
+  `nox -s docs` (MkDocs Material, output in `site/`).
 
 ## License
 

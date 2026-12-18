@@ -33,6 +33,12 @@ classifiers = [
 ]
 dependencies = ["Django>=4.2"]
 
+[project.urls]
+Homepage = "https://github.com/attobraprince34-sketch/kora"
+Documentation = "https://attobraprince34-sketch.github.io/kora/"
+Changelog = "https://github.com/attobraprince34-sketch/kora/blob/main/CHANGELOG.md"
+Issues = "https://github.com/attobraprince34-sketch/kora/issues"
+
 [dependency-groups]
 test = [
     "pytest>=8.3",
