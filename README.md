@@ -1,8 +1,15 @@
 # Kora
 
-> A modern, fast and zero-config skin and toolkit for the Django admin.
+**A modern, fast, zero-config Django admin.** Add one line to `INSTALLED_APPS`: your
+existing admin gets a new theme, a dashboard, a command palette, CSV exports and
+large-table performance fixes. You keep your `ModelAdmin` classes as they are.
 
-**Status: under development (pre-0.1.0).** Nothing is published on PyPI yet.
+![Kora dashboard](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/dashboard-light.png)
+
+> **Status: 0.1.0, alpha.** Django 4.2 – 6.1, Python 3.10 – 3.14, SQLite, PostgreSQL,
+> MySQL/MariaDB. Not on PyPI yet.
+
+## Install
 
 ```bash
 pip install django-kora
@@ -16,19 +23,75 @@ INSTALLED_APPS = [
 ]
 ```
 
-That is all: no `urls.py` change, no base class to inherit from.
+That is all: no `urls.py` change, no base class, no settings, no migration. Remove
+the line and you are back to the stock admin.
 
-See [`docs/architecture.md`](docs/architecture.md) and [`docs/plan.md`](docs/plan.md).
+## What you get
 
-## Development
+| | |
+|---|---|
+| **Theme** | Clean light and dark themes on Django's own toggle, collapsible sidebar with a filter, mobile layout, your accent colour and logo. WCAG 2.2 AA contrast for any accent. |
+| **Dashboard** | KPI cards with trends and sparklines, an activity curve, donuts, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. |
+| **Command palette** | `Ctrl+K` / `⌘K`: jump to any page, search objects across every admin that declares `search_fields`. |
+| **CSV export** | A streaming "Export as CSV" action on every change list, with its columns and protection against formula injection. |
+| **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. |
+| **Safe by default** | Every endpoint behind `admin_view` and your permissions, row filters of `get_queryset` honoured, strict-CSP compatible (no inline script or style). If Kora fails, the stock admin keeps working. |
+| **Languages** | English and French. |
 
-```bash
-uv venv && uv pip install -e . --group dev
-pytest                       # SQLite
-KORA_TEST_DB=postgres pytest # needs the services from docker-compose.yml
-nox -l                       # full matrix
-nox -s e2e                   # Playwright smoke tests (KORA_E2E_CHANNEL=msedge: use Edge)
-nox -s i18n                  # regenerate translations (needs GNU gettext)
+| Dark theme | Command palette |
+|---|---|
+| ![Dark theme](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/dashboard-dark.png) | ![Command palette](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/command-palette.png) |
+
+## Optional settings
+
+```python
+KORA = {
+    "brand": "Acme back office",
+    "accent": "#0f766e",
+    "logo": "img/logo.svg",  # a static file
+    "disabled_features": ["csv_export"],
+}
 ```
 
-License: MIT.
+Per admin: `kora_enabled = False`, `kora_disabled_features`, `kora_dashboard`,
+`kora_date_field`, `kora_kpi_sum`. See the
+[configuration guide](docs/configuration.md).
+
+## Try the demo
+
+```bash
+git clone https://github.com/attobraprince34-sketch/kora.git && cd kora
+pip install -e . && cd example_project
+python manage.py migrate
+python manage.py seed_demo          # 100,000 orders, about 30 seconds
+python manage.py createsuperuser
+python manage.py runserver          # http://127.0.0.1:8000/admin/
+```
+
+## How it compares
+
+An honest summary, based on each project's documentation as of December 2026. They
+are mature projects with features Kora does not have; corrections are welcome.
+
+| | Kora | django-jazzmin | django-unfold | django-grappelli | django-admin-interface |
+|---|---|---|---|---|---|
+| Setup | one line in `INSTALLED_APPS` | `INSTALLED_APPS` + optional settings dict | `INSTALLED_APPS` + admins inherit Unfold's classes | `INSTALLED_APPS` + `urls.py` entry | `INSTALLED_APPS` + migrations |
+| Your `ModelAdmin` classes | unchanged | unchanged | changed (new base classes) | unchanged | unchanged |
+| Dashboard | automatic, from your models | stock index, restyled | built from your own code | configured dashboard module | — |
+| Automatic large-table optimisations | estimated counts, joins, FK autocomplete | no (Django's manual options) | no (Django's manual options) | no (per-field autocomplete lookups) | no (Django's manual options) |
+| Customisation depth | settings and admin attributes | settings and UI customiser | extensive (components, filters, actions) | extensive | theme editor in the admin |
+| Runtime dependencies | Django only | Django only | Django only | Django only | Django + extra packages |
+
+Kora's choice is to improve the admin you already have rather than to replace it:
+choose a heavier toolkit if you want to redesign the admin itself.
+
+## Documentation
+
+* [Configuration](docs/configuration.md) · [Performance](docs/performance.md) ·
+  [Architecture](docs/architecture.md) · [Decisions (ADRs)](docs/adr/) ·
+  [Development](docs/development.md) · [Changelog](CHANGELOG.md)
+* Build the site locally: `nox -s docs` (MkDocs Material, output in `site/`).
+
+## License
+
+MIT. Bundles the Inter font (SIL Open Font License) and uPlot (MIT).

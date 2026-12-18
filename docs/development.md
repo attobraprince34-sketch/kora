@@ -1,0 +1,44 @@
+# Development
+
+## Setup
+
+```bash
+uv sync                      # Python dependencies (dev group), creates .venv
+npm ci --prefix frontend     # only to change the CSS / JavaScript
+```
+
+## Tests and checks
+
+| Command | What it runs |
+|---|---|
+| `pytest` | the test suite on SQLite (in-memory) |
+| `KORA_TEST_DB=postgres pytest` | the same on PostgreSQL (`docker compose up -d`; `mysql` too) |
+| `nox -l` | lists every session |
+| `nox -s lint typecheck` | ruff (lint, format) and mypy `--strict` |
+| `nox -s tests` | 16 Python × Django combinations on SQLite |
+| `nox -s tests_db` | oldest and newest Django on PostgreSQL and MySQL |
+| `nox -s e2e` | Playwright smoke tests (`KORA_E2E_CHANNEL=msedge` to use Edge) |
+| `nox -s example` | the demo project's tests, against the built wheel |
+| `nox -s build` | sdist and wheel, `twine check`, wheel contents |
+| `nox -s assets` | rebuilds the front end, fails if the committed build differs |
+| `nox -s i18n` | regenerates the translation catalogs (needs GNU gettext); `-- --check` in CI |
+| `nox -s docs` | builds this site with `mkdocs build --strict` |
+
+Coverage must stay at or above 90 %; warnings are errors.
+
+## Front end
+
+Sources in `frontend/src` (vanilla JavaScript, Tailwind CSS v4, uPlot), bundled by
+esbuild into `src/kora/static/kora/` with `npm run build --prefix frontend`. The
+build is committed and must stay under 200 KB (JS + CSS). No inline script or
+style: data goes through `json_script` or `<meta>` tags.
+
+## Translations
+
+Every user-visible string lives in Python or the templates. After adding one, run
+`nox -s i18n` (or `django-admin makemessages` in `src/kora`), translate it in
+`src/kora/locale/fr/LC_MESSAGES/django.po` and commit the `.po` and `.mo` files.
+
+## Architecture and decisions
+
+Start with [Architecture](architecture.md), then the [ADRs](adr/0001-augmentation-by-dynamic-subclass.md).

@@ -1,0 +1,61 @@
+site_name: Kora
+site_description: A modern, fast, zero-config Django admin.
+repo_url: https://github.com/attobraprince34-sketch/kora
+repo_name: kora
+edit_uri: ""
+strict: true
+
+theme:
+  name: material
+  font: false  # no Google Fonts request
+  features:
+    - navigation.sections
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+
+not_in_nav: |
+  plan.md
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Configuration: configuration.md
+  - Performance: performance.md
+  - Architecture: architecture.md
+  - Development: development.md
+  - Decisions:
+      - adr/0001-augmentation-by-dynamic-subclass.md
+      - adr/0002-url-wiring-and-augmentation-trigger.md
+      - adr/0003-estimated-count.md
+      - adr/0004-frontend-without-framework.md
+      - adr/0005-templates-and-csp.md
+      - adr/0006-fk-autocomplete.md
+      - adr/0007-supported-versions.md
+      - adr/0008-dashboard.md
+      - adr/0009-command-palette-and-csv-export.md
+      - adr/0010-accessible-colours-i18n-and-e2e.md
+  - Changelog: changelog.md

@@ -1,7 +1,7 @@
 # V1 implementation plan
 
-> Status: **draft (Phase 0)**, waiting for maintainer validation. Questions Q1–Q12
-> at the bottom must be answered (or the proposed defaults accepted) before Phase 1.
+> Status: **done** — phases 0 to 9 delivered in 0.1.0. Kept as the record of the V1
+> plan and of the answers to questions Q1–Q12.
 
 ## Phase 1 — Foundation
 

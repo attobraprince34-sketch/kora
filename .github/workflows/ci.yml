@@ -55,6 +55,22 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uvx nox -s e2e
 
+  example:
+    name: example (demo project on the built wheel)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx nox -s example
+
+  docs:
+    name: docs (mkdocs build --strict)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx nox -s docs
+
   list-sessions:
     runs-on: ubuntu-latest
     outputs:

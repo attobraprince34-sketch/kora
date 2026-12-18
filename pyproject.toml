@@ -41,6 +41,7 @@ test = [
 ]
 postgres = ["psycopg[binary]>=3.2"]
 e2e = ["playwright>=1.49"]
+docs = ["mkdocs-material>=9.5"]
 mysql = ["mysqlclient>=2.2"]
 lint = [
     "ruff>=0.17",
@@ -102,7 +103,7 @@ exclude_also = [
 target-version = "py310"
 line-length = 99
 src = ["src", "tests"]
-extend-exclude = ["tests/testapp/migrations"]
+extend-exclude = ["tests/testapp/migrations", "example_project/shop/migrations"]
 
 [tool.ruff.lint]
 select = [
@@ -119,6 +120,9 @@ ignore = [
 # DJ008: throwaway models declared inside tests need no __str__.
 "tests/**" = ["S101", "D", "ANN", "PLR2004", "FBT", "DJ008"]
 "noxfile.py" = ["D", "ANN"]
+"example_project/tests/**" = ["S101", "D", "ANN", "PLR2004", "FBT"]
+# The demo reads like any Django project: declarative classes, list attributes.
+"example_project/**" = ["D101", "D106", "RUF012"]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"

@@ -6,6 +6,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-18
+
+First release.
+
 ### Added
 
 - Project foundation: `src/` layout, hatchling build, `KoraConfig`, typed
@@ -56,6 +60,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   accepts models only edited through an inline (their model permissions apply).
 - Playwright smoke tests (`nox -s e2e`): login, dashboard, error states, command
   palette, theme, change list and CSV download, forms, mobile sidebar, French.
+- Demo project (`example_project/`): a shop whose admin is plain Django, and a
+  deterministic `seed_demo` command (100,000 orders by default, no extra
+  dependency); its smoke tests run against the built wheel (`nox -s example`).
+- Documentation site (MkDocs Material, `nox -s docs`), getting-started and
+  development guides, screenshots and a comparison table in the README.
 
 ### Changed
 
@@ -73,3 +82,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - The close button of messages was labelled from the page language in JavaScript
   ("Fermer"/"Close" only); it now uses the translated catalog. The palette no
   longer says "1 results".
+- Dashboard donuts: in narrow cards the legend moves below the chart instead of
+  cutting its labels.
+
+[Unreleased]: https://github.com/attobraprince34-sketch/kora/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/attobraprince34-sketch/kora/releases/tag/v0.1.0

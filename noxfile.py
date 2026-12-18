@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from pathlib import Path
 
 import nox
@@ -100,6 +101,29 @@ def e2e(session: nox.Session) -> None:
     )
 
 
+@nox.session(python="3.13")
+def example(session: nox.Session) -> None:
+    """Run the demo project's smoke tests on the built wheel (proves what the wheel ships)."""
+    dist = Path(session.create_tmp()) / "wheel"
+    shutil.rmtree(dist, ignore_errors=True)
+    session.install("build")
+    session.run("python", "-m", "build", "--wheel", "--outdir", str(dist))
+    (wheel,) = dist.glob("django_kora-*.whl")
+    requirements = nox.project.dependency_groups(PYPROJECT, "test")
+    session.install(
+        "--reinstall-package", "django-kora", str(wheel), *requirements, "Django~=6.1.0"
+    )
+    with session.chdir(ROOT / "example_project"):
+        session.run("pytest", *session.posargs, env={"KORA_EXAMPLE_WHEEL": "1"})
+
+
+@nox.session(python="3.13")
+def docs(session: nox.Session) -> None:
+    """Build the documentation site (MkDocs Material) into ``site/``, warnings as errors."""
+    session.install(*nox.project.dependency_groups(PYPROJECT, "docs"))
+    session.run("mkdocs", "build", "--strict")
+
+
 LOCALES = ["en", "fr"]
 
 
@@ -139,6 +163,7 @@ def i18n(session: nox.Session) -> None:
 @nox.session(python="3.13")
 def build(session: nox.Session) -> None:
     """Build the sdist and wheel, check metadata and wheel contents."""
+    shutil.rmtree(ROOT / "dist", ignore_errors=True)  # stale artefacts of older versions
     session.install("build", "twine")
     session.run("python", "-m", "build", "--outdir", "dist")
     session.run("twine", "check", "--strict", "dist/*")

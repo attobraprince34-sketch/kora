@@ -380,7 +380,7 @@ body.kora .kora-donut-caption {
 
 body.kora .kora-donut-legend {
   display: grid;
-  flex: 1 1 140px;
+  flex: 1 1 200px; /* below the donut when the card is narrow: labels stay readable */
   gap: var(--kora-space-2);
   margin: 0;
   padding: 0;
