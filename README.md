@@ -4,7 +4,7 @@
 existing admin gets a new theme, a dashboard, a command palette, CSV exports and
 large-table performance fixes. You keep your `ModelAdmin` classes as they are.
 
-![Kora dashboard](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/dashboard-light.png)
+![Kora dashboard](docs/images/dashboard-light.png)
 
 > **Status: 0.1.0, alpha.** Django 4.2 – 6.1, Python 3.10 – 3.14, SQLite, PostgreSQL,
 > MySQL/MariaDB. Not on PyPI yet.
@@ -40,7 +40,7 @@ the line and you are back to the stock admin.
 
 | Dark theme | Command palette |
 |---|---|
-| ![Dark theme](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/dashboard-dark.png) | ![Command palette](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/command-palette.png) |
+| ![Dark theme](docs/images/dashboard-dark.png) | ![Command palette](docs/images/command-palette.png) |
 
 ## Optional settings
 
