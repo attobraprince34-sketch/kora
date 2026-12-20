@@ -113,6 +113,7 @@ def test_default_registry_order() -> None:
         "fk_autocomplete",
         "inline_fk_autocomplete",
         "csv_export",
+        "date_range_filter",
     )
 
 
@@ -124,6 +125,7 @@ def test_enabled_for_respects_settings_and_admin() -> None:
         "estimated_count",
         "inline_fk_autocomplete",
         "csv_export",
+        "date_range_filter",
     ]
 
     class OptOut(admin.ModelAdmin):
@@ -134,10 +136,12 @@ def test_enabled_for_respects_settings_and_admin() -> None:
         "fk_autocomplete",
         "inline_fk_autocomplete",
         "csv_export",
+        "date_range_filter",
     ]
     assert [f.key for f in registry.enabled_for(_ctx(OptOut, settings))] == [
         "inline_fk_autocomplete",
         "csv_export",
+        "date_range_filter",
     ]
 
 

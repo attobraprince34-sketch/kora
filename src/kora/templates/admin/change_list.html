@@ -1,6 +1,11 @@
 {% extends "admin/change_list.html" %}
 {% load i18n %}
 
+{% block search %}{{ block.super }}{% if kora.views and not is_popup %}
+<nav class="kora-views" data-kora-views data-kora-views-title="{{ cl.opts.verbose_name_plural|capfirst }}" aria-label="{% translate 'Saved views' %}"></nav>
+{{ kora.views|json_script:"kora-views-data" }}
+{% endif %}{% endblock %}
+
 {% block pagination %}{{ block.super }}{% if kora and cl.paginator.is_estimated %}
 <p class="kora-estimate">
   <span class="kora-badge" title="{% translate 'Estimated from database statistics: filter the list to get an exact count.' %}">≈ {% translate 'estimated' %}</span>

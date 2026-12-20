@@ -37,6 +37,8 @@ class KoraSettings:
     command_palette: bool = True
     doctor: bool = True
     """Kora Doctor page for superusers (the ``kora_doctor`` command always works)."""
+    saved_views: bool = True
+    """Saved views on change lists, kept in the browser (``localStorage``)."""
     estimated_count_threshold: int = 100_000
     fk_autocomplete_threshold: int = 500
     dashboard_cache_ttl: int = 300
@@ -98,6 +100,7 @@ _VALIDATORS: Mapping[str, Callable[[object], Any]] = {
     "dashboard": _boolean,
     "command_palette": _boolean,
     "doctor": _boolean,
+    "saved_views": _boolean,
     "estimated_count_threshold": _non_negative_int,
     "fk_autocomplete_threshold": _non_negative_int,
     "dashboard_cache_ttl": _non_negative_int,

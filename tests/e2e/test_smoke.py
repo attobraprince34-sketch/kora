@@ -3,11 +3,16 @@
 import csv
 import io
 import re
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
 from django.test import override_settings
+from django.utils import timezone
 from tests.e2e.conftest import ENABLED, SKIP_REASON, login
+from tests.testapp.admin import CustomerAdmin
+
+from kora.filters import DateRangeListFilter
 
 if not ENABLED:
     pytest.skip(SKIP_REASON, allow_module_level=True)
@@ -169,3 +174,43 @@ def test_doctor_page_from_the_user_menu(admin_page: Page) -> None:
     admin_page.get_by_role("link", name="Kora Doctor").click()
     expect(admin_page.get_by_role("heading", name="Kora Doctor")).to_be_visible()
     expect(admin_page.locator(".kora-doctor-score strong")).to_have_text(re.compile(r"^\d{1,3}$"))
+
+
+def test_saved_views_on_a_change_list_and_in_the_palette(admin_page: Page) -> None:
+    customers = admin_page.url + "testapp/customer/"
+    admin_page.goto(customers)
+    expect(admin_page.get_by_role("button", name="Save view")).to_be_disabled()
+    admin_page.locator("#searchbar").fill("ada")
+    admin_page.locator("#searchbar").press("Enter")
+    admin_page.get_by_role("button", name="Save view").click()
+    admin_page.get_by_role("textbox", name="View name").fill("Ada & co")
+    admin_page.get_by_role("textbox", name="View name").press("Enter")
+    expect(admin_page.get_by_role("link", name="Ada & co")).to_have_attribute(
+        "aria-current", "page"
+    )
+
+    admin_page.goto(customers)
+    admin_page.get_by_role("link", name="Ada & co").click()
+    expect(admin_page.locator("#result_list tbody tr")).to_have_count(2)  # Ada, Adaline
+
+    admin_page.goto(admin_page.url.split("testapp/")[0])
+    admin_page.keyboard.press("Control+k")
+    admin_page.keyboard.type("co")
+    expect(admin_page.get_by_role("option", name=re.compile("Ada & co"))).to_be_visible()
+    admin_page.keyboard.press("Escape")
+
+    admin_page.goto(customers)
+    admin_page.get_by_role("button", name="Delete the view Ada & co").click()
+    expect(admin_page.get_by_role("link", name="Ada & co")).to_have_count(0)
+
+
+def test_date_range_filter(admin_page: Page, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(CustomerAdmin, "list_filter", (("created_at", DateRangeListFilter),))
+    admin_page.goto(admin_page.url + "testapp/customer/")
+    expect(admin_page.locator("#result_list tbody tr")).to_have_count(5)
+    form = admin_page.locator("[data-kora-date-range]")
+    today = timezone.localdate()
+    form.get_by_label("From").fill((today - timedelta(days=7)).isoformat())
+    form.get_by_role("button", name="Apply").click()
+    expect(admin_page.locator("#result_list tbody tr")).to_have_count(2)  # 0 and 5 days old
+    assert "created_at__to" not in admin_page.url  # the empty date is left out

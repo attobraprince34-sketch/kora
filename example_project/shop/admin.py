@@ -23,7 +23,7 @@ class CustomerAdmin(admin.ModelAdmin):
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     search_fields = ["name", "sku"]
-    list_filter = ["status", "category"]
+    list_filter = ["status", "category", "released_on"]
 
 
 class OrderLineInline(admin.TabularInline):
@@ -34,5 +34,5 @@ class OrderLineInline(admin.TabularInline):
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
     inlines = [OrderLineInline]
-    list_filter = ["status"]
+    list_filter = ["status", "placed_at"]
     kora_kpi_sum = ["total"]

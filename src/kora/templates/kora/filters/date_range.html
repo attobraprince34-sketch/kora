@@ -1,0 +1,26 @@
+{% load i18n %}
+<details data-filter-title="{{ title }}" open>
+  <summary>
+    {% blocktranslate with filter_title=title %} By {{ filter_title }} {% endblocktranslate %}
+  </summary>
+  <ul>
+  {% for choice in choices %}{% if not choice.kora_range %}
+    <li{% if choice.selected %} class="selected"{% endif %}>
+    <a href="{{ choice.query_string|iriencode }}">{{ choice.display }}</a></li>
+  {% endif %}{% endfor %}
+  </ul>
+  {% for choice in choices %}{% if choice.kora_range %}
+  <form class="kora-date-range" method="get" data-kora-date-range>
+    {% for name, value in choice.hidden %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <label class="kora-date-range__field">
+      <span>{% translate 'From' %}</span>
+      <input type="date" name="{{ choice.since_name }}" value="{{ choice.since }}">
+    </label>
+    <label class="kora-date-range__field">
+      <span>{% translate 'To' %}</span>
+      <input type="date" name="{{ choice.to_name }}" value="{{ choice.to }}">
+    </label>
+    <button type="submit" class="button">{% translate 'Apply' %}</button>
+  </form>
+  {% endif %}{% endfor %}
+</details>

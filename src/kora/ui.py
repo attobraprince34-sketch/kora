@@ -88,13 +88,17 @@ def _palette_items(site: AdminSite, available_apps: list[dict[str, Any]]) -> lis
     return items
 
 
-def palette_context(site: AdminSite, available_apps: list[dict[str, Any]]) -> dict[str, object]:
+def palette_context(
+    site: AdminSite, available_apps: list[dict[str, Any]], views_key: str = ""
+) -> dict[str, object]:
     """Build the command palette data, passed to ``palette.js`` with ``json_script``."""
     return {
         "searchUrl": reverse(f"{site.name}:kora_search"),
         "items": _palette_items(site, available_apps),
+        "viewsKey": views_key,
         "strings": {
             "pages": gettext("Pages"),
+            "views": gettext("Saved views"),
             "objects": gettext("Objects"),
             "searching": gettext("Searching…"),
             "noResults": gettext("No results."),
@@ -114,6 +118,35 @@ def annotate_icons(site: AdminSite, available_apps: list[dict[str, Any]]) -> Non
             if model is None:
                 continue
             entry["kora_icon"] = icon_for_model(model, site._registry.get(model))
+
+
+def views_key(site: AdminSite, request: HttpRequest | None) -> str:
+    """``localStorage`` key of the user's saved views; empty when there is no user.
+
+    One key per site and user, so that people sharing a browser keep their own views.
+    """
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return ""
+    return f"kora.views.{site.name}.{user.pk}"
+
+
+def views_context(key: str) -> dict[str, object]:
+    """Build the data of the saved views bar, passed to ``views.js`` with ``json_script``."""
+    return {
+        "key": key,
+        "strings": {
+            "label": gettext("Saved views"),
+            "save": gettext("Save view"),
+            "saveHint": gettext("Filter, search or sort the list, then save it as a view."),
+            "name": gettext("View name"),
+            "confirm": gettext("Save"),
+            "cancel": gettext("Cancel"),
+            "delete": gettext("Delete the view %(name)s"),
+            "full": gettext("This list already has %(count)s views: delete one first."),
+            "storage": gettext("Your browser does not let Kora keep views."),
+        },
+    }
 
 
 def _doctor_url(site: AdminSite) -> str:
@@ -150,6 +183,9 @@ def build_ui_context(
             annotate_icons(site, available_apps)
         except Exception:
             logger.exception("Kora could not choose the model icons.")
+    key = views_key(site, request) if settings.saved_views else ""
+    if key:
+        context["views"] = views_context(key)
     if settings.command_palette and available_apps:
-        context["palette"] = palette_context(site, available_apps)
+        context["palette"] = palette_context(site, available_apps, key)
     return context

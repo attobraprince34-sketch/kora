@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
     from django.contrib.admin import AdminSite, ModelAdmin
-    from django.db.models import Model, QuerySet
+    from django.db.models import Field, Model, QuerySet
     from django.http import HttpRequest
 
 DJANGO_VERSION: Final[tuple[int, int]] = (django.VERSION[0], django.VERSION[1])
@@ -46,6 +46,27 @@ def legacy_index_together(model: type[Model]) -> tuple[tuple[str, ...], ...]:
     """``Meta.index_together`` of ``model``: removed in Django 5.1, empty there."""
     value = getattr(model._meta, "index_together", None) or ()
     return tuple(tuple(names) for names in value)
+
+
+def default_field_list_filter(field: Field[Any, Any]) -> type | None:
+    """Return the filter class Django picks for a bare ``list_filter`` name on ``field``.
+
+    Reads ``FieldListFilter._field_list_filters`` (private API), which also holds
+    the filters a project registered with ``FieldListFilter.register``.
+    """
+    from django.contrib.admin.filters import FieldListFilter  # noqa: PLC0415 - loads the admin app
+
+    for test, list_filter_class in FieldListFilter._field_list_filters:  # type: ignore[attr-defined]  # private, untyped
+        if test(field):
+            return cast("type", list_filter_class)
+    return None
+
+
+def last_value(value: object) -> object:
+    """Return a filter parameter's value: a list since Django 5.0, a string before."""
+    if isinstance(value, list):
+        return value[-1] if value else None
+    return value
 
 
 def queryset_is_unfiltered(queryset: QuerySet[Any]) -> bool:

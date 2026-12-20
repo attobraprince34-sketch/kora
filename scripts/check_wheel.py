@@ -28,6 +28,8 @@ REQUIRED = {
     "kora/templates/kora/dashboard/dashboard.html",
     "kora/templates/kora/palette.html",
     "kora/templates/kora/doctor.html",
+    "kora/templates/kora/filters/date_range.html",
+    "kora/filters.py",
     "kora/management/commands/kora_doctor.py",
     "kora/locale/fr/LC_MESSAGES/django.mo",
     "kora/locale/fr/LC_MESSAGES/django.po",

@@ -3,9 +3,12 @@
  * background inert, Escape closes) holding an ARIA combobox: the input keeps the
  * focus and points at the active option with aria-activedescendant.
  * Pages (models the user may open, from Django's app list) are filtered locally;
- * objects come from the search endpoint, debounced, previous request aborted.
+ * saved views (localStorage) too; objects come from the search endpoint,
+ * debounced, previous request aborted.
  * Labels are untrusted data: always inserted with textContent.
  */
+import { loadViews, viewUrl } from "./views-store.js";
+
 const DEBOUNCE_MS = 200;
 const MAX_PAGES = 8;
 const MIN_TERM = 2;
@@ -141,12 +144,17 @@ class Palette {
     this.list.replaceChildren();
     this.options = [];
     this.group(this.t.pages, filterPages(this.data.items, query), (item) => item.group);
+    this.group(this.t.views, filterPages(this.views(), query), (view) => view.group);
     this.group(this.t.objects, this.objects, (hit) => hit.model);
     this.select(this.options.length ? 0 : -1);
     if (note) this.status.textContent = note;
     else if (pending) this.status.textContent = this.t.searching;
     else if (!this.options.length) this.status.textContent = this.t.noResults;
     else this.status.textContent = this.t.count.replace("%(count)s", String(this.options.length));
+  }
+
+  views() {
+    return loadViews(this.data.viewsKey).map((view) => ({ label: view.name, group: view.title, url: viewUrl(view) }));
   }
 
   select(index) {

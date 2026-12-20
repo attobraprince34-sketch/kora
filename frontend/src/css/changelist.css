@@ -120,6 +120,154 @@ body.kora #changelist-filter li.selected a {
   font-weight: 600;
 }
 
+/* Date filters: Django's shortcuts, then a "from ... to ..." form. */
+body.kora .kora-date-range {
+  display: grid;
+  gap: var(--kora-space-2);
+  margin: var(--kora-space-2) 0 var(--kora-space-3);
+  padding: 0 var(--kora-space-2);
+}
+
+body.kora .kora-date-range__field {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.kora .kora-date-range__field input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 32px;
+  font-weight: 400;
+}
+
+body.kora .kora-date-range .button {
+  justify-self: start;
+}
+
+/* Saved views: a row of pills above the table. */
+body.kora .kora-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kora-space-2);
+  margin: 0 0 var(--kora-space-3);
+}
+
+body.kora .kora-views__list {
+  display: contents;
+}
+
+body.kora .kora-view {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--kora-border);
+  border-radius: 999px;
+  background: var(--kora-surface);
+}
+
+body.kora #content .kora-view__link:link,
+body.kora #content .kora-view__link:visited {
+  padding: 5px 4px 5px 14px;
+  border-radius: 999px 0 0 999px;
+  color: var(--kora-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.kora .kora-view:has(.kora-view__link[aria-current="page"]) {
+  border-color: transparent;
+  background: var(--kora-accent-soft);
+}
+
+body.kora #content .kora-view__link[aria-current="page"] {
+  color: var(--kora-accent-text);
+}
+
+body.kora .kora-view__delete,
+body.kora .kora-views__save,
+body.kora .kora-views__cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--kora-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.kora .kora-view__delete {
+  padding: 6px 10px 6px 4px;
+  border-radius: 0 999px 999px 0;
+}
+
+body.kora .kora-view__delete .kora-icon {
+  width: 14px;
+  height: 14px;
+}
+
+body.kora .kora-view__delete:hover {
+  color: var(--kora-danger);
+}
+
+body.kora .kora-views__save {
+  padding: 5px 12px;
+  border: 1px dashed var(--kora-border-strong);
+  border-radius: 999px;
+}
+
+body.kora .kora-views__save .kora-icon {
+  width: 14px;
+  height: 14px;
+}
+
+body.kora .kora-views__save:hover:not(:disabled) {
+  border-color: var(--kora-accent);
+  color: var(--kora-accent-text);
+}
+
+body.kora .kora-views__save:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+body.kora .kora-views__form {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kora-space-2);
+}
+
+body.kora .kora-views__input {
+  width: 220px;
+  min-height: 32px;
+}
+
+body.kora .kora-views__cancel {
+  padding: 5px 8px;
+}
+
+body.kora .kora-views__status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--kora-danger);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-views__status:empty {
+  display: none;
+}
+
 /* Pagination */
 body.kora .paginator {
   display: flex;

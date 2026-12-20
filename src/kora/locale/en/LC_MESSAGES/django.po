@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 08:58+0000\n"
+"POT-Creation-Date: 2026-12-20 09:41+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: en\n"
@@ -261,6 +261,10 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
+#: templates/admin/change_list.html ui.py
+msgid "Saved views"
+msgstr ""
+
 #: templates/admin/change_list.html
 msgid ""
 "Estimated from database statistics: filter the list to get an exact count."
@@ -346,6 +350,23 @@ msgstr ""
 msgid "No model is registered in this admin."
 msgstr ""
 
+#: templates/kora/filters/date_range.html
+#, python-format
+msgid " By %(filter_title)s "
+msgstr ""
+
+#: templates/kora/filters/date_range.html
+msgid "From"
+msgstr ""
+
+#: templates/kora/filters/date_range.html
+msgid "To"
+msgstr ""
+
+#: templates/kora/filters/date_range.html
+msgid "Apply"
+msgstr ""
+
 #: templates/kora/palette.html
 msgid "Command palette"
 msgstr ""
@@ -410,4 +431,38 @@ msgstr ""
 #: ui.py
 #, python-format
 msgid "Results: %(count)s"
+msgstr ""
+
+#: ui.py
+msgid "Save view"
+msgstr ""
+
+#: ui.py
+msgid "Filter, search or sort the list, then save it as a view."
+msgstr ""
+
+#: ui.py
+msgid "View name"
+msgstr ""
+
+#: ui.py
+msgid "Save"
+msgstr ""
+
+#: ui.py
+msgid "Cancel"
+msgstr ""
+
+#: ui.py
+#, python-format
+msgid "Delete the view %(name)s"
+msgstr ""
+
+#: ui.py
+#, python-format
+msgid "This list already has %(count)s views: delete one first."
+msgstr ""
+
+#: ui.py
+msgid "Your browser does not let Kora keep views."
 msgstr ""

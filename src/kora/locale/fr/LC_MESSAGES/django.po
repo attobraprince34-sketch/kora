@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 08:58+0000\n"
+"POT-Creation-Date: 2026-12-20 09:41+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -141,7 +141,9 @@ msgstr "À risque"
 msgid ""
 "%(model)s has about %(rows)s rows and %(column)s has no index: the database "
 "reads the whole table for every page."
-msgstr "%(model)s compte environ %(rows)s lignes et %(column)s n’a pas d’index : la base de données lit toute la table à chaque page."
+msgstr ""
+"%(model)s compte environ %(rows)s lignes et %(column)s n’a pas d’index : la "
+"base de données lit toute la table à chaque page."
 
 #: doctor/rules.py
 #, python-format
@@ -158,7 +160,10 @@ msgstr "Le tri sur %(field)s n’a pas d’index"
 msgid ""
 "Searching %(fields)s uses a case-insensitive substring match: on about "
 "%(rows)s rows no ordinary index can serve it."
-msgstr "La recherche dans %(fields)s cherche un fragment de texte sans tenir compte de la casse : sur environ %(rows)s lignes, aucun index ordinaire ne peut l’accélérer."
+msgstr ""
+"La recherche dans %(fields)s cherche un fragment de texte sans tenir compte "
+"de la casse : sur environ %(rows)s lignes, aucun index ordinaire ne peut "
+"l’accélérer."
 
 #: doctor/rules.py
 msgid "Search scans the whole table"
@@ -169,7 +174,9 @@ msgstr "La recherche parcourt toute la table"
 msgid ""
 "%(model)s has no search_fields: its objects cannot be found from the search "
 "box nor the command palette (Ctrl+K)."
-msgstr "%(model)s n’a pas de search_fields : ses objets sont introuvables depuis la recherche et la palette de commandes (Ctrl+K)."
+msgstr ""
+"%(model)s n’a pas de search_fields : ses objets sont introuvables depuis la "
+"recherche et la palette de commandes (Ctrl+K)."
 
 #: doctor/rules.py
 msgid "Not searchable"
@@ -180,7 +187,9 @@ msgstr "Introuvable par la recherche"
 msgid ""
 "The %(field)s filter lists every %(model)s (about %(rows)s) in the sidebar "
 "of every page of the list."
-msgstr "Le filtre %(field)s liste chaque %(model)s (environ %(rows)s) dans la barre latérale de chaque page de la liste."
+msgstr ""
+"Le filtre %(field)s liste chaque %(model)s (environ %(rows)s) dans la barre "
+"latérale de chaque page de la liste."
 
 #: doctor/rules.py
 #, python-format
@@ -192,7 +201,10 @@ msgstr "Le filtre sur %(field)s charge une grande table"
 msgid ""
 "Column %(column)s ran %(queries)s queries for %(rows)s rows (reading "
 "%(models)s): a page of 100 rows costs about %(page)s extra queries."
-msgstr "La colonne %(column)s a lancé %(queries)s requêtes pour %(rows)s lignes (lecture de %(models)s) : une page de 100 lignes coûte environ %(page)s requêtes de plus."
+msgstr ""
+"La colonne %(column)s a lancé %(queries)s requêtes pour %(rows)s lignes "
+"(lecture de %(models)s) : une page de 100 lignes coûte environ %(page)s "
+"requêtes de plus."
 
 #: doctor/rules.py
 #, python-format
@@ -205,7 +217,10 @@ msgid ""
 "Turning a %(model)s into text runs a query (reading %(models)s). It happens "
 "on every list, foreign key widget, search result and history entry that "
 "names one."
-msgstr "Afficher un objet %(model)s sous forme de texte lance une requête (lecture de %(models)s). Cela arrive dans chaque liste, champ de clé étrangère, résultat de recherche et entrée d’historique qui le nomme."
+msgstr ""
+"Afficher un objet %(model)s sous forme de texte lance une requête (lecture "
+"de %(models)s). Cela arrive dans chaque liste, champ de clé étrangère, "
+"résultat de recherche et entrée d’historique qui le nomme."
 
 #: doctor/rules.py
 msgid "__str__ runs a query"
@@ -228,7 +243,9 @@ msgstr "Kora Doctor"
 #: management/commands/kora_doctor.py
 msgid ""
 "Row checks skipped (N+1 columns, __str__): no superuser found, pass --user."
-msgstr "Vérifications sur les lignes ignorées (colonnes N+1, __str__) : aucun superutilisateur trouvé, utilisez --user."
+msgstr ""
+"Vérifications sur les lignes ignorées (colonnes N+1, __str__) : aucun "
+"superutilisateur trouvé, utilisez --user."
 
 #: management/commands/kora_doctor.py
 msgid "No problem found."
@@ -261,6 +278,10 @@ msgstr "Modifier le mot de passe"
 #: templates/admin/base.html
 msgid "Log out"
 msgstr "Déconnexion"
+
+#: templates/admin/change_list.html ui.py
+msgid "Saved views"
+msgstr "Vues enregistrées"
 
 #: templates/admin/change_list.html
 msgid ""
@@ -351,6 +372,23 @@ msgstr "Aucun problème trouvé"
 msgid "No model is registered in this admin."
 msgstr "Aucun modèle n’est enregistré dans cette administration."
 
+#: templates/kora/filters/date_range.html
+#, python-format
+msgid " By %(filter_title)s "
+msgstr " Par %(filter_title)s "
+
+#: templates/kora/filters/date_range.html
+msgid "From"
+msgstr "Du"
+
+#: templates/kora/filters/date_range.html
+msgid "To"
+msgstr "Au"
+
+#: templates/kora/filters/date_range.html
+msgid "Apply"
+msgstr "Appliquer"
+
 #: templates/kora/palette.html
 msgid "Command palette"
 msgstr "Palette de commandes"
@@ -416,3 +454,37 @@ msgstr "La recherche a échoué."
 #, python-format
 msgid "Results: %(count)s"
 msgstr "Résultats : %(count)s"
+
+#: ui.py
+msgid "Save view"
+msgstr "Enregistrer la vue"
+
+#: ui.py
+msgid "Filter, search or sort the list, then save it as a view."
+msgstr "Filtrez, cherchez ou triez la liste, puis enregistrez-la comme vue."
+
+#: ui.py
+msgid "View name"
+msgstr "Nom de la vue"
+
+#: ui.py
+msgid "Save"
+msgstr "Enregistrer"
+
+#: ui.py
+msgid "Cancel"
+msgstr "Annuler"
+
+#: ui.py
+#, python-format
+msgid "Delete the view %(name)s"
+msgstr "Supprimer la vue %(name)s"
+
+#: ui.py
+#, python-format
+msgid "This list already has %(count)s views: delete one first."
+msgstr "Cette liste a déjà %(count)s vues : supprimez-en une d'abord."
+
+#: ui.py
+msgid "Your browser does not let Kora keep views."
+msgstr "Votre navigateur ne permet pas à Kora de garder les vues."

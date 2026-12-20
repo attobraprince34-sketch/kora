@@ -4,9 +4,10 @@ import { initLogin } from "./login.js";
 import { initMessages } from "./messages.js";
 import { initPalette } from "./palette.js";
 import { initSidebar } from "./sidebar.js";
+import { initViews } from "./views.js";
 
 function start() {
-  for (const init of [initSidebar, initMessages, initPalette, initLogin, initCopy]) {
+  for (const init of [initSidebar, initMessages, initPalette, initLogin, initCopy, initViews]) {
     try {
       init();
     } catch (error) {

@@ -19,6 +19,7 @@ LAYERS: dict[str, int] = {
     "icons": 1,
     "introspection": 1,
     "db": 1,
+    "filters": 2,
     "paginator": 2,
     "permissions": 2,
     "augment": 3,

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from kora.augment.base import admin_disabled_features
 from kora.augment.features.csv_export import CsvExportFeature
+from kora.augment.features.date_range_filter import DateRangeFilterFeature
 from kora.augment.features.estimated_count import EstimatedCountFeature
 from kora.augment.features.fk_autocomplete import FkAutocompleteFeature
 from kora.augment.features.inline_fk_autocomplete import InlineFkAutocompleteFeature
@@ -54,5 +55,6 @@ def default_registry() -> FeatureRegistry:
             FkAutocompleteFeature(),
             InlineFkAutocompleteFeature(),
             CsvExportFeature(),
+            DateRangeFilterFeature(),
         ]
     )
