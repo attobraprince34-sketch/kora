@@ -1,4 +1,4 @@
-# ADR 0002 — URL wiring and augmentation trigger, without touching `urls.py`
+# ADR 0002: URL wiring and augmentation trigger, without touching `urls.py`
 
 * Status: accepted (2026-12-17)
 * Date: 2026-12-17
@@ -38,6 +38,6 @@ Other `AdminSite` instances are not wrapped: no `kora` context key, stock render
   and for the system check).
 * − Admins registered after the first URLconf load are not augmented (logged).
 * − If a project never routes `admin.site.urls` (e.g. only a custom site), Kora is
-  inactive — consistent with "V1 = default site only".
+  inactive, consistent with "V1 = default site only".
 * − Instance-level wrapping is still a form of patching, limited to one object Kora
   is explicitly documented to enhance; reversible by removing the app.

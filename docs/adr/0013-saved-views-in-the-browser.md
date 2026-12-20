@@ -1,4 +1,4 @@
-# ADR 0013 — Saved views kept in the browser
+# ADR 0013: Saved views kept in the browser
 
 * Status: accepted (2026-12-20)
 * Date: 2026-12-20

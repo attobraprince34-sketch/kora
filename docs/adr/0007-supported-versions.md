@@ -1,4 +1,4 @@
-# ADR 0007 — Supported Django / Python versions
+# ADR 0007: Supported Django / Python versions
 
 * Status: accepted (2026-12-17, maintainer approved the proposed defaults)
 * Date: 2026-12-17
@@ -9,12 +9,12 @@ The brief asks for Django 4.2 → 6.1 and Python 3.10 → 3.14. As of 2026-12-17
 
 | Django | Python supported upstream | Upstream status |
 |---|---|---|
-| 4.2 LTS | 3.8 – 3.12 | end of life (April 2026) |
-| 5.0 | 3.10 – 3.12 | end of life (April 2025) |
-| 5.1 | 3.10 – 3.13 | end of life (December 2025) |
-| 5.2 LTS | 3.10 – 3.14 | supported until April 2028 |
-| 6.0 | 3.12 – 3.14 | supported until April 2027 |
-| 6.1 | 3.12 – 3.14 | current release |
+| 4.2 LTS | 3.8 to 3.12 | end of life (April 2026) |
+| 5.0 | 3.10 to 3.12 | end of life (April 2025) |
+| 5.1 | 3.10 to 3.13 | end of life (December 2025) |
+| 5.2 LTS | 3.10 to 3.14 | supported until April 2028 |
+| 6.0 | 3.12 to 3.14 | supported until April 2027 |
+| 6.1 | 3.12 to 3.14 | current release |
 
 Python 3.10 reached end of life in October 2026.
 

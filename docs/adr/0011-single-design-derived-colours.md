@@ -1,4 +1,4 @@
-# ADR 0011 — One design, colours derived from the accent, no chart library
+# ADR 0011: One design, colours derived from the accent, no chart library
 
 * Status: accepted (2026-12-20)
 * Date: 2026-12-20

@@ -1,4 +1,4 @@
-# ADR 0006 — Large foreign keys as autocomplete
+# ADR 0006: Large foreign keys as autocomplete
 
 * Status: accepted (2026-12-17)
 * Date: 2026-12-17

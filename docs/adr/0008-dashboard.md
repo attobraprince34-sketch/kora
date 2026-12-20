@@ -1,4 +1,4 @@
-# ADR 0008 — Dashboard: lazy widgets, request-scoped ids, scoped cache
+# ADR 0008: Dashboard with lazy widgets, request-scoped ids and a scoped cache
 
 * Status: accepted (2026-12-17)
 * Date: 2026-12-17

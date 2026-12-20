@@ -1,4 +1,4 @@
-# ADR 0010 — Accessible colours for any accent, translation catalogs, browser tests
+# ADR 0010: Accessible colours for any accent, translation catalogs, browser tests
 
 * Status: accepted (2026-12-17)
 * Date: 2026-12-17
@@ -7,7 +7,7 @@
 
 Kora targets WCAG 2.2 AA in both themes while letting projects choose any accent
 colour. A phase 8 audit, written as tests, found that links derived from the accent
-by a fixed CSS `color-mix` fell to 2.4–3.5:1 for light accents (yellow, white) or a
+by a fixed CSS `color-mix` fell to 2.4 to 3.5:1 for light accents (yellow, white) or a
 black accent in the dark theme. Button text on mid-tone accents (`#6666ff`) reached
 neither 4.5:1 with white nor with near-black `#111827`, and form field borders were
 at 1.65:1 (WCAG 1.4.11 asks 3:1).

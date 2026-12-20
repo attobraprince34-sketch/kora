@@ -1,4 +1,4 @@
-# ADR 0009 — Command palette, global search and CSV export
+# ADR 0009: Command palette, global search and CSV export
 
 * Status: accepted (2026-12-17)
 * Date: 2026-12-17
@@ -18,7 +18,7 @@ rows).
   and model permissions applied by Django). They are injected with `json_script`
   and filtered in the browser: no endpoint, no extra query.
 * **Object search delegates to each admin.** `/admin/kora/search/` (behind
-  `admin_view`) accepts only `q`, 2–100 characters after stripping (anything else:
+  `admin_view`) accepts only `q`, 2 to 100 characters after stripping (anything else:
   400). It searches only admins the user can view
   (`permissions.visible_model_admins`) that declare `search_fields`, with
   `get_search_results(request, get_queryset(request), q)`, so a project's custom

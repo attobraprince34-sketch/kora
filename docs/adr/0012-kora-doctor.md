@@ -1,4 +1,4 @@
-# ADR 0012 — Kora Doctor: an audit of the admins with fixes to copy
+# ADR 0012: Kora Doctor, an audit of the admins with fixes to copy
 
 * Status: accepted (2026-12-20)
 * Date: 2026-12-20

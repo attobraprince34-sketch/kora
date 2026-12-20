@@ -1,4 +1,4 @@
-# ADR 0015 — Keyboard shortcuts and palette commands
+# ADR 0015: Keyboard shortcuts and palette commands
 
 * Status: accepted (2026-12-20)
 * Date: 2026-12-20

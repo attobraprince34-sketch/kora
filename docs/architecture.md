@@ -120,15 +120,15 @@ any admin view can run, and after every `admin.py` was imported. See ADR 0002.
 
 ## 5. Augmentation engine (`augment/`)
 
-* `base.Feature` — abstract class: `key`, `applies(ctx)`, `mixin(ctx)`, `attrs(ctx)`;
+* `base.Feature`: abstract class: `key`, `applies(ctx)`, `mixin(ctx)`, `attrs(ctx)`;
   `AugmentContext(model, admin_class, profile, settings, site)`.
-* `base.is_customised(cls, name)` — the first class of the MRO defining `name` wins;
+* `base.is_customised(cls, name)`: the first class of the MRO defining `name` wins;
   customised unless that class is `ModelAdmin`/`BaseModelAdmin`. Kora's own classes
   (marked `_kora_internal`) are skipped, so augmenting twice is stable.
-* `registry.FeatureRegistry` — ordered features; `default_registry()` lists them.
+* `registry.FeatureRegistry`: ordered features; `default_registry()` lists them.
   `KORA["disabled_features"]` and `ModelAdmin.kora_disabled_features` filter them;
   `kora_enabled = False` skips the model entirely.
-* `engine.AugmentationEngine` — per admin: build the context, collect contributions
+* `engine.AugmentationEngine`: per admin: build the context, collect contributions
   (a feature raising is logged and skipped), create
   `Kora<Admin>(*mixins, Admin)`, run Django's admin checks on it (revert if it adds
   errors), then swap the instance in the registry. Result statuses: `augmented`,
@@ -221,7 +221,7 @@ for the request and serves the id only if it is part of it. Aggregations:
 `ui.palette_context` turns the `available_apps` Django already computed for the
 page (module and model permissions applied) into navigation items, injected with
 `json_script`; `palette.js` filters them locally. Object search hits
-`/admin/kora/search/?q=` (only parameter, 2–100 characters): `search_objects`
+`/admin/kora/search/?q=` (only parameter, 2 to 100 characters): `search_objects`
 queries, in `label_lower` order, at most 10 visible admins that declare
 `search_fields`, through `get_search_results(request, get_queryset(request), q)`,
 5 rows per model and 20 in all, each row re-checked with
@@ -295,7 +295,7 @@ name), the label of `LANGUAGES` otherwise. See [Configuration](configuration.md#
   search and widget endpoints all go through it; widget ids encode a model label
   that is re-checked on every request (an id is not a capability).
 * GET parameters are parsed with explicit whitelists (`range ∈ {7,30,90}`,
-  `q` length 2–100, `page` ≤ 20…). Result counts are capped.
+  `q` length 2 to 100, `page` ≤ 20…). Result counts are capped.
 * No `mark_safe`/`|safe` on data; JSON passed with `json_script`; CSV cells
   starting with `= + - @ \t \r` are prefixed with `'` (formula injection);
   Excel text cells are inline strings, never formulas.

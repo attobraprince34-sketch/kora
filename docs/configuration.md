@@ -107,7 +107,7 @@ users when the admins use Django's own `get_queryset`, per user otherwise. Call
 `kora.dashboard.invalidate()` to drop every cached result (after a bulk import, for
 instance).
 
-Users can reorder and hide widgets, and you can add your own: see
+You can add your own widgets: see
 [Dashboard](dashboard.md).
 
 ## Command palette

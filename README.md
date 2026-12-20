@@ -6,7 +6,7 @@ and large-table performance fixes. You keep your `ModelAdmin` classes as they ar
 
 ![Kora dashboard](docs/images/dashboard-light.png)
 
-> **Status: 0.1.0, alpha.** Django 4.2 – 6.1, Python 3.10 – 3.14, SQLite, PostgreSQL,
+> **Status: 0.1.0, alpha.** Django 4.2 to 6.1, Python 3.10 to 3.14, SQLite, PostgreSQL,
 > MySQL/MariaDB. Not on PyPI yet.
 
 ## Install
@@ -31,7 +31,7 @@ the line and you are back to the stock admin.
 | | |
 |---|---|
 | **Theme** | One calm design in light and dark on Django's own toggle: icon rail sidebar, a login page with a mascot, your logo and an accent colour every other colour derives from. WCAG 2.2 AA contrast for any accent. |
-| **Dashboard** | KPI cards with trends, the period's activity, distribution rings, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. Users drag and hide widgets; you add your own in a few lines of Python. |
+| **Dashboard** | KPI cards with trends, the period's activity, distribution rings, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. You add your own widgets in a few lines of Python. |
 | **Command palette** | `Ctrl+K` / `⌘K`: jump to any page, reopen recently viewed objects, run commands (theme, log out…), search objects across every admin that declares `search_fields`. |
 | **Keyboard** | `j` / `k` through list rows, `x` to select, `p` for a quick look, `n` to add, `/` to search, `Ctrl+S` to save, `?` for the list. |
 | **Lists and objects** | Date filters with a "from … to …" range next to Django's shortcuts; saved views (filters, search and ordering under a name, also in `Ctrl+K`); a quick look at any row without leaving the list; and on change pages, the related objects with their count and a link to them. |
@@ -39,7 +39,7 @@ the line and you are back to the stock admin.
 | **Kora Doctor** | `manage.py kora_doctor` (and a page for superusers) audits every admin: missing indexes, columns that query for every row, slow searches, unsearchable models. Each problem comes with the code that fixes it. |
 | **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. |
 | **Safe by default** | Every endpoint behind `admin_view` and your permissions, row filters of `get_queryset` honoured, strict-CSP compatible (no inline script or style). If Kora fails, the stock admin keeps working. |
-| **Languages** | English and French. |
+| **Languages** | English and French, chosen from the user menu. |
 
 | Dark theme | Command palette |
 |---|---|
@@ -80,7 +80,7 @@ are mature projects with features Kora does not have; corrections are welcome.
 |---|---|---|---|---|---|
 | Setup | one line in `INSTALLED_APPS` | `INSTALLED_APPS` + optional settings dict | `INSTALLED_APPS` + admins inherit Unfold's classes | `INSTALLED_APPS` + `urls.py` entry | `INSTALLED_APPS` + migrations |
 | Your `ModelAdmin` classes | unchanged | unchanged | changed (new base classes) | unchanged | unchanged |
-| Dashboard | automatic, from your models | stock index, restyled | built from your own code | configured dashboard module | — |
+| Dashboard | automatic, from your models | stock index, restyled | built from your own code | configured dashboard module | no |
 | Automatic large-table optimisations | estimated counts, joins, FK autocomplete | no (Django's manual options) | no (Django's manual options) | no (per-field autocomplete lookups) | no (Django's manual options) |
 | Customisation depth | settings and admin attributes | settings and UI customiser | extensive (components, filters, actions) | extensive | theme editor in the admin |
 | Runtime dependencies | Django only | Django only | Django only | Django only | Django + extra packages |

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Django 4.2 – 6.1 and Python 3.10 – 3.14, on SQLite, PostgreSQL or MySQL/MariaDB.
+Django 4.2 to 6.1 and Python 3.10 to 3.14, on SQLite, PostgreSQL or MySQL/MariaDB.
 Kora has no other runtime dependency and ships its compiled CSS and JavaScript: no
 Node.js, no CDN.
 

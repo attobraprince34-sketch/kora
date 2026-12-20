@@ -1,4 +1,4 @@
-# ADR 0005 — Template overrides and CSP
+# ADR 0005: Template overrides and CSP
 
 * Status: accepted (2026-12-17)
 * Date: 2026-12-17
@@ -50,5 +50,5 @@ leave other `AdminSite`s untouched, and render without inline script or style.
 
 * + Robust to `base_site.html` customisation; minimal surface; CSP strict compatible.
 * − Restyling relies on Django's admin markup and CSS variables, which are stable
-  across 4.2–6.1; differences are absorbed in CSS selectors and covered by the
+  across 4.2 to 6.1; differences are absorbed in CSS selectors and covered by the
   test matrix. No template tag was needed for version differences.

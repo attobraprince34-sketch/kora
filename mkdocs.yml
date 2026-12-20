@@ -10,7 +10,10 @@ theme:
   name: material
   font: false  # no Google Fonts request
   features:
+    - navigation.tabs
     - navigation.sections
+    - navigation.top
+    - navigation.footer
     - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -43,31 +46,34 @@ not_in_nav: |
 
 nav:
   - Home: index.md
-  - Getting started: getting-started.md
-  - Configuration: configuration.md
-  - Performance: performance.md
-  - Dashboard: dashboard.md
-  - Lists and objects: change-lists.md
-  - Keyboard: keyboard.md
-  - Kora Doctor: doctor.md
-  - Architecture: architecture.md
-  - Development: development.md
+  - Getting started:
+      - Installation: getting-started.md
+      - Configuration: configuration.md
+  - Guide:
+      - Dashboard: dashboard.md
+      - Lists and objects: change-lists.md
+      - Keyboard shortcuts: keyboard.md
+      - Kora Doctor: doctor.md
+      - Performance: performance.md
+  - Project:
+      - Architecture: architecture.md
+      - Development: development.md
+      - Changelog: changelog.md
   - Decisions:
-      - adr/0001-augmentation-by-dynamic-subclass.md
-      - adr/0002-url-wiring-and-augmentation-trigger.md
-      - adr/0003-estimated-count.md
-      - adr/0004-frontend-without-framework.md
-      - adr/0005-templates-and-csp.md
-      - adr/0006-fk-autocomplete.md
-      - adr/0007-supported-versions.md
-      - adr/0008-dashboard.md
-      - adr/0009-command-palette-and-csv-export.md
-      - adr/0010-accessible-colours-i18n-and-e2e.md
-      - adr/0011-single-design-derived-colours.md
-      - adr/0012-kora-doctor.md
-      - adr/0013-saved-views-in-the-browser.md
-      - adr/0014-related-objects-and-quick-look.md
-      - adr/0015-keyboard-shortcuts.md
-      - adr/0016-customisable-dashboard.md
-      - adr/0017-excel-export.md
-  - Changelog: changelog.md
+      - "0001 Augmentation by dynamic subclass": adr/0001-augmentation-by-dynamic-subclass.md
+      - "0002 URL wiring without urls.py": adr/0002-url-wiring-and-augmentation-trigger.md
+      - "0003 Estimated row counts": adr/0003-estimated-count.md
+      - "0004 Front-end without framework": adr/0004-frontend-without-framework.md
+      - "0005 Template overrides and CSP": adr/0005-templates-and-csp.md
+      - "0006 Large foreign keys as autocomplete": adr/0006-fk-autocomplete.md
+      - "0007 Supported versions": adr/0007-supported-versions.md
+      - "0008 Dashboard": adr/0008-dashboard.md
+      - "0009 Command palette and CSV export": adr/0009-command-palette-and-csv-export.md
+      - "0010 Colours, translations, browser tests": adr/0010-accessible-colours-i18n-and-e2e.md
+      - "0011 One design, derived colours": adr/0011-single-design-derived-colours.md
+      - "0012 Kora Doctor": adr/0012-kora-doctor.md
+      - "0013 Saved views": adr/0013-saved-views-in-the-browser.md
+      - "0014 Related objects and quick look": adr/0014-related-objects-and-quick-look.md
+      - "0015 Keyboard shortcuts": adr/0015-keyboard-shortcuts.md
+      - "0016 Custom dashboard widgets": adr/0016-customisable-dashboard.md
+      - "0017 Excel export": adr/0017-excel-export.md

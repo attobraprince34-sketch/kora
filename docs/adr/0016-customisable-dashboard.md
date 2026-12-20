@@ -1,4 +1,4 @@
-# ADR 0016 — Customisable dashboard and custom widgets
+# ADR 0016: Customisable dashboard and custom widgets
 
 * Status: accepted (2026-12-20); the layout part was withdrawn on 2026-12-20, see below
 * Date: 2026-12-20

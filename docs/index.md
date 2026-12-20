@@ -29,7 +29,7 @@ No `urls.py` change, no base class, no setting, no migration.
   brand, logo and accent colour, WCAG 2.2 AA contrast whatever the accent.
 * **Dashboard**: KPI cards, activity curve, donuts, top list and recent actions,
   chosen from your models, loaded lazily and only for what each user may see.
-  Users reorder and hide widgets; you add your own. See [Dashboard](dashboard.md).
+  You can add your own widgets. See [Dashboard](dashboard.md).
 * **Command palette** (`Ctrl+K` / `⌘K`): every page, plus object search in the
   admins that declare `search_fields`, recently viewed objects and commands.
 * **Keyboard**: `j` / `k` through rows, `x`, `p`, `n`, `/`, `Ctrl+S` and `?`.
@@ -40,7 +40,7 @@ No `urls.py` change, no base class, no setting, no migration.
   foreign keys (forms and inlines). See [Performance](performance.md).
 * **Safe**: Django's permissions and `get_queryset` everywhere, strict-CSP friendly,
   and the stock admin keeps working if Kora fails.
-* **English and French.**
+* **English and French**, chosen from the user menu. See [Languages](configuration.md#languages).
 
 | Dark theme | Command palette |
 |---|---|

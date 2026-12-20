@@ -1,4 +1,4 @@
-# ADR 0014 — Related objects and quick look: two read-only JSON endpoints
+# ADR 0014: Related objects and quick look, two read-only JSON endpoints
 
 * Status: accepted (2026-12-20)
 * Date: 2026-12-20

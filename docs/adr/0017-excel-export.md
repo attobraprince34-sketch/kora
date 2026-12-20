@@ -1,4 +1,4 @@
-# ADR 0017 — Excel export with the standard library
+# ADR 0017: Excel export with the standard library
 
 * Status: accepted (2026-12-20)
 * Date: 2026-12-20
