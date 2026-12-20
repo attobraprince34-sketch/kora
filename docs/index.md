@@ -37,7 +37,8 @@ No `urls.py` change, no base class, no setting, no migration.
 * **CSV and Excel exports**: two actions on every change list; the `.xlsx` keeps
   numbers and dates typed, with no dependency.
 * **Large tables**: estimated counts, automatic joins, autocomplete widgets for big
-  foreign keys (forms and inlines). See [Performance](performance.md).
+  foreign keys (forms and inlines): a form with 20,000 customers renders in 40 ms
+  instead of 2 s. See [Performance](performance.md) and [Benchmarks](benchmarks.md).
 * **Safe**: Django's permissions and `get_queryset` everywhere, strict-CSP friendly,
   and the stock admin keeps working if Kora fails.
 * **English, French, Spanish, Portuguese and German**, chosen from the user menu. See [Languages](configuration.md#languages).

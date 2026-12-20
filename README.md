@@ -37,7 +37,7 @@ the line and you are back to the stock admin.
 | **Lists and objects** | Date filters with a "from … to …" range next to Django's shortcuts; saved views (filters, search and ordering under a name, also in `Ctrl+K`); a quick look at any row without leaving the list; and on change pages, the related objects with their count and a link to them. |
 | **CSV and Excel export** | "Export as CSV" (streamed) and "Export as Excel" (a real `.xlsx` with typed cells, bold frozen header and filters, no dependency) on every change list, with its columns. |
 | **Kora Doctor** | `manage.py kora_doctor` (and a page for superusers) audits every admin: missing indexes, columns that query for every row, slow searches, unsearchable models. Each problem comes with the code that fixes it. |
-| **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. |
+| **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. On the demo, a form with a 20,000-customer foreign key renders in 40 ms instead of 2 s ([benchmarks](docs/benchmarks.md)). |
 | **Safe by default** | Every endpoint behind `admin_view` and your permissions, row filters of `get_queryset` honoured, strict-CSP compatible (no inline script or style). If Kora fails, the stock admin keeps working. |
 | **Languages** | English, French, Spanish, Portuguese and German, chosen from the user menu. |
 
@@ -91,6 +91,7 @@ choose a heavier toolkit if you want to redesign the admin itself.
 ## Documentation
 
 * [Configuration](docs/configuration.md) · [Performance](docs/performance.md) ·
+  [Benchmarks](docs/benchmarks.md) ·
   [Architecture](docs/architecture.md) · [Decisions (ADRs)](docs/adr/) ·
   [Development](docs/development.md) · [Changelog](CHANGELOG.md)
 * Online: <https://attobraprince34-sketch.github.io/kora/> · build it locally with

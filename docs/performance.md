@@ -1,6 +1,7 @@
 # Performance
 
 Kora removes the three classic slowdowns of the Django admin on large tables.
+The [benchmarks](benchmarks.md) measure them on the demo project.
 
 ## 1. `COUNT(*)` on change lists
 
@@ -17,6 +18,9 @@ Kora's `estimated_count` feature (ADR 0003):
 * counts exactly as soon as a filter or a search is applied.
 
 SQLite and other backends have no cheap statistics: Django's behaviour is kept.
+
+The estimate itself is cached for 60 seconds in Django's cache: a change list asks for
+it up to three times, and statistics change slowly.
 
 Keep statistics fresh: PostgreSQL's autovacuum does it; on MySQL 8, statistics in
 `information_schema` are cached for `information_schema_stats_expiry` seconds

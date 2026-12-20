@@ -8,6 +8,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Benchmarks (`example_project/benchmark.py`, docs page "Benchmarks"): the demo
+  admin with and without Kora on PostgreSQL. Forms with large foreign keys go from
+  about 2 s and 1 MB of HTML to about 40 ms and 30 KB.
 - Spanish, Portuguese and German translations of every Kora string. The demo
   offers the five languages in its user menu.
 - Kora Doctor (ADR 0012): `manage.py kora_doctor` and a page for superusers
@@ -49,6 +52,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Row estimates are cached for 60 seconds: a change list read the catalog up to
+  three times per request.
 - Kora Doctor badges read "Critical 2" rather than "2 critical", which suits
   every language. KPI values and ring totals shrink to fit long units such as
   "137,1 Mio.".
