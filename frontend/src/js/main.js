@@ -1,11 +1,12 @@
 /* Entry point of kora.js (loaded with defer): initialise each module. */
+import { initCopy } from "./copy.js";
 import { initLogin } from "./login.js";
 import { initMessages } from "./messages.js";
 import { initPalette } from "./palette.js";
 import { initSidebar } from "./sidebar.js";
 
 function start() {
-  for (const init of [initSidebar, initMessages, initPalette, initLogin]) {
+  for (const init of [initSidebar, initMessages, initPalette, initLogin, initCopy]) {
     try {
       init();
     } catch (error) {

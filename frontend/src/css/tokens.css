@@ -23,11 +23,11 @@ html[data-theme="light"] {
   --kora-shadow-lift: 0 2px 4px rgb(24 24 27 / 0.04), 0 16px 36px -12px rgb(24 24 27 / 0.18);
   --kora-shadow-overlay: 0 16px 48px -8px rgb(24 24 27 / 0.22);
   /* Chart series: shades of the accent (kora.design), then a neutral "other". */
-  --kora-chart-1: #18181b;
-  --kora-chart-2: #a7a7a8;
-  --kora-chart-3: #626264;
-  --kora-chart-4: #d1d1d1;
-  --kora-chart-5: #858586;
+  --kora-chart-1: #2f5bea;
+  --kora-chart-2: #16a34a;
+  --kora-chart-3: #97adf4;
+  --kora-chart-4: #b91c1c;
+  --kora-chart-5: #1a3281;
   --kora-chart-other: #b4b4bd;
   --kora-chart-grid: #ececf0;
 }
@@ -49,11 +49,11 @@ html[data-theme="dark"] {
   --kora-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
   --kora-shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.75);
   --kora-shadow-overlay: 0 20px 56px -8px rgb(0 0 0 / 0.7);
-  --kora-chart-1: #e4e4e7;
-  --kora-chart-2: #646469;
-  --kora-chart-3: #a2a2a6;
-  --kora-chart-4: #3e3e45;
-  --kora-chart-5: #838388;
+  --kora-chart-1: #5b7cfa;
+  --kora-chart-2: #4ade80;
+  --kora-chart-3: #38488b;
+  --kora-chart-4: #ef4444;
+  --kora-chart-5: #a5b7fc;
   --kora-chart-other: #5a5a66;
   --kora-chart-grid: #25252f;
 }
@@ -76,11 +76,11 @@ html[data-theme="dark"] {
     --kora-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
     --kora-shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.75);
     --kora-shadow-overlay: 0 20px 56px -8px rgb(0 0 0 / 0.7);
-    --kora-chart-1: #e4e4e7;
-    --kora-chart-2: #646469;
-    --kora-chart-3: #a2a2a6;
-    --kora-chart-4: #3e3e45;
-    --kora-chart-5: #838388;
+    --kora-chart-1: #5b7cfa;
+    --kora-chart-2: #4ade80;
+    --kora-chart-3: #38488b;
+    --kora-chart-4: #ef4444;
+    --kora-chart-5: #a5b7fc;
     --kora-chart-other: #5a5a66;
     --kora-chart-grid: #25252f;
   }
@@ -89,7 +89,7 @@ html[data-theme="dark"] {
 /* Theme-independent tokens, and Django's admin variables mapped onto Kora's. */
 :root,
 html[data-theme] {
-  --kora-accent: #18181b;
+  --kora-accent: #2f5bea;
   --kora-accent-fg: #ffffff;
   /* Towards the readable foreground: darker for light accents, lighter for dark ones. */
   --kora-accent-hover: color-mix(in oklab, var(--kora-accent) 86%, var(--kora-accent-fg));

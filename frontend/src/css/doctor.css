@@ -1,0 +1,240 @@
+/*
+ * Kora Doctor page: a score card, then one card per admin with problems. Status
+ * colours (success, warning, danger) always come with their written level, never alone.
+ */
+body.kora .kora-doctor {
+  display: grid;
+  gap: var(--kora-gap);
+  max-width: 980px;
+}
+
+body.kora .kora-doctor-summary,
+body.kora .kora-doctor-admin,
+body.kora .kora-doctor-healthy {
+  padding: var(--kora-pad-y) var(--kora-pad-x);
+  border: 1px solid var(--kora-card-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-card-bg);
+  box-shadow: var(--kora-card-shadow);
+}
+
+body.kora .kora-doctor-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kora-space-5);
+}
+
+body.kora .kora-doctor-score {
+  display: grid;
+  place-content: center;
+  width: 112px;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 10px solid var(--kora-accent);
+  border-radius: 50%;
+  color: var(--kora-text);
+  text-align: center;
+  line-height: 1;
+}
+
+body.kora .kora-doctor-score--good {
+  border-color: var(--kora-success);
+}
+
+body.kora .kora-doctor-score--fair {
+  border-color: var(--kora-warning);
+}
+
+body.kora .kora-doctor-score--poor {
+  border-color: var(--kora-danger);
+}
+
+body.kora .kora-doctor-score strong {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+body.kora .kora-doctor-score span {
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+}
+
+body.kora .kora-doctor-summary__status {
+  margin: 0 0 var(--kora-space-2);
+  padding: 0;
+  color: var(--kora-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+body.kora .kora-doctor-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kora-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-counts li {
+  list-style: none;
+}
+
+body.kora .kora-doctor-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.kora .kora-doctor-badge--critical {
+  background: var(--kora-danger-soft);
+  color: var(--kora-danger);
+}
+
+body.kora .kora-doctor-badge--warning {
+  background: color-mix(in oklab, var(--kora-warning) 16%, transparent);
+  color: var(--kora-warning);
+}
+
+body.kora .kora-doctor-note {
+  margin: var(--kora-space-2) 0 0;
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-doctor-admin__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--kora-space-2) var(--kora-space-3);
+  margin-bottom: var(--kora-space-3);
+}
+
+body.kora #content .kora-doctor h2 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--kora-text);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.kora .kora-doctor-admin__label {
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-doctor-admin__score {
+  margin-inline-start: auto;
+  color: var(--kora-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora .kora-doctor-findings {
+  display: grid;
+  gap: var(--kora-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-finding {
+  padding-top: var(--kora-space-4);
+  border-top: 1px solid var(--kora-border);
+  list-style: none;
+}
+
+body.kora .kora-doctor-finding__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kora-space-2);
+  margin: 0;
+  padding: 0;
+  color: var(--kora-text);
+  font-weight: 600;
+}
+
+body.kora .kora-doctor-finding__title code {
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+}
+
+body.kora .kora-doctor-finding__detail {
+  margin: var(--kora-space-1) 0 0;
+  padding: 0;
+  color: var(--kora-muted);
+}
+
+body.kora .kora-doctor-fix {
+  position: relative;
+  margin-top: var(--kora-space-3);
+}
+
+body.kora .kora-doctor-fix pre {
+  margin: 0;
+  padding: var(--kora-space-3) var(--kora-space-4);
+  padding-inline-end: 84px;
+  overflow-x: auto;
+  border-radius: var(--kora-radius-sm);
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+body.kora .kora-doctor-copy {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--kora-border);
+  border-radius: 8px;
+  background: var(--kora-surface);
+  color: var(--kora-text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.kora .kora-doctor-copy:hover {
+  border-color: var(--kora-border-strong);
+}
+
+body.kora .kora-doctor-copy[hidden] {
+  display: none;
+}
+
+body.kora .kora-doctor-healthy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kora-space-2);
+  margin: var(--kora-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-healthy li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+body.kora .kora-doctor-healthy li span {
+  color: var(--kora-muted);
+}

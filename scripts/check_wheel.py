@@ -27,6 +27,8 @@ REQUIRED = {
     "kora/templates/admin/login.html",
     "kora/templates/kora/dashboard/dashboard.html",
     "kora/templates/kora/palette.html",
+    "kora/templates/kora/doctor.html",
+    "kora/management/commands/kora_doctor.py",
     "kora/locale/fr/LC_MESSAGES/django.mo",
     "kora/locale/fr/LC_MESSAGES/django.po",
     "kora/locale/en/LC_MESSAGES/django.mo",

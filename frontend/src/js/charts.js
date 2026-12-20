@@ -2,11 +2,11 @@
  * Dashboard figures, drawn without a chart library: stacked columns for the
  * period's series, a solid ring for distributions, a filled area for KPI trends.
  * Bars are HTML elements sized through the CSSOM (CSP-safe), so their rounded
- * ends stay crisp at any width. Colours come from the --kora-chart-* tokens (shades
- * of the accent, by series position, never cycled); text never wears a series
- * colour, identity is carried by keys and legends. Every mark is focusable and
- * announces its value; a read-out line above the plot shows the hovered or
- * focused one. Labels are untrusted data: always inserted with textContent.
+ * ends stay crisp at any width. Colours come from the --kora-chart-* tokens (the
+ * accent, green, red and accent shades, by series position, never cycled); text
+ * never wears a series colour, identity is carried by keys and legends. Every
+ * mark is focusable and announces its value; a read-out line above the plot
+ * shows the hovered or focused one. Labels are untrusted data: always inserted with textContent.
  */
 import { formatCompact, formatDay, formatNumber } from "./format.js";
 

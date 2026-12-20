@@ -278,8 +278,8 @@ body.kora .kora-kpi-value {
   letter-spacing: -0.03em;
 }
 
-/* Kora cannot know whether "up" is good for a model: variations stay neutral,
-   carried by the arrow and the signed number, never by colour alone. */
+/* Variations: green when the count rises, red when it falls, grey when flat.
+   The signed number always says the same thing, so colour is never alone. */
 body.kora .kora-delta {
   display: inline-flex;
   align-items: center;
@@ -290,6 +290,16 @@ body.kora .kora-delta {
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+body.kora .kora-delta--up {
+  background: var(--kora-success-soft);
+  color: var(--kora-success);
+}
+
+body.kora .kora-delta--down {
+  background: var(--kora-danger-soft);
+  color: var(--kora-danger);
 }
 
 /* The trend: a soft filled area bleeding to the card's bottom edge. */

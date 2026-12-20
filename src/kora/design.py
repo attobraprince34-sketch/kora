@@ -1,7 +1,7 @@
 """Kora's colour tokens, computed from the accent colour (ADR 0011).
 
 Kora has one design: an icon rail, light cards with rounded corners, and charts in
-shades of the accent. The only colour a project chooses is ``KORA["accent"]``;
+the accent, green and red. The only colour a project chooses is ``KORA["accent"]``;
 everything else derives from it here, in Python, so that every token is checked
 for WCAG contrast (see ``tests/unit/test_design.py``) before reaching the page.
 """
@@ -17,8 +17,8 @@ from kora.conf import DEFAULT_ACCENT
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-DEFAULT_ACCENT_DARK: Final = "#e4e4e7"
-"""Light graphite, the default accent of the dark theme."""
+DEFAULT_ACCENT_DARK: Final = "#5b7cfa"
+"""Brighter night blue, the default accent of the dark theme."""
 
 THEMES: Final = ("light", "dark")
 NEUTRAL_NAMES: Final = (
@@ -79,27 +79,47 @@ def theme_accent(accent: str, theme: str) -> str:
     return next(visible, toward)
 
 
-def _series(fill: str, accent_2: str, surface: str, toward: str) -> dict[str, str]:
-    """Chart series in shades of the accent; legends and labels carry their identity.
+SERIES_GREEN: Final[Mapping[str, str]] = {"light": "#16a34a", "dark": "#4ade80"}
+SERIES_RED: Final[Mapping[str, str]] = {"light": "#b91c1c", "dark": "#ef4444"}
+"""Green and red series; their lightness differs so deuteranopes still tell them apart."""
+HUE_CLASH: Final = 40 / 360
+"""An accent this close in hue to the green or the red takes an accent shade instead."""
+MIN_CLASH_SATURATION: Final = 0.25
+"""Below this saturation an accent is grey enough to sit next to any hue."""
 
-    A mid-tone accent fans out both ways (towards the surface and towards black or
-    white); an accent already near that extreme (graphite, near-white) only has room
-    towards the surface, so its shades are spread over that range instead.
+
+def _clashes(color: str, other: str) -> bool:
+    """Whether ``color`` would read as the same hue as ``other`` in a chart."""
+    first = colorsys.rgb_to_hls(*(channel / 255 for channel in rgb(color)))
+    second = colorsys.rgb_to_hls(*(channel / 255 for channel in rgb(other)))
+    if first[2] < MIN_CLASH_SATURATION:
+        return False
+    gap = abs(first[0] - second[0])
+    return min(gap, 1 - gap) < HUE_CLASH
+
+
+def _series(fill: str, surface: str, toward: str, theme: str) -> dict[str, str]:
+    """Chart series: the accent, green, a light shade, red, a deep shade.
+
+    Green and red are never neighbours (in a stack or around a donut), and
+    legends and labels carry each series' identity. A mid-tone accent fans its
+    shades out both ways (towards the surface and towards black or white); an
+    accent already near that extreme (graphite, near-white) only has room towards
+    the surface, so its shades are spread over that range instead.
     """
     if contrast_ratio(fill, toward) >= MIN_SERIES_ROOM:
-        return {
-            "chart-1": fill,
-            "chart-2": mix(fill, surface, 0.55),
-            "chart-3": mix(fill, toward, 0.45),
-            "chart-4": mix(accent_2, surface, 0.35),
-            "chart-5": mix(fill, toward, 0.7),
-        }
+        light, deep = mix(fill, surface, 0.5), mix(fill, toward, 0.45)
+        spare_light, spare_deep = mix(fill, surface, 0.8), mix(fill, toward, 0.72)
+    else:
+        light, deep = mix(fill, surface, 0.62), mix(fill, surface, 0.32)
+        spare_light, spare_deep = mix(fill, surface, 0.8), mix(fill, surface, 0.47)
+    green, red = SERIES_GREEN[theme], SERIES_RED[theme]
     return {
         "chart-1": fill,
-        "chart-2": mix(fill, surface, 0.62),
-        "chart-3": mix(fill, surface, 0.32),
-        "chart-4": mix(fill, surface, 0.8),
-        "chart-5": mix(fill, surface, 0.47),
+        "chart-2": spare_light if _clashes(fill, green) else green,
+        "chart-3": light,
+        "chart-4": spare_deep if _clashes(fill, red) else red,
+        "chart-5": deep,
     }
 
 
@@ -126,7 +146,7 @@ def theme_tokens(theme: str, accent: str = DEFAULT_ACCENT) -> dict[str, str]:
         "sidebar-hover": values["surface-2"],
         "nav-active-bg": soft,
         "nav-active-text": accent_text,
-        **_series(fill, accent_2, surface, toward),
+        **_series(fill, surface, toward, theme),
     }
 
 

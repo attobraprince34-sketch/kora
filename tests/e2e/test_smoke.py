@@ -162,3 +162,10 @@ def test_pages_are_translated(page: Page, live_server: object, demo_data: None) 
         page.keyboard.press("Control+k")
         page.keyboard.type("zzzz-nothing")
         expect(page.locator("[data-kora-palette-status]")).to_have_text("Aucun résultat.")
+
+
+def test_doctor_page_from_the_user_menu(admin_page: Page) -> None:
+    admin_page.locator(".kora-user-menu__summary").click()
+    admin_page.get_by_role("link", name="Kora Doctor").click()
+    expect(admin_page.get_by_role("heading", name="Kora Doctor")).to_be_visible()
+    expect(admin_page.locator(".kora-doctor-score strong")).to_have_text(re.compile(r"^\d{1,3}$"))

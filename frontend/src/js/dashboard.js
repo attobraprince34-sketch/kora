@@ -34,7 +34,7 @@ function emptyState(text) {
   return element("p", "kora-widget-empty", text);
 }
 
-/* Neutral pill: Kora cannot know whether "up" is good, so no colour judgement. */
+/* Green pill when the count rises, red when it falls; the sign says it too. */
 function deltaPill(change, t) {
   const direction = change > 0 ? "up" : change < 0 ? "down" : "flat";
   const pill = element("span", `kora-delta kora-delta--${direction}`);

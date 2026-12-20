@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 08:04+0000\n"
+"POT-Creation-Date: 2026-12-20 08:58+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: en\n"
@@ -111,6 +111,128 @@ msgstr ""
 msgid "Deleted"
 msgstr ""
 
+#: doctor/findings.py
+msgid "Info"
+msgstr ""
+
+#: doctor/findings.py
+msgid "Warning"
+msgstr ""
+
+#: doctor/findings.py
+msgid "Critical"
+msgstr ""
+
+#: doctor/findings.py
+msgid "Healthy"
+msgstr ""
+
+#: doctor/findings.py
+msgid "Needs attention"
+msgstr ""
+
+#: doctor/findings.py
+msgid "At risk"
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"%(model)s has about %(rows)s rows and %(column)s has no index: the database "
+"reads the whole table for every page."
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid "Filter on %(field)s has no index"
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid "Ordering by %(field)s has no index"
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Searching %(fields)s uses a case-insensitive substring match: on about "
+"%(rows)s rows no ordinary index can serve it."
+msgstr ""
+
+#: doctor/rules.py
+msgid "Search scans the whole table"
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"%(model)s has no search_fields: its objects cannot be found from the search "
+"box nor the command palette (Ctrl+K)."
+msgstr ""
+
+#: doctor/rules.py
+msgid "Not searchable"
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"The %(field)s filter lists every %(model)s (about %(rows)s) in the sidebar "
+"of every page of the list."
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid "Filter on %(field)s loads a large table"
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Column %(column)s ran %(queries)s queries for %(rows)s rows (reading "
+"%(models)s): a page of 100 rows costs about %(page)s extra queries."
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid "Column %(column)s queries for every row"
+msgstr ""
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Turning a %(model)s into text runs a query (reading %(models)s). It happens "
+"on every list, foreign key widget, search result and history entry that "
+"names one."
+msgstr ""
+
+#: doctor/rules.py
+msgid "__str__ runs a query"
+msgstr ""
+
+#: management/commands/kora_doctor.py
+#, python-format
+msgid "Kora Doctor found problems at or above %(level)s."
+msgstr ""
+
+#: management/commands/kora_doctor.py
+#, python-format
+msgid "No user named %(name)s."
+msgstr ""
+
+#: management/commands/kora_doctor.py templates/admin/base.html views.py
+msgid "Kora Doctor"
+msgstr ""
+
+#: management/commands/kora_doctor.py
+msgid ""
+"Row checks skipped (N+1 columns, __str__): no superuser found, pass --user."
+msgstr ""
+
+#: management/commands/kora_doctor.py
+msgid "No problem found."
+msgstr ""
+
 #: templates/admin/base.html
 msgid "Close"
 msgstr ""
@@ -193,6 +315,37 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
+#: templates/kora/doctor.html templates/kora/sidebar.html ui.py
+msgid "Home"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "Copied"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "Row checks were skipped."
+msgstr ""
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(text)s row"
+msgid_plural "%(text)s rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/kora/doctor.html
+msgid "Copy"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "No problem found"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "No model is registered in this admin."
+msgstr ""
+
 #: templates/kora/palette.html
 msgid "Command palette"
 msgstr ""
@@ -223,10 +376,6 @@ msgstr ""
 
 #: templates/kora/sidebar.html
 msgid "Applications"
-msgstr ""
-
-#: templates/kora/sidebar.html ui.py
-msgid "Home"
 msgstr ""
 
 #: ui.py

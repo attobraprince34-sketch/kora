@@ -7,7 +7,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from django.templatetags.static import static
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext
 
 from kora import __version__
@@ -116,6 +116,14 @@ def annotate_icons(site: AdminSite, available_apps: list[dict[str, Any]]) -> Non
             entry["kora_icon"] = icon_for_model(model, site._registry.get(model))
 
 
+def _doctor_url(site: AdminSite) -> str:
+    """URL of the Kora Doctor page of ``site``; empty if its URLs are not installed."""
+    try:
+        return reverse(f"{site.name}:kora_doctor", current_app=site.name)
+    except NoReverseMatch:
+        return ""
+
+
 def build_ui_context(
     site: AdminSite,
     settings: KoraSettings,
@@ -133,6 +141,8 @@ def build_ui_context(
         "version": __version__,
         "icons": _static_or_empty("kora/icons.svg"),
     }
+    if settings.doctor and getattr(getattr(request, "user", None), "is_superuser", False):
+        context["doctor_url"] = _doctor_url(site)
     if request is not None and settings.dashboard:
         context["dashboard"] = LazyDashboard(request, site, settings)
     if available_apps:

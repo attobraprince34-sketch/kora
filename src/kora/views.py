@@ -6,12 +6,14 @@ import logging
 import re
 from typing import TYPE_CHECKING, Final
 
-from django.core.exceptions import BadRequest
+from django.core.exceptions import BadRequest, PermissionDenied
 from django.http import Http404, JsonResponse
+from django.template.response import TemplateResponse
 from django.utils.translation import gettext
 
 from kora.conf import get_settings
 from kora.dashboard import DEFAULT_RANGE, RANGES, widget_payload
+from kora.doctor import Severity, diagnose
 from kora.search import MAX_TERM_LENGTH as MAX_SEARCH_LENGTH
 from kora.search import (
     MIN_TERM_LENGTH,
@@ -118,3 +120,26 @@ def global_search(request: HttpRequest, *, site: AdminSite) -> JsonResponse:
             "truncated": result.truncated,
         }
     )
+
+
+def doctor(request: HttpRequest, *, site: AdminSite) -> TemplateResponse:
+    """Kora Doctor's report, for superusers: it describes every model of the site."""
+    settings = get_settings()
+    if not settings.doctor:
+        raise Http404
+    if not request.user.is_superuser:
+        raise PermissionDenied
+    if request.GET:
+        message = "Kora Doctor takes no parameters."
+        raise BadRequest(message)
+    report = diagnose(site, settings, request)
+    counts = [(severity, report.count(severity)) for severity in reversed(Severity)]
+    context = {
+        **site.each_context(request),
+        "title": gettext("Kora Doctor"),
+        "report": report,
+        "counts": counts,
+        "ailing": [admin for admin in report.admins if admin.findings],
+        "healthy": [admin for admin in report.admins if not admin.findings],
+    }
+    return TemplateResponse(request, "kora/doctor.html", context)

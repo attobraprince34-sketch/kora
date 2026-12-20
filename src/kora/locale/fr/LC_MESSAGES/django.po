@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 08:04+0000\n"
+"POT-Creation-Date: 2026-12-20 08:58+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -112,6 +112,128 @@ msgstr "Modification"
 msgid "Deleted"
 msgstr "Suppression"
 
+#: doctor/findings.py
+msgid "Info"
+msgstr "Info"
+
+#: doctor/findings.py
+msgid "Warning"
+msgstr "Avertissement"
+
+#: doctor/findings.py
+msgid "Critical"
+msgstr "Critique"
+
+#: doctor/findings.py
+msgid "Healthy"
+msgstr "En bonne santé"
+
+#: doctor/findings.py
+msgid "Needs attention"
+msgstr "À surveiller"
+
+#: doctor/findings.py
+msgid "At risk"
+msgstr "À risque"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"%(model)s has about %(rows)s rows and %(column)s has no index: the database "
+"reads the whole table for every page."
+msgstr "%(model)s compte environ %(rows)s lignes et %(column)s n’a pas d’index : la base de données lit toute la table à chaque page."
+
+#: doctor/rules.py
+#, python-format
+msgid "Filter on %(field)s has no index"
+msgstr "Le filtre sur %(field)s n’a pas d’index"
+
+#: doctor/rules.py
+#, python-format
+msgid "Ordering by %(field)s has no index"
+msgstr "Le tri sur %(field)s n’a pas d’index"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Searching %(fields)s uses a case-insensitive substring match: on about "
+"%(rows)s rows no ordinary index can serve it."
+msgstr "La recherche dans %(fields)s cherche un fragment de texte sans tenir compte de la casse : sur environ %(rows)s lignes, aucun index ordinaire ne peut l’accélérer."
+
+#: doctor/rules.py
+msgid "Search scans the whole table"
+msgstr "La recherche parcourt toute la table"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"%(model)s has no search_fields: its objects cannot be found from the search "
+"box nor the command palette (Ctrl+K)."
+msgstr "%(model)s n’a pas de search_fields : ses objets sont introuvables depuis la recherche et la palette de commandes (Ctrl+K)."
+
+#: doctor/rules.py
+msgid "Not searchable"
+msgstr "Introuvable par la recherche"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"The %(field)s filter lists every %(model)s (about %(rows)s) in the sidebar "
+"of every page of the list."
+msgstr "Le filtre %(field)s liste chaque %(model)s (environ %(rows)s) dans la barre latérale de chaque page de la liste."
+
+#: doctor/rules.py
+#, python-format
+msgid "Filter on %(field)s loads a large table"
+msgstr "Le filtre sur %(field)s charge une grande table"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Column %(column)s ran %(queries)s queries for %(rows)s rows (reading "
+"%(models)s): a page of 100 rows costs about %(page)s extra queries."
+msgstr "La colonne %(column)s a lancé %(queries)s requêtes pour %(rows)s lignes (lecture de %(models)s) : une page de 100 lignes coûte environ %(page)s requêtes de plus."
+
+#: doctor/rules.py
+#, python-format
+msgid "Column %(column)s queries for every row"
+msgstr "La colonne %(column)s lance une requête par ligne"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Turning a %(model)s into text runs a query (reading %(models)s). It happens "
+"on every list, foreign key widget, search result and history entry that "
+"names one."
+msgstr "Afficher un objet %(model)s sous forme de texte lance une requête (lecture de %(models)s). Cela arrive dans chaque liste, champ de clé étrangère, résultat de recherche et entrée d’historique qui le nomme."
+
+#: doctor/rules.py
+msgid "__str__ runs a query"
+msgstr "__str__ lance une requête"
+
+#: management/commands/kora_doctor.py
+#, python-format
+msgid "Kora Doctor found problems at or above %(level)s."
+msgstr "Kora Doctor a trouvé des problèmes de niveau %(level)s ou plus."
+
+#: management/commands/kora_doctor.py
+#, python-format
+msgid "No user named %(name)s."
+msgstr "Aucun utilisateur nommé %(name)s."
+
+#: management/commands/kora_doctor.py templates/admin/base.html views.py
+msgid "Kora Doctor"
+msgstr "Kora Doctor"
+
+#: management/commands/kora_doctor.py
+msgid ""
+"Row checks skipped (N+1 columns, __str__): no superuser found, pass --user."
+msgstr "Vérifications sur les lignes ignorées (colonnes N+1, __str__) : aucun superutilisateur trouvé, utilisez --user."
+
+#: management/commands/kora_doctor.py
+msgid "No problem found."
+msgstr "Aucun problème trouvé."
+
 #: templates/admin/base.html
 msgid "Close"
 msgstr "Fermer"
@@ -197,6 +319,38 @@ msgstr "Depuis le début"
 msgid "Loading…"
 msgstr "Chargement…"
 
+#: templates/kora/doctor.html templates/kora/sidebar.html ui.py
+msgid "Home"
+msgstr "Accueil"
+
+#: templates/kora/doctor.html
+msgid "Copied"
+msgstr "Copié"
+
+#: templates/kora/doctor.html
+msgid "Row checks were skipped."
+msgstr "Les vérifications sur les lignes ont été ignorées."
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(text)s row"
+msgid_plural "%(text)s rows"
+msgstr[0] "%(text)s ligne"
+msgstr[1] "%(text)s lignes"
+msgstr[2] "%(text)s lignes"
+
+#: templates/kora/doctor.html
+msgid "Copy"
+msgstr "Copier"
+
+#: templates/kora/doctor.html
+msgid "No problem found"
+msgstr "Aucun problème trouvé"
+
+#: templates/kora/doctor.html
+msgid "No model is registered in this admin."
+msgstr "Aucun modèle n’est enregistré dans cette administration."
+
 #: templates/kora/palette.html
 msgid "Command palette"
 msgstr "Palette de commandes"
@@ -228,10 +382,6 @@ msgstr "Filtrer les éléments de navigation"
 #: templates/kora/sidebar.html
 msgid "Applications"
 msgstr "Applications"
-
-#: templates/kora/sidebar.html ui.py
-msgid "Home"
-msgstr "Accueil"
 
 #: ui.py
 #, python-format

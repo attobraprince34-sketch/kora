@@ -42,6 +42,12 @@ def replace_registered_admin(
     site._registry[model] = model_admin
 
 
+def legacy_index_together(model: type[Model]) -> tuple[tuple[str, ...], ...]:
+    """``Meta.index_together`` of ``model``: removed in Django 5.1, empty there."""
+    value = getattr(model._meta, "index_together", None) or ()
+    return tuple(tuple(names) for names in value)
+
+
 def queryset_is_unfiltered(queryset: QuerySet[Any]) -> bool:
     """Whether ``queryset`` returns every row of its table exactly once.
 

@@ -17,8 +17,8 @@ from django.conf import settings
 from django.core.signals import setting_changed
 from django.dispatch import receiver
 
-DEFAULT_ACCENT = "#18181b"
-"""Graphite: a neutral that sits with any brand (kora.design derives every other colour)."""
+DEFAULT_ACCENT = "#2f5bea"
+"""Night blue: calm, sits with most brands (kora.design derives every other colour)."""
 
 _HEX_COLOR = re.compile(r"#(?:[0-9a-fA-F]{3}){1,2}")
 
@@ -35,6 +35,8 @@ class KoraSettings:
     """Accent colour as ``#rgb`` or ``#rrggbb`` (normalised to lower case)."""
     dashboard: bool = True
     command_palette: bool = True
+    doctor: bool = True
+    """Kora Doctor page for superusers (the ``kora_doctor`` command always works)."""
     estimated_count_threshold: int = 100_000
     fk_autocomplete_threshold: int = 500
     dashboard_cache_ttl: int = 300
@@ -95,6 +97,7 @@ _VALIDATORS: Mapping[str, Callable[[object], Any]] = {
     "accent": _hex_color,
     "dashboard": _boolean,
     "command_palette": _boolean,
+    "doctor": _boolean,
     "estimated_count_threshold": _non_negative_int,
     "fk_autocomplete_threshold": _non_negative_int,
     "dashboard_cache_ttl": _non_negative_int,

@@ -1,0 +1,72 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% comment %}
+  Kora Doctor: one card per admin with problems, worst first; each problem has its
+  fix ready to copy. Superusers only (kora.views.doctor). No inline script or style.
+{% endcomment %}
+
+{% block bodyclass %}{{ block.super }} kora-doctor-page{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="kora-doctor" data-copied="{% translate 'Copied' %}">
+  <section class="kora-doctor-summary" aria-labelledby="kora-doctor-score">
+    <p class="kora-doctor-score kora-doctor-score--{% if report.score >= 90 %}good{% elif report.score >= 70 %}fair{% else %}poor{% endif %}">
+      <strong id="kora-doctor-score">{{ report.score }}</strong><span>/100</span>
+    </p>
+    <div class="kora-doctor-summary__text">
+      <p class="kora-doctor-summary__status">{{ report.status }}</p>
+      <ul class="kora-doctor-counts">
+        {% for severity, count in counts %}
+          <li class="kora-doctor-badge kora-doctor-badge--{{ severity.name|lower }}">{{ count }} {{ severity.label|lower }}</li>
+        {% endfor %}
+      </ul>
+      {% if not report.probed %}<p class="kora-doctor-note">{% translate "Row checks were skipped." %}</p>{% endif %}
+    </div>
+  </section>
+
+  {% for admin_report in ailing %}
+  <section class="kora-doctor-admin" aria-labelledby="kora-doctor-{{ forloop.counter }}">
+    <header class="kora-doctor-admin__head">
+      <h2 id="kora-doctor-{{ forloop.counter }}">{{ admin_report.name }}</h2>
+      <span class="kora-doctor-admin__label">{{ admin_report.label }}{% if admin_report.rows is not None %} · {% blocktranslate count rows=admin_report.rows with text=admin_report.rows_text %}{{ text }} row{% plural %}{{ text }} rows{% endblocktranslate %}{% endif %}</span>
+      <span class="kora-doctor-admin__score">{{ admin_report.score }}/100</span>
+    </header>
+    <ol class="kora-doctor-findings">
+      {% for finding in admin_report.findings %}
+      <li class="kora-doctor-finding">
+        <p class="kora-doctor-finding__title">
+          <span class="kora-doctor-badge kora-doctor-badge--{{ finding.severity.name|lower }}">{{ finding.severity.label }}</span>
+          <code>{{ finding.code }}</code> {{ finding.title }}
+        </p>
+        <p class="kora-doctor-finding__detail">{{ finding.detail }}</p>
+        {% if finding.fix %}
+        <div class="kora-doctor-fix">
+          <pre id="kora-fix-{{ forloop.parentloop.counter }}-{{ forloop.counter }}"><code>{{ finding.fix }}</code></pre>
+          <button type="button" class="kora-doctor-copy" data-kora-copy="kora-fix-{{ forloop.parentloop.counter }}-{{ forloop.counter }}">{% translate 'Copy' %}</button>
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+
+  {% if healthy %}
+  <section class="kora-doctor-healthy" aria-labelledby="kora-doctor-healthy-title">
+    <h2 id="kora-doctor-healthy-title">{% translate "No problem found" %}</h2>
+    <ul>
+      {% for admin_report in healthy %}<li>{{ admin_report.name }} <span>{{ admin_report.label }}</span></li>{% endfor %}
+    </ul>
+  </section>
+  {% elif not ailing %}
+  <p class="kora-doctor-note">{% translate "No model is registered in this admin." %}</p>
+  {% endif %}
+</div>
+{% endblock %}
