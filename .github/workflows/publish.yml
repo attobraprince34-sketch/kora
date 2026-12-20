@@ -1,0 +1,80 @@
+name: Publish
+
+# Pushing a tag vX.Y.Z publishes that version: TestPyPI first, an install check,
+# then PyPI. No password or token: PyPI trusts this workflow (trusted publishing,
+# configured on test.pypi.org and pypi.org). See docs/development.md, "Releasing".
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Check that the tag is the package version
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/kora/__init__.py)
+          echo "package $version, tag $GITHUB_REF_NAME"
+          test "v$version" = "$GITHUB_REF_NAME"
+      - run: uvx nox -s build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/django-kora
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  check-testpypi:
+    needs: testpypi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the release from TestPyPI and import it
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          python -m pip install "Django>=4.2"
+          # Kora alone from TestPyPI (--no-deps): Django always comes from PyPI.
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            python -m pip install --no-deps --index-url https://test.pypi.org/simple/ \
+              "django-kora==$version" && break
+            echo "not on TestPyPI yet, retrying"; sleep 15
+          done
+          python -c "import kora, sys; print(kora.__version__); sys.exit(kora.__version__ != '$version')"
+
+  pypi:
+    needs: check-testpypi
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/django-kora
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
