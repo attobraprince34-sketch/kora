@@ -165,7 +165,9 @@ def test_pages_are_translated(page: Page, live_server: object, demo_data: None) 
     with override_settings(LANGUAGE_CODE="fr"):
         login(page, str(live_server), "root", "password")
         expect(page.get_by_role("heading", name=re.compile("^Bonjour"))).to_be_visible()
+        page.wait_for_load_state()  # deferred scripts have run: Ctrl+K is listened to
         page.keyboard.press("Control+k")
+        expect(page.get_by_role("dialog", name="Palette de commandes")).to_be_visible()
         page.keyboard.type("zzzz-nothing")
         expect(page.locator("[data-kora-palette-status]")).to_have_text("Aucun résultat.")
 

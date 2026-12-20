@@ -8,11 +8,12 @@ from collections.abc import Iterator
 from decimal import Decimal
 
 from django.contrib import admin
-from django.db.models import F, Sum
+from django.db.models import Count, F, Sum
+from django.db.models.functions import TruncDate
 from django.http import HttpRequest
 from django.urls import reverse
 
-from kora.dashboard import DistributionWidget, KpiWidget, ListWidget, Period, Row, register
+from kora.dashboard import DistributionWidget, Kpi, KpiWidget, ListWidget, Period, Row, register
 from shop.models import Category, Customer, Order, OrderLine, Product
 
 
@@ -47,15 +48,23 @@ class OrderAdmin(admin.ModelAdmin):
 
 @register
 class OrdersToShip(KpiWidget):
-    """Paid orders waiting to be shipped, whatever the period."""
+    """Paid orders waiting to be shipped, with those placed each day of the period."""
 
     title = "Orders to ship"
     models = ("shop.Order",)
-    uses_range = False
 
-    def get_value(self, request: HttpRequest, period: Period) -> int:
-        """Count the paid orders."""
-        return Order.objects.filter(status=Order.Status.PAID).count()
+    def get_value(self, request: HttpRequest, period: Period) -> Kpi:
+        """Count the paid orders; the curve shows when they were placed."""
+        paid = Order.objects.filter(status=Order.Status.PAID)
+        per_day = dict(
+            paid.filter(placed_at__date__range=(period.start, period.end))
+            .annotate(day=TruncDate("placed_at"))
+            .values("day")
+            .annotate(count=Count("id"))
+            .values_list("day", "count")
+        )
+        series = [per_day.get(day, 0) for day in period.dates()]
+        return Kpi(paid.count(), series=series)
 
     def get_url(self, request: HttpRequest) -> str:
         """Link to the list of paid orders."""
