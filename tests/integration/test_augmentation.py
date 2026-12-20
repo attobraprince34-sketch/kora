@@ -58,7 +58,7 @@ def test_contrib_auth_admins_are_augmented(
     generated: Any = type(_registered(admin.site, model))
     assert issubclass(generated, original)
     assert generated.kora_original_class is original
-    assert generated.kora_features == ("estimated_count", "csv_export")
+    assert generated.kora_features == ("estimated_count", "csv_export", "xlsx_export")
 
 
 def test_generated_subclass_identity() -> None:
@@ -88,6 +88,7 @@ def test_customised_list_display_is_kept_but_relations_are_joined() -> None:
         "estimated_count",
         "fk_autocomplete",
         "csv_export",
+        "xlsx_export",
     )
     assert product_admin.list_display == ProductAdmin.list_display
 
@@ -139,7 +140,7 @@ def test_globally_disabled_feature() -> None:
     site = _site(Customer)
     settings = KoraSettings(disabled_features=frozenset({"smart_list_display"}))
     (result,) = _engine(settings).augment_site(site)
-    assert result.features == ("estimated_count", "csv_export")
+    assert result.features == ("estimated_count", "csv_export", "xlsx_export")
     assert _registered(site, Customer).list_display == ("__str__",)
 
 
@@ -152,6 +153,7 @@ def test_admin_disabled_feature() -> None:
         "estimated_count",
         "fk_autocomplete",
         "csv_export",
+        "xlsx_export",
     )
 
 

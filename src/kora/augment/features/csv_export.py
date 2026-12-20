@@ -54,33 +54,77 @@ def escape_formula(text: str) -> str:
     return f"'{text}" if text.startswith(FORMULA_PREFIXES) else text
 
 
-def format_value(field: object, value: object) -> str:
-    """Render one value as CSV text: choices by label, booleans as Yes/No, ISO dates."""
+Typed = str | int | float | Decimal | bool | datetime.date | datetime.time | None
+_PLAIN: Final = (bool, int, float, Decimal, datetime.date, datetime.time)
+
+
+def typed_value(field: object, value: object) -> Typed:
+    """Return one exported value: choices by label, aware date-times in local time, text.
+
+    Numbers, booleans, dates and times keep their type; HTML built by a
+    ``list_display`` callable becomes plain text; anything else becomes ``str``.
+    """
     choices = getattr(field, "flatchoices", None)
     if choices:
         value = dict(choices).get(value, value)
-    if value is None:
-        return ""
-    if isinstance(value, bool):
-        return gettext("Yes") if value else gettext("No")
-    if isinstance(value, (int, float, Decimal)):
-        return str(value)  # numbers are never formulas: "-5" stays a number
     if isinstance(value, datetime.datetime) and timezone.is_aware(value):
-        return timezone.localtime(value).isoformat()
-    if isinstance(value, (datetime.date, datetime.time)):
-        return value.isoformat()
+        return timezone.localtime(value)
+    if value is None or isinstance(value, _PLAIN):
+        return value
     text = str(value)
-    if isinstance(value, SafeData):  # HTML built by a list_display callable
+    if isinstance(value, SafeData):
         text = html.unescape(strip_tags(text))
-    return escape_formula(text)
+    return text
 
 
-def _cell(model_admin: ModelAdmin[Any], obj: Model, name: Column) -> str:
+def format_value(field: object, value: object) -> str:
+    """Render one value as CSV text: choices by label, booleans as Yes/No, ISO dates."""
+    return csv_text(typed_value(field, value))
+
+
+def csv_text(typed: Typed) -> str:
+    """Render a :func:`typed_value` as CSV text."""
+    if typed is None:
+        return ""
+    if isinstance(typed, bool):
+        return gettext("Yes") if typed else gettext("No")
+    if isinstance(typed, (int, float, Decimal)):
+        return str(typed)  # numbers are never formulas: "-5" stays a number
+    if isinstance(typed, (datetime.date, datetime.time)):
+        return typed.isoformat()
+    return escape_formula(typed)
+
+
+def typed_cell(model_admin: ModelAdmin[Any], obj: Model, name: Column) -> Typed:
+    """Return the value of column ``name`` for ``obj``, as :func:`typed_value` does."""
     try:
         field, _attr, value = lookup_field(name, obj, model_admin)
     except (AttributeError, ObjectDoesNotExist):
-        return ""
-    return format_value(field, value)
+        return None
+    return typed_value(field, value)
+
+
+def export_columns(model_admin: ModelAdmin[Any], request: HttpRequest) -> list[Column]:
+    """Return the change list's columns, without the action checkbox."""
+    return [n for n in model_admin.get_list_display(request) if n != _CHECKBOX]
+
+
+def headers(
+    model_admin: ModelAdmin[Any], model: type[Model], names: Sequence[Column]
+) -> list[str]:
+    """Return the column headings of the change list."""
+    return [str(capfirst(str(label_for_field(n, model, model_admin)))) for n in names]
+
+
+def with_relations(queryset: QuerySet[Any], names: Sequence[Column]) -> QuerySet[Any]:
+    """Return ``queryset`` joining the relations the columns read (no query per row)."""
+    paths = select_related_paths(queryset.model, names)
+    return queryset.select_related(*paths) if paths else queryset
+
+
+def export_filename(model: type[Model], extension: str) -> str:
+    """Return ``<model>-<local date>.<extension>``."""
+    return f"{model._meta.model_name}-{timezone.localdate():%Y-%m-%d}.{extension}"
 
 
 class _Echo:
@@ -94,13 +138,10 @@ def _lines(
     model_admin: ModelAdmin[Any], queryset: QuerySet[Any], names: Sequence[Column]
 ) -> Iterator[str]:
     writer = csv.writer(_Echo())
-    header = [
-        escape_formula(capfirst(str(label_for_field(n, queryset.model, model_admin))))
-        for n in names
-    ]
+    header = [escape_formula(text) for text in headers(model_admin, queryset.model, names)]
     yield "\ufeff" + writer.writerow(header)  # BOM: spreadsheets then read UTF-8
     for obj in queryset.iterator(chunk_size=CHUNK_SIZE):
-        yield writer.writerow([_cell(model_admin, obj, name) for name in names])
+        yield writer.writerow([csv_text(typed_cell(model_admin, obj, name)) for name in names])
 
 
 @admin.action(description=gettext_lazy("Export selected %(verbose_name_plural)s as CSV"))
@@ -108,17 +149,41 @@ def kora_export_csv(
     model_admin: ModelAdmin[Any], request: HttpRequest, queryset: QuerySet[Any]
 ) -> StreamingHttpResponse:
     """Stream the selected rows as CSV, with the change list's columns."""
-    names: list[Column] = [n for n in model_admin.get_list_display(request) if n != _CHECKBOX]
-    paths = select_related_paths(queryset.model, names)
-    rows = queryset.select_related(*paths) if paths else queryset
+    names = export_columns(model_admin, request)
     response = StreamingHttpResponse(
-        _lines(model_admin, rows, names), content_type="text/csv; charset=utf-8"
+        _lines(model_admin, with_relations(queryset, names), names),
+        content_type="text/csv; charset=utf-8",
     )
-    filename = f"{queryset.model._meta.model_name}-{timezone.localdate():%Y-%m-%d}.csv"
     response["Content-Disposition"] = content_disposition_header(
-        as_attachment=True, filename=filename
+        as_attachment=True, filename=export_filename(queryset.model, "csv")
     )
     return response
+
+
+def add_export(
+    model_admin: ModelAdmin[Any],
+    request: HttpRequest,
+    action_location: object,
+    actions: dict[str, Any],
+    function: Callable[..., Any],
+) -> dict[str, Any]:
+    """Add the export action ``function`` to ``actions``, for users who can view the model.
+
+    Nothing is added when the admin disables actions, in popups, or when an action
+    of that name already exists (the developer's own wins).
+    """
+    name = function.__name__
+    if (
+        model_admin.actions is None
+        or IS_POPUP_VAR in request.GET
+        or name in actions
+        or not model_admin.has_view_permission(request)
+    ):
+        return actions
+    action = compat.build_action(model_admin, function, action_location)
+    if action is not None:
+        actions[name] = action
+    return actions
 
 
 class CsvExportMixin(_Base):
@@ -131,17 +196,7 @@ class CsvExportMixin(_Base):
     ) -> dict[str, Any]:
         """Django's actions, plus the CSV export unless actions are disabled."""
         actions = compat.parent_actions(super(), request, action_location)
-        if (
-            self.actions is None
-            or IS_POPUP_VAR in request.GET
-            or ACTION_NAME in actions
-            or not self.has_view_permission(request)
-        ):
-            return actions
-        action = compat.build_action(self, kora_export_csv, action_location)
-        if action is not None:
-            actions[ACTION_NAME] = action
-        return actions
+        return add_export(self, request, action_location, actions, kora_export_csv)
 
 
 class CsvExportFeature(Feature):

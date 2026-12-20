@@ -79,7 +79,7 @@ def test_custom_paginator_is_kept() -> None:
     model_admin = _augmented(admin_class)
     assert model_admin.paginator is MyPaginator
     # Category has no FK: only the CSV export applies besides the paginator part.
-    assert type(model_admin).kora_features == ("csv_export",)
+    assert type(model_admin).kora_features == ("csv_export", "xlsx_export")
 
 
 def test_custom_full_count_choice_is_kept(huge: None) -> None:

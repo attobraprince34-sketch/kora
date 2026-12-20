@@ -12,6 +12,7 @@ from kora.augment.features.fk_autocomplete import FkAutocompleteFeature
 from kora.augment.features.inline_fk_autocomplete import InlineFkAutocompleteFeature
 from kora.augment.features.select_related import SelectRelatedFeature
 from kora.augment.features.smart_list_display import SmartListDisplayFeature
+from kora.augment.features.xlsx_export import XlsxExportFeature
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -55,6 +56,7 @@ def default_registry() -> FeatureRegistry:
             FkAutocompleteFeature(),
             InlineFkAutocompleteFeature(),
             CsvExportFeature(),
+            XlsxExportFeature(),
             DateRangeFilterFeature(),
         ]
     )

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 10:58+0000\n"
+"POT-Creation-Date: 2026-12-20 11:19+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -28,6 +28,11 @@ msgstr "Non"
 #, python-format
 msgid "Export selected %(verbose_name_plural)s as CSV"
 msgstr "Exporter les %(verbose_name_plural)s sélectionnés en CSV"
+
+#: augment/features/xlsx_export.py
+#, python-format
+msgid "Export selected %(verbose_name_plural)s as Excel"
+msgstr "Exporter les %(verbose_name_plural)s sélectionnés en Excel"
 
 #: dashboard/builders.py
 #, python-format

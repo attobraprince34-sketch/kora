@@ -3,6 +3,7 @@
 import csv
 import io
 import re
+import zipfile
 from datetime import timedelta
 from pathlib import Path
 
@@ -320,3 +321,18 @@ def test_customize_the_dashboard(admin_page: Page) -> None:
     expect(activity).to_have_attribute("aria-busy", "false")  # loaded when shown
     admin_page.get_by_role("button", name="Reset").click()
     assert order() == start
+
+
+def test_excel_export(admin_page: Page) -> None:
+    admin_page.goto(admin_page.url + "testapp/customer/?q=ada")
+    admin_page.locator("#action-toggle").check()
+    admin_page.locator("select[name=action]").select_option("kora_export_xlsx")
+    with admin_page.expect_download() as download_info:
+        admin_page.locator("button[name=index]").click()
+    download = download_info.value
+    assert re.fullmatch(r"customer-\d{4}-\d{2}-\d{2}\.xlsx", download.suggested_filename)
+    with zipfile.ZipFile(download.path()) as archive:
+        sheet = archive.read("xl/worksheets/sheet1.xml").decode()
+    assert '<t xml:space="preserve">Customer</t>' in sheet
+    assert sheet.count("Tester</t>") == 2  # Ada, Adaline
+    assert 't="b"' in sheet  # "Is vip" stays a boolean

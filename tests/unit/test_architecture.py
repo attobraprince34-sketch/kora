@@ -15,6 +15,7 @@ LAYERS: dict[str, int] = {
     "colors": 0,
     "compat": 0,
     "conf": 0,
+    "xlsx": 0,
     "design": 1,
     "icons": 1,
     "introspection": 1,

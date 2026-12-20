@@ -6,7 +6,8 @@ that the wheel ships its templates, static files and translations.
 
 import hashlib
 import os
-from io import StringIO
+import zipfile
+from io import BytesIO, StringIO
 from pathlib import Path
 
 import pytest
@@ -103,7 +104,7 @@ def test_inline_uses_an_autocomplete_for_the_700_products(admin_client: Client) 
 
 
 @pytest.mark.usefixtures("seeded")
-def test_palette_search_and_csv_export(admin_client: Client) -> None:
+def test_palette_search_and_exports(admin_client: Client) -> None:
     customer = Customer.objects.order_by("pk").first()
     assert customer is not None
     results = admin_client.get("/admin/kora/search/", {"q": customer.email}).json()["results"]
@@ -115,6 +116,14 @@ def test_palette_search_and_csv_export(admin_client: Client) -> None:
     )
     lines = b"".join(response.streaming_content).decode("utf-8-sig").splitlines()
     assert len(lines) == 6
+
+    response = admin_client.post(
+        "/admin/shop/order/", {"action": "kora_export_xlsx", "_selected_action": pks}
+    )
+    with zipfile.ZipFile(BytesIO(b"".join(response.streaming_content))) as workbook:
+        sheet = workbook.read("xl/worksheets/sheet1.xml").decode()
+    response.close()
+    assert sheet.count("<row ") == 6
 
 
 @pytest.mark.usefixtures("seeded")

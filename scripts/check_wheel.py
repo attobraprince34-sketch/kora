@@ -32,6 +32,7 @@ REQUIRED = {
     "kora/templates/admin/change_form.html",
     "kora/objects/peek.py",
     "kora/dashboard/custom.py",
+    "kora/xlsx.py",
     "kora/filters.py",
     "kora/management/commands/kora_doctor.py",
     "kora/locale/fr/LC_MESSAGES/django.mo",
