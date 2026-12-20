@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 10:37+0000\n"
+"POT-Creation-Date: 2026-12-20 10:58+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: en\n"
@@ -51,12 +51,12 @@ msgstr ""
 msgid "Recent activity"
 msgstr ""
 
-#: dashboard/payloads.py objects/peek.py
-msgid "Unknown"
+#: dashboard/custom.py dashboard/payloads.py
+msgid "Other"
 msgstr ""
 
-#: dashboard/payloads.py
-msgid "Other"
+#: dashboard/payloads.py objects/peek.py
+msgid "Unknown"
 msgstr ""
 
 #: dashboard/service.py
@@ -109,6 +109,69 @@ msgstr ""
 
 #: dashboard/service.py
 msgid "Deleted"
+msgstr ""
+
+#: dashboard/service.py
+msgid "Customize"
+msgstr ""
+
+#: dashboard/service.py
+msgid "Done"
+msgstr ""
+
+#: dashboard/service.py
+msgid "Reset"
+msgstr ""
+
+#: dashboard/service.py
+msgid ""
+"Drag the widgets to reorder them, or use the arrow keys on their handle."
+msgstr ""
+
+#: dashboard/service.py
+msgid "Hidden widgets"
+msgstr ""
+
+#: dashboard/service.py
+msgid "No hidden widget."
+msgstr ""
+
+#: dashboard/service.py
+#, python-format
+msgid "Move %(title)s"
+msgstr ""
+
+#: dashboard/service.py
+#, python-format
+msgid "Hide %(title)s"
+msgstr ""
+
+#: dashboard/service.py
+#, python-format
+msgid "Show %(title)s"
+msgstr ""
+
+#: dashboard/service.py
+#, python-format
+msgid "%(title)s moved to position %(position)s of %(total)s."
+msgstr ""
+
+#: dashboard/service.py
+#, python-format
+msgid "%(title)s hidden."
+msgstr ""
+
+#: dashboard/service.py
+#, python-format
+msgid "%(title)s shown."
+msgstr ""
+
+#: dashboard/service.py
+msgid "Default layout restored."
+msgstr ""
+
+#: dashboard/service.py
+msgid "The layout could not be saved in this browser."
 msgstr ""
 
 #: doctor/findings.py

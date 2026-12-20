@@ -42,16 +42,22 @@ class WidgetSpec:
     distribution or a top list, up to :data:`MAX_SERIES` for the time series, none
     for the activity feed. ``field`` is the summed field of a KPI (empty: row
     count), the grouped field of a distribution or the foreign key of a top list.
+    ``key`` names a registered custom widget (:mod:`kora.dashboard.custom`), whose
+    data may ignore the period (``ranged``).
     """
 
     kind: WidgetKind
     title: str
     models: tuple[str, ...] = ()
     field: str = ""
+    key: str = ""
+    ranged: bool = True
 
     @property
     def id(self) -> str:
         """Stable identifier, safe in a URL: ``kind[.app_label.model][.field]``."""
+        if self.key:
+            return f"custom.{self.key}"
         parts = [self.kind.value, *(label.lower() for label in self.models[:1])]
         if self.field:
             parts.append(self.field)
@@ -60,7 +66,7 @@ class WidgetSpec:
     @property
     def uses_range(self) -> bool:
         """Whether the data depends on the selected period."""
-        return self.kind is not WidgetKind.ACTIVITY
+        return self.kind is not WidgetKind.ACTIVITY and self.ranged
 
 
 @dataclass(frozen=True)
@@ -72,13 +78,32 @@ class DashboardLayout:
     distributions: tuple[WidgetSpec, ...] = ()
     top_lists: tuple[WidgetSpec, ...] = ()
     activity: WidgetSpec | None = None
+    custom: tuple[WidgetSpec, ...] = ()
+
+    @property
+    def custom_kpis(self) -> tuple[WidgetSpec, ...]:
+        """Custom widgets shown with the KPI cards."""
+        return tuple(w for w in self.custom if w.kind is WidgetKind.KPI)
+
+    @property
+    def custom_cards(self) -> tuple[WidgetSpec, ...]:
+        """Custom widgets shown in the grid, before the activity feed."""
+        return tuple(w for w in self.custom if w.kind is not WidgetKind.KPI)
 
     @property
     def widgets(self) -> tuple[WidgetSpec, ...]:
         """All widgets, in page order."""
         main = (self.timeseries,) if self.timeseries else ()
         feed = (self.activity,) if self.activity else ()
-        return (*self.kpis, *main, *self.distributions, *self.top_lists, *feed)
+        return (
+            *self.kpis,
+            *self.custom_kpis,
+            *main,
+            *self.distributions,
+            *self.top_lists,
+            *self.custom_cards,
+            *feed,
+        )
 
     def find(self, widget_id: str) -> WidgetSpec | None:
         """Return the widget whose id is ``widget_id``, if this layout has it."""

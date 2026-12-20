@@ -50,13 +50,13 @@ function copyLicenses() {
 // Must list exactly kora.icons.ICONS (a test compares them).
 const ICONS = [
   "activity", "arrow-down-right", "arrow-right", "arrow-up-right", "banknote", "bell",
-  "book-open", "box", "briefcase", "building-2", "calendar-days", "car", "chart-line",
+  "book-open", "box", "briefcase", "building-2", "calendar-days", "car", "chart-line", "check",
   "chevron-down", "circle-alert", "command", "credit-card", "external-link", "eye", "eye-off",
-  "file-text", "folder", "gift", "globe", "graduation-cap", "heart", "house", "image",
+  "file-text", "folder", "gift", "globe", "graduation-cap", "grip-vertical", "heart", "house", "image",
   "key-round", "layout-dashboard", "list", "list-checks", "lock", "log-out", "mail",
   "map-pin", "message-square", "monitor", "moon", "move-right", "music", "newspaper",
   "package", "panel-left", "pencil", "plane", "plus", "receipt", "search", "settings",
-  "shield-check", "shopping-cart", "sparkles", "star", "store", "sun", "tags", "ticket",
+  "shield-check", "shopping-cart", "sliders-horizontal", "sparkles", "star", "store", "sun", "tags", "ticket",
   "trash-2", "trending-down", "trending-up", "truck", "user", "user-round", "users", "utensils", "video", "wallet",
   "warehouse", "x", "zap",
 ];

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 10:37+0000\n"
+"POT-Creation-Date: 2026-12-20 10:58+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -52,13 +52,13 @@ msgstr "Top %(related)s par %(model)s"
 msgid "Recent activity"
 msgstr "Activité récente"
 
+#: dashboard/custom.py dashboard/payloads.py
+msgid "Other"
+msgstr "Autres"
+
 #: dashboard/payloads.py objects/peek.py
 msgid "Unknown"
 msgstr "Inconnu"
-
-#: dashboard/payloads.py
-msgid "Other"
-msgstr "Autres"
 
 #: dashboard/service.py
 msgid "Estimated"
@@ -111,6 +111,71 @@ msgstr "Modification"
 #: dashboard/service.py
 msgid "Deleted"
 msgstr "Suppression"
+
+#: dashboard/service.py
+msgid "Customize"
+msgstr "Personnaliser"
+
+#: dashboard/service.py
+msgid "Done"
+msgstr "Terminé"
+
+#: dashboard/service.py
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: dashboard/service.py
+msgid ""
+"Drag the widgets to reorder them, or use the arrow keys on their handle."
+msgstr ""
+"Faites glisser les widgets pour les réordonner, ou utilisez les flèches sur "
+"leur poignée."
+
+#: dashboard/service.py
+msgid "Hidden widgets"
+msgstr "Widgets masqués"
+
+#: dashboard/service.py
+msgid "No hidden widget."
+msgstr "Aucun widget masqué."
+
+#: dashboard/service.py
+#, python-format
+msgid "Move %(title)s"
+msgstr "Déplacer %(title)s"
+
+#: dashboard/service.py
+#, python-format
+msgid "Hide %(title)s"
+msgstr "Masquer %(title)s"
+
+#: dashboard/service.py
+#, python-format
+msgid "Show %(title)s"
+msgstr "Afficher %(title)s"
+
+#: dashboard/service.py
+#, python-format
+msgid "%(title)s moved to position %(position)s of %(total)s."
+msgstr "%(title)s déplacé en position %(position)s sur %(total)s."
+
+#: dashboard/service.py
+#, python-format
+msgid "%(title)s hidden."
+msgstr "%(title)s masqué."
+
+#: dashboard/service.py
+#, python-format
+msgid "%(title)s shown."
+msgstr "%(title)s affiché."
+
+#: dashboard/service.py
+msgid "Default layout restored."
+msgstr "Disposition par défaut rétablie."
+
+#: dashboard/service.py
+msgid "The layout could not be saved in this browser."
+msgstr "La disposition n’a pas pu être enregistrée dans ce navigateur."
 
 #: doctor/findings.py
 msgid "Info"

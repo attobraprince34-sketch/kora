@@ -121,6 +121,9 @@ ICONS: Final = frozenset(
         "zap",
         "trending-up",
         "trending-down",
+        "grip-vertical",
+        "sliders-horizontal",
+        "check",
     }
 )
 """Every icon of the sprite."""

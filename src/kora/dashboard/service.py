@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any
 
 from django.http import Http404
 from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext
 
-from kora.dashboard import payloads
+from kora.dashboard import custom, payloads
 from kora.dashboard.builders import Candidate, build_layout
 from kora.dashboard.cache import cached, scope
 from kora.dashboard.payloads import admin_profile
@@ -75,7 +75,9 @@ class DashboardRequest:
     def layout(self) -> DashboardLayout:
         """Choose the widgets this user may see."""
         candidates = [c for m, a in self.admins.items() if (c := _candidate(m, a)) is not None]
-        return build_layout(candidates, {model._meta.label for model in self.admins})
+        visible = {model._meta.label for model in self.admins}
+        layout = build_layout(candidates, visible)
+        return replace(layout, custom=custom.allowed_specs(self.request, visible))
 
 
 @dataclass(frozen=True)
@@ -84,6 +86,11 @@ class WidgetView:
 
     spec: WidgetSpec
     url: str
+
+    @property
+    def id(self) -> str:
+        """The widget id (the key of saved dashboard layouts)."""
+        return self.spec.id
 
     @property
     def kind(self) -> str:
@@ -115,6 +122,7 @@ class DashboardView:
     distributions: tuple[WidgetView, ...]
     top_lists: tuple[WidgetView, ...]
     activity: WidgetView | None
+    cards: tuple[WidgetView, ...] = ()
     ranges: tuple[int, ...] = RANGES
     default_range: int = DEFAULT_RANGE
 
@@ -135,6 +143,22 @@ class DashboardView:
             "addition": gettext("Added"),
             "change": gettext("Changed"),
             "deletion": gettext("Deleted"),
+            "customize": gettext("Customize"),
+            "done": gettext("Done"),
+            "reset": gettext("Reset"),
+            "help": gettext(
+                "Drag the widgets to reorder them, or use the arrow keys on their handle."
+            ),
+            "hiddenTitle": gettext("Hidden widgets"),
+            "noneHidden": gettext("No hidden widget."),
+            "move": gettext("Move %(title)s"),
+            "hide": gettext("Hide %(title)s"),
+            "show": gettext("Show %(title)s"),
+            "moved": gettext("%(title)s moved to position %(position)s of %(total)s."),
+            "hidden": gettext("%(title)s hidden."),
+            "shown": gettext("%(title)s shown."),
+            "restored": gettext("Default layout restored."),
+            "unsaved": gettext("The layout could not be saved in this browser."),
         }
 
 
@@ -152,11 +176,29 @@ def dashboard_view(
         return WidgetView(spec, url)
 
     return DashboardView(
-        kpis=tuple(view(s) for s in layout.kpis),
+        kpis=tuple(view(s) for s in (*layout.kpis, *layout.custom_kpis)),
         timeseries=view(layout.timeseries) if layout.timeseries else None,
         distributions=tuple(view(s) for s in layout.distributions),
         top_lists=tuple(view(s) for s in layout.top_lists),
         activity=view(layout.activity) if layout.activity else None,
+        cards=tuple(view(s) for s in layout.custom_cards),
+    )
+
+
+def scope_of(request: HttpRequest) -> str:
+    """Cache scope of custom widgets: always the user (their data may depend on it)."""
+    return f"user:{request.user.pk}"
+
+
+def _custom_payload(
+    context: DashboardRequest, spec: WidgetSpec, period: Period
+) -> dict[str, object]:
+    widget = custom.registered()[spec.key]()
+    ttl = widget.cache_timeout
+    return cached(
+        (spec.id, period.days if spec.ranged else 0, period.end, scope_of(context.request)),
+        context.settings.dashboard_cache_ttl if ttl is None else ttl,
+        lambda: widget.payload(context.request, period),
     )
 
 
@@ -171,7 +213,9 @@ def widget_payload(
     if spec is None:
         raise Http404
     period = Period(days, today())
-    if spec.kind is WidgetKind.ACTIVITY:
+    if spec.key:
+        data = _custom_payload(context, spec, period)
+    elif spec.kind is WidgetKind.ACTIVITY:
         data = payloads.activity(context)
     else:
         admins = [context.lookup(label)[1] for label in spec.models]

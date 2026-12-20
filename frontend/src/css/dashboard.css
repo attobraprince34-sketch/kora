@@ -751,3 +751,218 @@ body.kora .kora-sr-only {
   white-space: nowrap;
   border: 0;
 }
+
+/* --- Customisation (dashboard-layout.js) ---------------------------------------------- */
+body.kora .kora-dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kora-space-2);
+}
+
+body.kora .kora-customize-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 var(--kora-space-4);
+  border: 1px solid var(--kora-border);
+  border-radius: 999px;
+  background: var(--kora-surface);
+  color: var(--kora-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--kora-transition), color var(--kora-transition);
+}
+
+body.kora .kora-customize-toggle:hover,
+body.kora .kora-customize-toggle[aria-pressed="true"] {
+  color: var(--kora-accent-text);
+}
+
+body.kora .kora-customize-toggle[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--kora-accent-soft);
+  font-weight: 600;
+}
+
+body.kora .kora-customize {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--kora-space-2) var(--kora-space-4);
+  padding: var(--kora-space-3) var(--kora-space-4);
+  border: 1px dashed color-mix(in oklab, var(--kora-accent) 45%, var(--kora-border));
+  border-radius: var(--kora-radius);
+  background: var(--kora-surface);
+}
+
+body.kora .kora-customize[hidden],
+body.kora .kora-widget[hidden],
+body.kora .kora-widget-tools[hidden] {
+  display: none;
+}
+
+body.kora .kora-customize__help {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-customize__hidden {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kora-space-2);
+  min-width: 0;
+}
+
+body.kora .kora-customize__title {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--kora-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body.kora .kora-customize__tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kora-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-customize__tray li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-customize__none {
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-customize__show {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 var(--kora-space-3);
+  border: 1px solid var(--kora-border);
+  border-radius: 999px;
+  background: var(--kora-card-bg);
+  color: var(--kora-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+body.kora .kora-customize__show:hover {
+  border-color: var(--kora-accent);
+  color: var(--kora-accent-text);
+}
+
+body.kora .kora-customize__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-4);
+}
+
+body.kora .kora-customize__actions .kora-link-button {
+  align-self: center;
+}
+
+body.kora .kora-customize__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 var(--kora-space-4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.kora .kora-customize__done:hover {
+  background: var(--kora-accent-hover);
+}
+
+body.kora .kora-customize-toggle .kora-icon,
+body.kora .kora-customize__show .kora-icon,
+body.kora .kora-customize__done .kora-icon,
+body.kora .kora-widget-tools .kora-icon {
+  width: 16px;
+  height: 16px;
+}
+
+body.kora .kora-widget-tools {
+  display: flex;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+body.kora .kora-widget-tools button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kora-radius-sm);
+  background: transparent;
+  color: var(--kora-muted);
+  cursor: pointer;
+}
+
+body.kora .kora-widget-tools button:hover,
+body.kora .kora-widget-tools button:focus-visible {
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+}
+
+body.kora .kora-widget-handle {
+  touch-action: none;
+}
+
+body.kora .kora-is-customizing .kora-widget-handle {
+  cursor: grab;
+}
+
+body.kora .kora-is-customizing .kora-widget {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--kora-accent) 40%, var(--kora-card-border));
+  animation: none;
+}
+
+body.kora .kora-widget.kora-is-dragging {
+  opacity: 0.6;
+  box-shadow: 0 0 0 2px var(--kora-accent);
+}
+
+body.kora .kora-widget.kora-is-dragging .kora-widget-handle {
+  cursor: grabbing;
+}
+
+@media (max-width: 640px) {
+  body.kora .kora-customize {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

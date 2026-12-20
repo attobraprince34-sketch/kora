@@ -1,11 +1,18 @@
 """Plain Django admin classes: Kora improves them without any change.
 
-The only Kora attribute here is ``kora_kpi_sum``, optional: it adds a KPI card with
-the sum of the orders' totals to the dashboard.
+Two optional Kora additions: ``kora_kpi_sum`` adds a KPI card with the sum of the
+orders' totals, and the widgets at the end add three cards of our own.
 """
 
-from django.contrib import admin
+from collections.abc import Iterator
+from decimal import Decimal
 
+from django.contrib import admin
+from django.db.models import F, Sum
+from django.http import HttpRequest
+from django.urls import reverse
+
+from kora.dashboard import DistributionWidget, KpiWidget, ListWidget, Period, Row, register
 from shop.models import Category, Customer, Order, OrderLine, Product
 
 
@@ -36,3 +43,56 @@ class OrderAdmin(admin.ModelAdmin):
     inlines = [OrderLineInline]
     list_filter = ["status", "placed_at"]
     kora_kpi_sum = ["total"]
+
+
+@register
+class OrdersToShip(KpiWidget):
+    """Paid orders waiting to be shipped, whatever the period."""
+
+    title = "Orders to ship"
+    models = ("shop.Order",)
+    uses_range = False
+
+    def get_value(self, request: HttpRequest, period: Period) -> int:
+        """Count the paid orders."""
+        return Order.objects.filter(status=Order.Status.PAID).count()
+
+    def get_url(self, request: HttpRequest) -> str:
+        """Link to the list of paid orders."""
+        return reverse("admin:shop_order_changelist") + "?status__exact=paid"
+
+
+@register
+class RevenueByCategory(DistributionWidget):
+    """Revenue of the period's orders, per product category."""
+
+    title = "Revenue by category"
+    models = ("shop.Order", "shop.Category")
+
+    def get_segments(self, request: HttpRequest, period: Period) -> list[tuple[str, Decimal]]:
+        """Sum the order lines of the period per category."""
+        lines = OrderLine.objects.filter(
+            order__placed_at__date__range=(period.start, period.end)
+        ).exclude(order__status=Order.Status.CANCELLED)
+        revenue = (
+            lines.values("product__category__name")
+            .annotate(revenue=Sum(F("quantity") * F("unit_price")))
+            .order_by("-revenue")
+        )
+        return [(row["product__category__name"], row["revenue"]) for row in revenue]
+
+
+@register
+class LowStock(ListWidget):
+    """Published products with the smallest stock."""
+
+    title = "Low stock"
+    models = ("shop.Product",)
+    uses_range = False
+
+    def get_rows(self, request: HttpRequest, period: Period) -> Iterator[Row]:
+        """List the five published products with the least stock."""
+        products = Product.objects.filter(status=Product.Status.PUBLISHED)
+        for product in products.order_by("stock", "name")[:5]:
+            url = reverse("admin:shop_product_change", args=[product.pk])
+            yield Row(product.name, product.stock, url)

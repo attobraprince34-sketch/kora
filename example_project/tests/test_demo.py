@@ -120,7 +120,7 @@ def test_palette_search_and_csv_export(admin_client: Client) -> None:
 @pytest.mark.usefixtures("seeded")
 def test_french(admin_client: Client) -> None:
     html = admin_client.get("/admin/", headers={"accept-language": "fr"}).content.decode()
-    assert "Vue d’ensemble" in html  # noqa: RUF001 - French apostrophe
+    assert "Bonjour, admin" in html
 
 
 def _attributes(html: str, name: str) -> list[str]:

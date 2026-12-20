@@ -1,5 +1,5 @@
 {% load i18n %}
-<article id="{{ widget.dom_id }}" class="kora-widget kora-widget--{{ widget.kind }}" data-kora-widget="{{ widget.url }}" data-kora-ranged="{% if widget.uses_range %}true{% else %}false{% endif %}" aria-labelledby="{{ widget.dom_id }}-title" aria-busy="true" data-kora-spotlight>
+<article id="{{ widget.dom_id }}" class="kora-widget kora-widget--{{ widget.kind }}" data-kora-widget="{{ widget.url }}" data-kora-widget-id="{{ widget.id }}" data-kora-ranged="{% if widget.uses_range %}true{% else %}false{% endif %}" aria-labelledby="{{ widget.dom_id }}-title" aria-busy="true" data-kora-spotlight>
   <div class="kora-widget-head">
     <h3 id="{{ widget.dom_id }}-title" class="kora-widget-title" data-kora-title>{{ widget.title }}</h3>
     {% if widget.uses_range %}<span class="kora-widget-note" data-kora-note hidden>{% translate "All time" %}</span>{% endif %}

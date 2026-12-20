@@ -254,6 +254,8 @@ def build_ui_context(
         context["doctor_url"] = _kora_url(site, "kora_doctor")
     if request is not None and settings.dashboard:
         context["dashboard"] = LazyDashboard(request, site, settings)
+        if settings.customize_dashboard:
+            context["layout_key"] = storage_key(site, request, "layout")
     if available_apps:
         try:
             annotate_icons(site, available_apps)
