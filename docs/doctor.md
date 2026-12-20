@@ -25,6 +25,9 @@ shop.Order  72/100 · Needs attention
 Superusers can also open the report in the admin: **user menu → Kora Doctor**
 (`/admin/kora/doctor/`). The page opens on four cards:
 
+![Kora Doctor page](images/doctor.png)
+
+
 * **To fix**: one tile per admin with findings, worst first, with its counts by
   severity and its score; a tile jumps to the admin's details. A dark banner
   says what to do first (critical problems, then warnings).

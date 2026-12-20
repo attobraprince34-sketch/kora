@@ -4,6 +4,8 @@ Kora adds date filters with a range, saved views and a quick look to change
 lists, and a related objects panel to change pages. None of them needs any
 configuration.
 
+![A change list with Kora](images/change-list.png)
+
 ## Date ranges
 
 A date or datetime field named in `list_filter` keeps Django's shortcuts (Any
