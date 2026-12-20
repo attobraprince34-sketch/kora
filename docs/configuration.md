@@ -14,6 +14,8 @@ KORA = {
     "command_palette": True,  # Ctrl+K / Cmd+K palette
     "doctor": True,  # Kora Doctor page for superusers
     "saved_views": True,  # saved views on change lists
+    "related_objects": True,  # related objects panel of change pages
+    "quick_peek": True,  # quick look from change lists
     "estimated_count_threshold": 100_000,
     "fk_autocomplete_threshold": 500,
     "dashboard_cache_ttl": 300,  # seconds
@@ -30,6 +32,8 @@ KORA = {
 | `command_palette` | `bool` | `True` | Enable the command palette. |
 | `doctor` | `bool` | `True` | Show the [Kora Doctor](doctor.md) page to superusers. The `kora_doctor` command works either way. |
 | `saved_views` | `bool` | `True` | Show [saved views](change-lists.md#saved-views) on change lists and in the palette. They are kept in the browser. |
+| `related_objects` | `bool` | `True` | Show the [related objects](change-lists.md#related-objects) panel on change pages. |
+| `quick_peek` | `bool` | `True` | Show the [quick look](change-lists.md#quick-look) button on change list rows. |
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. `0` disables the cache. |

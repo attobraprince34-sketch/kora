@@ -244,6 +244,17 @@ pk>`, built by `ui.views_key`). `views.js` draws the bar of change lists from
 `views-store.js`, which drops any entry whose path is not a same-origin path.
 The server never reads them. See ADR 0013.
 
+## 8e. Objects (`objects/`)
+
+`find_object` reads an object as the change page does: registered admin,
+module and view permissions, `get_object()` (so `get_queryset(request)`), then
+`has_view_permission(request, obj)`. `related_groups` counts the reverse
+relations of models the user may view, through each related admin's
+`get_queryset(request)`, one savepoint each. `peek` reads the fields of
+`get_fieldsets` with Django's `lookup_field` / `display_for_field`, as plain text.
+Endpoints: `/admin/kora/related/` and `/admin/kora/peek/`, both taking only
+`model=app_label.model_name` and `id`. See ADR 0014.
+
 ## 9. Security model
 
 * Every Kora view is registered through `admin_site.admin_view(...)` (staff login,

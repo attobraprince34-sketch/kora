@@ -33,7 +33,7 @@ the line and you are back to the stock admin.
 | **Theme** | One calm design in light and dark on Django's own toggle: icon rail sidebar, a login page with a mascot, your logo and an accent colour every other colour derives from. WCAG 2.2 AA contrast for any accent. |
 | **Dashboard** | KPI cards with trends, the period's activity, distribution rings, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. |
 | **Command palette** | `Ctrl+K` / `⌘K`: jump to any page, search objects across every admin that declares `search_fields`. |
-| **Change lists** | Date filters with a "from … to …" range next to Django's shortcuts, and saved views: name a set of filters, search and ordering, and open it in one click or from `Ctrl+K`. |
+| **Lists and objects** | Date filters with a "from … to …" range next to Django's shortcuts; saved views (filters, search and ordering under a name, also in `Ctrl+K`); a quick look at any row without leaving the list; and on change pages, the related objects with their count and a link to them. |
 | **CSV export** | A streaming "Export as CSV" action on every change list, with its columns and protection against formula injection. |
 | **Kora Doctor** | `manage.py kora_doctor` (and a page for superusers) audits every admin: missing indexes, columns that query for every row, slow searches, unsearchable models. Each problem comes with the code that fixes it. |
 | **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. |

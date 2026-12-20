@@ -21,6 +21,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Saved views (ADR 0013): save the filters, search and ordering of a change list
   under a name, open them from the list or the command palette. Kept in the
   browser, per site and user. New setting `KORA["saved_views"]`.
+- Quick look (ADR 0014): an eye button on each change list row opens a side
+  panel with the object's fields. New setting `KORA["quick_peek"]`.
+- Related objects (ADR 0014): change pages end with the models pointing to the
+  object, counted, with links to the filtered list and to a pre-filled add form.
+  New setting `KORA["related_objects"]`.
 - Model icons in the sidebar, from a bundled Lucide sprite: guessed from model
   names, or chosen with `ModelAdmin.kora_icon`.
 
