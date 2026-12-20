@@ -123,7 +123,6 @@ class DashboardView:
         """Translated strings used by ``dashboard.js`` (passed with ``json_script``)."""
         return {
             "estimated": gettext("Estimated"),
-            "inPeriod": gettext("in this period"),
             "vsPrevious": gettext("vs. the previous period"),
             "trend": gettext("Trend over the period"),
             "date": gettext("Date"),
@@ -131,7 +130,6 @@ class DashboardView:
             "hideTable": gettext("Hide the table"),
             "empty": gettext("No data for this period."),
             "noActivity": gettext("No recent activity."),
-            "total": gettext("Total"),
             "error": gettext("This widget could not be loaded."),
             "retry": gettext("Retry"),
             "addition": gettext("Added"),

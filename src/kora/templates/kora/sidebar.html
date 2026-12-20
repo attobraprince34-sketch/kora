@@ -1,32 +1,38 @@
 {% load i18n %}
 <aside id="kora-sidebar" class="kora-sidebar" aria-label="{% translate 'Sidebar' %}">
+  {% url 'admin:index' as index_url %}
+  <a class="kora-sidebar__brand kora-brand" href="{{ index_url }}">
+    {% if kora.logo_url %}<img class="kora-brand__logo" src="{{ kora.logo_url }}" alt="">{% else %}<span class="kora-brand__mark" aria-hidden="true">{{ kora.brand|first|upper }}</span>{% endif %}
+    <span class="kora-brand__name kora-sidebar__label">{{ kora.brand }}</span>
+  </a>
   <div class="kora-sidebar__filter">
+    <svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#search"></use></svg>
     <input type="search" class="kora-input kora-sidebar__search" data-kora-sidebar-filter
            placeholder="{% translate 'Filter…' %}" aria-label="{% translate 'Filter navigation items' %}">
   </div>
   <nav class="kora-sidebar__nav" aria-label="{% translate 'Applications' %}">
-    {% url 'admin:index' as index_url %}
-    <a class="kora-sidebar__home" href="{{ index_url }}"{% if request.path == index_url %} aria-current="page"{% endif %}>
-      <span class="kora-sidebar__badge" aria-hidden="true">⌂</span>
+    <a class="kora-sidebar__home kora-sidebar__link" href="{{ index_url }}" title="{% translate 'Home' %}"{% if request.path == index_url %} aria-current="page"{% endif %}>
+      <svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#layout-dashboard"></use></svg>
       <span class="kora-sidebar__label">{% translate 'Home' %}</span>
     </a>
     {% for app in available_apps %}
     <details class="kora-sidebar__app" open data-kora-sidebar-app>
-      <summary class="kora-sidebar__app-title">
-        <span class="kora-sidebar__badge" aria-hidden="true">{{ app.name|first|upper }}</span>
+      <summary class="kora-sidebar__app-title" title="{{ app.name }}">
         <span class="kora-sidebar__label">{{ app.name }}</span>
       </summary>
-      <a class="kora-sidebar__app-link" href="{{ app.app_url }}" title="{{ app.name }}">
-        <span class="kora-sidebar__badge" aria-hidden="true">{{ app.name|first|upper }}</span>
-        <span class="visually-hidden">{{ app.name }}</span>
-      </a>
       <ul class="kora-sidebar__models">
         {% for model in app.models %}
         <li data-kora-sidebar-item>
           {% if model.admin_url %}
-          <a class="kora-sidebar__link" href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>{{ model.name }}</a>
+          <a class="kora-sidebar__link" href="{{ model.admin_url }}" title="{{ model.name }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>
+            <svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#{{ model.kora_icon|default:'box' }}"></use></svg>
+            <span class="kora-sidebar__label">{{ model.name }}</span>
+          </a>
           {% else %}
-          <span class="kora-sidebar__link is-disabled">{{ model.name }}</span>
+          <span class="kora-sidebar__link is-disabled" title="{{ model.name }}">
+            <svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#{{ model.kora_icon|default:'box' }}"></use></svg>
+            <span class="kora-sidebar__label">{{ model.name }}</span>
+          </span>
           {% endif %}
         </li>
         {% endfor %}
@@ -34,5 +40,6 @@
     </details>
     {% endfor %}
   </nav>
+  <p class="kora-sidebar__footer"><span class="kora-sidebar__label">Kora {{ kora.version }}</span></p>
 </aside>
 <div class="kora-sidebar-backdrop" data-kora-sidebar-close hidden></div>

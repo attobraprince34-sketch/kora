@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:11+0000\n"
+"POT-Creation-Date: 2026-12-20 08:04+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -65,10 +65,6 @@ msgid "Estimated"
 msgstr "Estimation"
 
 #: dashboard/service.py
-msgid "in this period"
-msgstr "sur la période"
-
-#: dashboard/service.py
 msgid "vs. the previous period"
 msgstr "par rapport à la période précédente"
 
@@ -95,10 +91,6 @@ msgstr "Aucune donnée sur cette période."
 #: dashboard/service.py
 msgid "No recent activity."
 msgstr "Aucune activité récente."
-
-#: dashboard/service.py
-msgid "Total"
-msgstr "Total"
 
 #: dashboard/service.py views.py
 msgid "This widget could not be loaded."
@@ -159,9 +151,31 @@ msgstr ""
 msgid "estimated"
 msgstr "estimation"
 
+#: templates/admin/login.html
+msgid "Welcome back"
+msgstr "Bon retour"
+
+#: templates/admin/login.html
+#, python-format
+msgid "Sign in to continue to %(site)s."
+msgstr "Connectez-vous pour accéder à %(site)s."
+
+#: templates/admin/login.html
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+#: templates/admin/login.html
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
+
+#: templates/admin/login.html
+msgid "Caps Lock is on."
+msgstr "La touche Verr. Maj est activée."
+
 #: templates/kora/dashboard/dashboard.html
-msgid "Overview"
-msgstr "Vue d’ensemble"
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "Bonjour, %(name)s"
 
 #: templates/kora/dashboard/dashboard.html
 msgid "Period"

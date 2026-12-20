@@ -28,7 +28,7 @@ def _json(html: str, element_id: str) -> Any:
 def test_index_is_in_french(client: Client, superuser: User) -> None:
     client.force_login(superuser)
     html = client.get("/admin/").content.decode()
-    french = ["Vue d’ensemble", "Rechercher…", "Barre latérale", "30 jours", "Chargement…"]  # noqa: RUF001 - French apostrophe
+    french = ["Bonjour", "Rechercher…", "Barre latérale", "30 jours", "Chargement…"]
     for text in french:
         assert text in html
     assert '<meta name="kora-close-label" content="Fermer">' in html

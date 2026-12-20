@@ -3,11 +3,15 @@ body.kora {
   background: var(--kora-bg);
   color: var(--kora-text);
   font-family: var(--kora-font);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
 body.kora #container {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: var(--kora-sidebar-w) minmax(0, 1fr);
   grid-template-rows: var(--kora-topbar-h) auto 1fr;
@@ -37,9 +41,11 @@ body.kora #header.kora-topbar {
   gap: var(--kora-space-3);
   height: var(--kora-topbar-h);
   padding: 0 var(--kora-space-4);
-  background: var(--kora-surface);
-  border-bottom: 1px solid var(--kora-border);
+  background: var(--kora-glass);
+  border-bottom: 1px solid color-mix(in oklab, var(--kora-border) 70%, transparent);
   color: var(--kora-text);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
 }
 
 body.kora .kora-topbar__branding {
@@ -76,12 +82,13 @@ body.kora .kora-brand__mark {
   flex: none;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--kora-radius-sm);
   background: var(--kora-accent);
   color: var(--kora-accent-fg);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 body.kora .kora-brand__logo {
@@ -119,8 +126,8 @@ body.kora .breadcrumbs li {
   list-style: none;
 }
 
-body.kora ol.breadcrumbs li + li::before {
-  content: "/";
+/* Django draws the separator (li::after) itself: only restyle it. */
+body.kora ol.breadcrumbs li::after {
   margin-inline: var(--kora-space-1);
   color: var(--kora-border-strong);
 }
@@ -148,15 +155,26 @@ body.kora #content {
 body.kora #content h1 {
   margin: 0 0 var(--kora-space-4);
   color: var(--kora-text);
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 body.kora #content h2 {
   color: var(--kora-muted);
   font-size: 0.9375rem;
   font-weight: 500;
+}
+
+/* Django 6 underlines content links (accessibility): keep it, but discreet. */
+body.kora #content a {
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+body.kora #content a:hover {
+  text-decoration-color: currentColor;
 }
 
 body.kora #footer {

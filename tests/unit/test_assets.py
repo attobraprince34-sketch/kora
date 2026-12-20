@@ -14,16 +14,33 @@ BUDGET_BYTES = 200_000
 
 
 def test_built_assets_are_present() -> None:
-    for name in ["kora.css", "kora.js", "kora-theme.js"]:
+    for name in ["kora.css", "kora.js", "kora-theme.js", "kora-dashboard.js", "icons.svg"]:
         assert (STATIC / name).stat().st_size > 0
-    assert (STATIC / "fonts" / "inter-latin-wght-normal.woff2").exists()
-    assert "Open Font License" in (STATIC / "fonts" / "OFL.txt").read_text(encoding="utf-8")
-    assert "MIT License" in (STATIC / "licenses" / "uPlot.txt").read_text(encoding="utf-8")
+    assert (STATIC / "fonts" / "outfit-latin-wght-normal.woff2").exists()
+    assert "Open Font License" in (STATIC / "fonts" / "OFL-outfit.txt").read_text(encoding="utf-8")
+    assert "ISC License" in (STATIC / "licenses" / "lucide.txt").read_text(encoding="utf-8")
 
 
-def test_js_and_css_fit_the_budget() -> None:
-    total = sum(p.stat().st_size for p in STATIC.rglob("*") if p.suffix in {".js", ".css"})
-    assert total < BUDGET_BYTES, f"{total} bytes of JS + CSS, budget {BUDGET_BYTES}"
+# Everything the heaviest page (the dashboard) downloads from Kora: budget per page.
+DASHBOARD_PAGE = [
+    "kora.css",
+    "kora.js",
+    "kora-theme.js",
+    "kora-dashboard.js",
+    "icons.svg",
+    "fonts/outfit-latin-wght-normal.woff2",
+]
+
+
+def test_the_dashboard_page_fits_the_budget() -> None:
+    total = sum((STATIC / name).stat().st_size for name in DASHBOARD_PAGE)
+    assert total < BUDGET_BYTES, f"{total} bytes for the dashboard page, budget {BUDGET_BYTES}"
+
+
+def test_every_shipped_asset_is_accounted_for() -> None:
+    shipped = {p.relative_to(STATIC).as_posix() for p in STATIC.rglob("*") if p.is_file()}
+    licences = {"fonts/OFL-outfit.txt", "licenses/lucide.txt"}
+    assert shipped == set(DASHBOARD_PAGE) | licences
 
 
 # URLs that are identifiers, never fetched: Tailwind's licence banner and the SVG

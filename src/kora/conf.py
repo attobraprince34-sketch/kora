@@ -17,8 +17,8 @@ from django.conf import settings
 from django.core.signals import setting_changed
 from django.dispatch import receiver
 
-DEFAULT_ACCENT = "#4f46e5"
-"""Indigo 600: 6.3:1 contrast with white text (WCAG AA for normal text)."""
+DEFAULT_ACCENT = "#18181b"
+"""Graphite: a neutral that sits with any brand (kora.design derives every other colour)."""
 
 _HEX_COLOR = re.compile(r"#(?:[0-9a-fA-F]{3}){1,2}")
 
@@ -78,7 +78,7 @@ def _non_negative_int(value: object) -> int:
 def _hex_color(value: object) -> str:
     if isinstance(value, str) and _HEX_COLOR.fullmatch(value):
         return value.lower()
-    raise _InvalidValueError('a hexadecimal colour such as "#4f46e5"')
+    raise _InvalidValueError('a hexadecimal colour such as "#2563eb"')
 
 
 def _feature_keys(value: object) -> frozenset[str]:

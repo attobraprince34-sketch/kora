@@ -1,28 +1,31 @@
-/* Login page: centred card. */
-body.kora.login {
-  background: var(--kora-bg);
-}
-
+/*
+ * Login page: two flat bands (the accent on top, the page colour below), a
+ * centred card, and a mascot peeking over the card (decorative, aria-hidden).
+ * No gradients: every surface is one flat colour.
+ */
 body.kora.login #container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: min(400px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  width: 100%;
   min-height: 100dvh;
-  margin: 0 auto;
+  margin: 0;
+  padding: 0;
   border: 0;
   background: none;
 }
 
 body.kora.login #header.kora-topbar {
+  grid-column: -2;
+  grid-row: 1;
   position: static;
   justify-content: space-between;
-  width: 100%;
   height: auto;
-  padding: 0 0 var(--kora-space-4);
+  padding: var(--kora-space-5) var(--kora-space-6);
   border: 0;
   background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 body.kora.login .kora-topbar__actions {
@@ -30,12 +33,12 @@ body.kora.login .kora-topbar__actions {
 }
 
 body.kora.login #content-start {
-  width: 100%;
-  padding: var(--kora-space-6);
-  border: 1px solid var(--kora-border);
-  border-radius: var(--kora-radius);
-  background: var(--kora-surface);
-  box-shadow: var(--kora-shadow);
+  grid-column: -2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  width: min(400px, calc(100vw - 32px));
+  padding: 0 0 var(--kora-space-6);
   box-sizing: border-box;
 }
 
@@ -43,25 +46,105 @@ body.kora.login #content {
   padding: 0;
 }
 
+body.kora.login .kora-login-heading {
+  margin-bottom: var(--kora-space-5);
+}
+
+body.kora.login #content .kora-login-heading h1 {
+  margin: 0 0 var(--kora-space-1);
+  font-size: 1.875rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+body.kora.login .kora-login-heading p {
+  margin: 0;
+  color: var(--kora-muted);
+  font-size: 0.9375rem;
+}
+
 body.kora.login .form-row {
   display: flex;
   flex-direction: column;
-  gap: var(--kora-space-1);
-  padding: 0 0 var(--kora-space-3);
+  gap: 6px;
+  padding: 0 0 var(--kora-space-4);
   border: 0;
 }
 
 body.kora.login .form-row label {
   padding: 0;
-  font-weight: 500;
+  color: var(--kora-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 body.kora.login .form-row input {
   width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 0.9375rem;
+}
+
+/* Password field with its show / hide button (added by login.js). */
+body.kora .kora-password-field {
+  position: relative;
+}
+
+body.kora .kora-password-field input {
+  padding-inline-end: 48px;
+}
+
+body.kora .kora-password-toggle {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--kora-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+body.kora .kora-password-toggle:hover {
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+}
+
+body.kora .kora-caps-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--kora-warning);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+body.kora .kora-caps-hint[hidden] {
+  display: none;
+}
+
+body.kora .kora-caps-hint .kora-icon {
+  width: 15px;
+  height: 15px;
+}
+
+body.kora.login .password-reset-link {
+  margin: calc(-1 * var(--kora-space-2)) 0 var(--kora-space-3);
+  text-align: end;
+  font-size: 0.8125rem;
 }
 
 body.kora.login .submit-row {
-  position: static;
+  position: relative;
   margin: var(--kora-space-2) 0 0;
   padding: 0;
   border: 0;
@@ -71,7 +154,164 @@ body.kora.login .submit-row {
 
 body.kora.login .submit-row input {
   width: 100%;
-  border-color: var(--kora-accent);
+  min-height: 46px;
+  border: 0;
+  border-radius: 11px;
   background: var(--kora-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 10px 24px -10px color-mix(in oklab, var(--kora-accent) 85%, transparent);
   color: var(--kora-accent-fg);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 46px;
+}
+
+body.kora.login .submit-row input:hover {
+  background: var(--kora-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Busy state while the form is being submitted: a spinner over the button. */
+body.kora.login .kora-is-submitting .submit-row input {
+  color: transparent;
+  pointer-events: none;
+}
+
+body.kora.login .kora-is-submitting .submit-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  border: 2px solid var(--kora-accent-fg);
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: kora-spin 700ms linear infinite;
+}
+
+body.kora.login .errornote {
+  margin: 0 0 var(--kora-space-4);
+  border-radius: 11px;
+}
+
+/* The top band: the accent in light mode, a deep shade of it in dark mode. */
+body.kora.login {
+  --kora-login-band: light-dark(var(--kora-accent), color-mix(in oklab, var(--kora-accent) 28%, var(--kora-bg)));
+  --kora-login-band-text: light-dark(var(--kora-accent-fg), var(--kora-text));
+  background: var(--kora-bg);
+}
+
+body.kora .kora-login-band {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 46vh;
+  background: var(--kora-login-band);
+}
+
+body.kora.login #container {
+  position: relative;
+  z-index: 1;
+}
+
+body.kora.login #header.kora-topbar {
+  color: var(--kora-login-band-text);
+}
+
+body.kora.login #header .kora-topbar__branding {
+  visibility: hidden;
+}
+
+body.kora.login .theme-toggle svg {
+  fill: var(--kora-login-band-text);
+}
+
+/* The card: flat, solid; the mascot sits on its top edge. */
+body.kora.login #content-start {
+  position: relative;
+  width: min(440px, calc(100vw - 32px));
+  margin: 130px 0 var(--kora-space-6);
+  padding: calc(var(--kora-pad-y) * 1.6) calc(var(--kora-pad-x) * 1.6) calc(var(--kora-pad-y) * 2);
+  border: 1px solid var(--kora-card-border);
+  border-radius: calc(var(--kora-radius) + 4px);
+  background: var(--kora-surface);
+  box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.35);
+  animation: kora-rise 600ms var(--kora-ease) backwards;
+}
+
+body.kora.login .kora-login-heading {
+  text-align: center;
+}
+
+/* --- Mascot ------------------------------------------------------------------------ */
+body.kora .kora-mascot {
+  /* Drawn in the band's readable colour, so it stands out on any accent. */
+  --kora-mascot-fur: color-mix(in oklab, var(--kora-login-band-text) 62%, var(--kora-login-band));
+  --kora-mascot-face: color-mix(in oklab, var(--kora-login-band-text) 88%, var(--kora-login-band));
+  --kora-mascot-paw: color-mix(in oklab, var(--kora-mascot-fur) 85%, var(--kora-login-band));
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 216px;
+  height: 149px;
+  overflow: visible;
+  transform: translate(-50%, calc(-100% + 14px));
+  pointer-events: none;
+}
+
+body.kora .kora-mascot__body {
+  fill: var(--kora-mascot-fur);
+}
+
+body.kora .kora-mascot__paw {
+  fill: var(--kora-mascot-paw);
+}
+
+body.kora .kora-mascot__face {
+  fill: var(--kora-mascot-face);
+}
+
+body.kora .kora-mascot__white {
+  fill: #ffffff;
+  stroke: #1c1917;
+  stroke-width: 1.5;
+}
+
+body.kora .kora-mascot__pupil {
+  fill: #1c1917;
+}
+
+body.kora .kora-mascot__glint {
+  fill: #ffffff;
+}
+
+body.kora .kora-mascot__nose {
+  fill: #f59e0b;
+}
+
+body.kora .kora-mascot__pupils {
+  transform: translate(var(--kora-look-x, 0px), var(--kora-look-y, 0px));
+  transition: transform 200ms var(--kora-ease);
+}
+
+body.kora .kora-mascot__paw {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms var(--kora-ease);
+}
+
+/* Password focused: both paws rise over the eyes. */
+body.kora .kora-mascot.is-hiding .kora-mascot__paw--left {
+  transform: translate(26px, -42px) scale(1.15, 1.6);
+}
+
+body.kora .kora-mascot.is-hiding .kora-mascot__paw--right {
+  transform: translate(-26px, -42px) scale(1.15, 1.6);
+}
+
+/* Password shown: the right paw slips down a little, one eye peeks. */
+body.kora .kora-mascot.is-hiding.is-peeking .kora-mascot__paw--right {
+  transform: translate(-26px, -22px) scale(1.15, 1.2);
 }

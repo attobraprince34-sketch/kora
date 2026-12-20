@@ -9,11 +9,9 @@
 {% block bodyclass %}{{ block.super }}{% if kora %} kora{% endif %}{% endblock %}
 
 {% block blockbots %}{{ block.super }}{% if kora %}
-<meta name="kora-accent" content="{{ kora.accent }}">
-<meta name="kora-accent-fg" content="{{ kora.accent_fg }}">
-<meta name="kora-accent-text-light" content="{{ kora.accent_text_light }}">
-<meta name="kora-accent-text-dark" content="{{ kora.accent_text_dark }}">
+<meta name="kora-design" content="{{ kora.design_tokens }}">
 <meta name="kora-close-label" content="{% translate 'Close' %}">
+<meta name="kora-icons" content="{{ kora.icons }}">
 <script src="{% static 'kora/kora-theme.js' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
 <link rel="stylesheet" href="{% static 'kora/kora.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
 <script src="{% static 'kora/kora.js' %}" defer{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
@@ -24,14 +22,14 @@
   {% if has_permission %}
   <button type="button" class="kora-icon-button kora-topbar__menu" data-kora-sidebar-toggle
           aria-controls="kora-sidebar" aria-expanded="true" aria-label="{% translate 'Toggle navigation' %}">
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    <svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#panel-left"></use></svg>
   </button>
   {% endif %}
   <div id="branding" class="kora-topbar__branding">{% block branding %}{% endblock %}</div>
   <div class="kora-topbar__actions">
     {% if kora.palette %}
     <button type="button" class="kora-palette-trigger" data-kora-palette-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+      <svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#search"></use></svg>
       <span class="kora-palette-trigger__label">{% translate 'Search…' %}</span>
       <kbd class="kora-palette-trigger__keys" data-kora-shortcut>Ctrl K</kbd>
     </button>
@@ -53,7 +51,7 @@
           {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate 'Change password' %}</a>{% endif %}
           <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
             {% csrf_token %}
-            <button type="submit">{% translate 'Log out' %}</button>
+            <button type="submit"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#log-out"></use></svg>{% translate 'Log out' %}</button>
           </form>
         {% endblock %}
       </div>

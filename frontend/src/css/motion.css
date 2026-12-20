@@ -1,10 +1,74 @@
+/*
+ * Motion: page cross-fades (View Transitions, where supported), content rising
+ * into place, and shared keyframes. Everything stops under prefers-reduced-motion.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+body.kora #header.kora-topbar {
+  view-transition-name: kora-topbar;
+}
+
+body.kora .kora-sidebar {
+  view-transition-name: kora-sidebar;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+body.kora:not(.login) #content {
+  animation: kora-rise 420ms var(--kora-ease) backwards;
+}
+
+@keyframes kora-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kora-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kora-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes kora-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Respect the user's motion preference: no transitions or animations. */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   body.kora *,
   body.kora *::before,
   body.kora *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
 }

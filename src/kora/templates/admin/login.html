@@ -1,0 +1,41 @@
+{% extends "admin/login.html" %}
+{% comment %}
+  Recursive extends of Django's login.html: Kora lays the page on two flat bands
+  and puts a small mascot on top of the card; it watches the username and
+  covers its eyes while the password is typed. Band and mascot are decorative
+  (aria-hidden). The form itself is Django's. Without "kora": stock page.
+{% endcomment %}
+{% load i18n %}
+
+{% block header %}{{ block.super }}{% if kora %}<div class="kora-login-band" aria-hidden="true"></div>{% endif %}{% endblock %}
+
+{% block content_title %}{% if kora %}
+<svg class="kora-mascot" data-kora-mascot viewBox="0 0 180 124" aria-hidden="true" focusable="false">
+  <clipPath id="kora-mascot-clip"><rect width="180" height="112"></rect></clipPath>
+  <g clip-path="url(#kora-mascot-clip)">
+    <path class="kora-mascot__body" d="M42 44 L36 6 L66 30 Z M138 44 L144 6 L114 30 Z"></path>
+    <path class="kora-mascot__face" d="M45 38 L41 16 L58 31 Z M135 38 L139 16 L122 31 Z"></path>
+    <ellipse class="kora-mascot__body" cx="90" cy="84" rx="62" ry="56"></ellipse>
+    <ellipse class="kora-mascot__face" cx="90" cy="92" rx="44" ry="36"></ellipse>
+    <g class="kora-mascot__eyes">
+      <circle class="kora-mascot__white" cx="68" cy="74" r="15"></circle>
+      <circle class="kora-mascot__white" cx="112" cy="74" r="15"></circle>
+      <g class="kora-mascot__pupils">
+        <circle class="kora-mascot__pupil" cx="68" cy="76" r="7"></circle>
+        <circle class="kora-mascot__pupil" cx="112" cy="76" r="7"></circle>
+        <circle class="kora-mascot__glint" cx="70.5" cy="73" r="2.2"></circle>
+        <circle class="kora-mascot__glint" cx="114.5" cy="73" r="2.2"></circle>
+      </g>
+    </g>
+    <path class="kora-mascot__nose" d="M84 94 Q90 90 96 94 Q93 102 90 103 Q87 102 84 94 Z"></path>
+  </g>
+  <ellipse class="kora-mascot__paw kora-mascot__paw--left" cx="44" cy="114" rx="20" ry="10"></ellipse>
+  <ellipse class="kora-mascot__paw kora-mascot__paw--right" cx="136" cy="114" rx="20" ry="10"></ellipse>
+</svg>
+<div class="kora-login-heading">
+  <h1>{% translate "Welcome back" %}</h1>
+  <p>{% blocktranslate with site=kora.brand %}Sign in to continue to {{ site }}.{% endblocktranslate %}</p>
+</div>
+{% translate "Show password" as show_label %}{% translate "Hide password" as hide_label %}{% translate "Caps Lock is on." as caps_label %}
+<div hidden data-kora-login data-show="{{ show_label }}" data-hide="{{ hide_label }}" data-caps="{{ caps_label }}"></div>
+{% else %}{{ block.super }}{% endif %}{% endblock %}

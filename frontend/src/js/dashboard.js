@@ -5,7 +5,8 @@
  * render, dimmed, until the new data arrives (no layout jump). Strings come from
  * the server (json_script), already translated.
  */
-import { donut, element, keyed, lineChart, seriesClass, sparkline } from "./charts.js";
+import { area, columns, donut, element, highlightSegment, keyed, seriesClass } from "./charts.js";
+import { countUp } from "./effects.js";
 import {
   formatCompact,
   formatDateTime,
@@ -33,26 +34,37 @@ function emptyState(text) {
   return element("p", "kora-widget-empty", text);
 }
 
-function renderKpi(body, data, t) {
-  const value = element("p", "kora-kpi-value", formatCompact(data.value));
+/* Neutral pill: Kora cannot know whether "up" is good, so no colour judgement. */
+function deltaPill(change, t) {
+  const direction = change > 0 ? "up" : change < 0 ? "down" : "flat";
+  const pill = element("span", `kora-delta kora-delta--${direction}`);
+  pill.textContent = formatPercent(change);
+  pill.setAttribute("aria-hidden", "true");
+  pill.title = t.vsPrevious;
+  return pill;
+}
+
+function renderKpi(body, data, t, widget) {
+  const value = element("p", "kora-kpi-value");
+  const number = element("span", "kora-kpi-number");
+  number.setAttribute("aria-hidden", "true");
+  countUp(number, data.value, formatCompact, 900, widget.shownValue);
+  widget.shownValue = data.value;
+  value.append(number, element("span", "kora-sr-only", formatCompact(data.value)));
   if (data.approximate) {
     const badge = element("span", "kora-badge", "≈");
     badge.title = t.estimated;
     value.prepend(badge);
   }
-  const parts = [value];
+  const head = element("div", "kora-kpi-main");
+  head.append(value);
+  const parts = [head];
   if (data.series) {
-    const delta = element("p", "kora-kpi-delta");
-    delta.append(element("span", "kora-kpi-period", `${formatNumber(data.current)} ${t.inPeriod}`));
     if (data.change !== null) {
-      const direction = data.change > 0 ? "up" : data.change < 0 ? "down" : "flat";
-      const arrow = { up: "↑", down: "↓", flat: "→" }[direction];
-      const change = element("span", `kora-delta kora-delta--${direction}`);
-      change.append(element("span", "", arrow), ` ${formatPercent(data.change)}`);
-      change.title = t.vsPrevious;
-      delta.append(change, element("span", "kora-sr-only", ` ${t.vsPrevious}`));
+      head.append(deltaPill(data.change, t));
     }
-    parts.push(delta, sparkline(data.series, t.trend));
+    if (data.change !== null) head.append(element("span", "kora-sr-only", ` ${formatPercent(data.change)} ${t.vsPrevious}`));
+    parts.push(area(data.series, `${t.trend}: ${formatNumber(data.current)}`));
   }
   body.replaceChildren(...parts);
 }
@@ -73,7 +85,7 @@ function chartTable(dates, series, t) {
 }
 
 function tableToggle(table, t) {
-  const button = element("button", "kora-link-button", t.showTable);
+  const button = element("button", "kora-link-button kora-table-toggle", t.showTable);
   button.type = "button";
   button.setAttribute("aria-expanded", "false");
   table.hidden = true;
@@ -85,9 +97,7 @@ function tableToggle(table, t) {
   return button;
 }
 
-function renderTimeseries(body, data, t, widget) {
-  widget.chart?.destroy();
-  widget.chart = null;
+function renderTimeseries(body, data, t) {
   const hasRows = data.series.some((s) => s.values.some((v) => v > 0));
   if (!hasRows) {
     body.replaceChildren(emptyState(t.empty));
@@ -95,10 +105,31 @@ function renderTimeseries(body, data, t, widget) {
   }
   const legend = element("div", "kora-legend");
   if (data.series.length > 1) legend.append(...data.series.map((s, i) => keyed(i, s.label)));
-  const frame = element("div", "kora-chart-frame");
   const table = chartTable(data.dates, data.series, t);
-  body.replaceChildren(legend, frame, tableToggle(table, t), table);
-  widget.chart = lineChart(frame, data.dates, data.series);
+  body.replaceChildren(legend, columns(data.series, data.dates), tableToggle(table, t), table);
+}
+
+function segmentClass(segment, index) {
+  return segment.other ? "kora-series-other" : seriesClass(index);
+}
+
+function distributionLegend(data, figure) {
+  const legend = element("ul", "kora-donut-legend");
+  data.segments.forEach((segment, index) => {
+    const item = element("li");
+    item.tabIndex = 0;
+    const key = element("span", `kora-swatch ${segmentClass(segment, index)}`);
+    item.append(key, element("span", "kora-legend-label", segment.label));
+    item.append(element("strong", "", formatNumber(segment.value)));
+    const light = () => highlightSegment(figure, index);
+    const reset = () => highlightSegment(figure, null);
+    item.addEventListener("pointerenter", light);
+    item.addEventListener("focus", light);
+    item.addEventListener("pointerleave", reset);
+    item.addEventListener("blur", reset);
+    legend.append(item);
+  });
+  return legend;
 }
 
 function renderDistribution(body, data, t) {
@@ -106,21 +137,13 @@ function renderDistribution(body, data, t) {
     body.replaceChildren(emptyState(t.empty));
     return;
   }
-  const { segments } = data;
-  const legend = element("ul", "kora-donut-legend");
-  segments.forEach((segment, index) => {
-    const item = element("li");
-    const key = element("span", `kora-swatch ${segment.other ? "kora-series-other" : seriesClass(index)}`);
-    const share = formatPercent((segment.value / data.total) * 100).replace(/^\+/, "");
-    item.append(key, element("span", "kora-legend-label", segment.label));
-    item.append(element("strong", "", formatNumber(segment.value)), element("span", "kora-legend-share", share));
-    legend.append(item);
-  });
-  const figure = element("div", "kora-donut-wrap");
-  figure.append(donut(segments, data.total, t.total), legend);
-  body.replaceChildren(figure);
+  const figure = donut(data.segments, data.total);
+  const wrap = element("div", "kora-donut-wrap");
+  wrap.append(figure, distributionLegend(data, figure));
+  body.replaceChildren(wrap);
 }
 
+/* Ranked rows: position, label, value and share of the listed total. */
 function renderTop(body, data, t) {
   if (!data.rows.length) {
     body.replaceChildren(emptyState(t.empty));
@@ -128,34 +151,37 @@ function renderTop(body, data, t) {
   }
   const max = Math.max(...data.rows.map((row) => row.value));
   const list = element("ol", "kora-top-list");
-  for (const row of data.rows) {
+  data.rows.forEach((row, index) => {
     const item = element("li");
-    const bar = element("span", "kora-top-bar kora-series-1");
-    bar.style.inlineSize = `${Math.max((row.value / max) * 100, 2)}%`;
+    const bar = element("span", "kora-top-bar");
+    bar.style.inlineSize = `${max ? Math.max((row.value / max) * 100, 2) : 2}%`;
     const track = element("span", "kora-top-track");
     track.append(bar);
-    item.append(link(row.label, row.url, "kora-top-label"), element("strong", "", formatNumber(row.value)), track);
+    item.append(element("span", "kora-top-rank", String(index + 1)), link(row.label, row.url, "kora-top-label"));
+    item.append(element("strong", "", formatNumber(row.value)), track);
     list.append(item);
-  }
+  });
   body.replaceChildren(list);
 }
 
-function activityItem(entry, t) {
-  const item = element("li", `kora-activity-item kora-activity--${entry.action}`);
-  item.append(element("span", "kora-activity-icon", { addition: "+", change: "✎", deletion: "×" }[entry.action]));
-  item.lastChild.setAttribute("aria-hidden", "true");
-  const text = element("div", "kora-activity-text");
-  const title = element("p", "kora-activity-title");
-  title.append(element("span", "kora-sr-only", `${t[entry.action]}: `), link(entry.object, entry.url));
-  const meta = element("p", "kora-activity-meta", `${entry.model} · ${entry.user} · `);
-  const time = element("time", "", formatRelative(entry.time));
-  time.dateTime = entry.time;
-  time.title = formatDateTime(entry.time);
-  meta.append(time);
-  text.append(title, meta);
-  if (entry.message) text.append(element("p", "kora-activity-message", entry.message));
-  item.append(text);
-  return item;
+/* Recent changes: the object (its action read out to screen readers) and when. */
+function activityTable(entries, t) {
+  const table = element("table", "kora-activity-table");
+  table.append(element("tbody"));
+  for (const entry of entries) {
+    const row = element("tr", `kora-activity--${entry.action}`);
+    const what = element("td", "kora-activity-table__object");
+    what.append(element("span", "kora-activity-dot"), element("span", "kora-sr-only", `${t[entry.action]}: `), link(entry.object, entry.url));
+    const time = element("time", "", formatRelative(entry.time));
+    time.dateTime = entry.time;
+    time.title = formatDateTime(entry.time);
+    const when = element("td", "kora-activity-table__time");
+    when.append(time);
+    what.title = `${entry.model} · ${entry.user}`;
+    row.append(what, when);
+    table.tBodies[0].append(row);
+  }
+  return table;
 }
 
 function renderActivity(body, data, t) {
@@ -163,9 +189,7 @@ function renderActivity(body, data, t) {
     body.replaceChildren(emptyState(t.noActivity));
     return;
   }
-  const list = element("ul", "kora-activity");
-  list.append(...data.entries.map((entry) => activityItem(entry, t)));
-  body.replaceChildren(list);
+  body.replaceChildren(activityTable(data.entries, t));
 }
 
 const RENDERERS = {
@@ -187,8 +211,6 @@ function render(widget, t) {
 }
 
 function renderError(widget, t, retry) {
-  widget.chart?.destroy();
-  widget.chart = null;
   const body = widget.node.querySelector("[data-kora-body]");
   const button = element("button", "kora-link-button", t.retry);
   button.type = "button";
@@ -236,11 +258,6 @@ function storedRange(allowed, fallback) {
   }
 }
 
-function onThemeChange(callback) {
-  new MutationObserver(callback).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", callback);
-}
-
 export function initDashboard() {
   const root = document.querySelector("[data-kora-dashboard]");
   if (!root) return;
@@ -270,7 +287,4 @@ export function initDashboard() {
   }
   select(range);
   for (const widget of widgets) load(widget, t, range);
-  onThemeChange(() => {
-    for (const widget of widgets) if (widget.chart && widget.payload) render(widget, t);
-  });
 }

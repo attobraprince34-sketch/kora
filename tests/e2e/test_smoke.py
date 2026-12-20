@@ -24,7 +24,7 @@ def test_login_page_and_failed_login(page: Page, live_server: object, superuser:
     expect(page.locator("body.kora")).to_be_visible()
     expect(page.locator(".errornote")).to_be_visible()
     login(page, str(live_server))
-    expect(page.get_by_role("heading", name="Overview")).to_be_visible()
+    expect(page.get_by_role("heading", name=re.compile("^Hello"))).to_be_visible()
 
 
 def test_dashboard_widgets_load_and_follow_the_range(admin_page: Page) -> None:
@@ -32,7 +32,7 @@ def test_dashboard_widgets_load_and_follow_the_range(admin_page: Page) -> None:
     assert widgets.count() >= 4
     expect(admin_page.locator(f'{WIDGETS}[aria-busy="true"]')).to_have_count(0)
     expect(admin_page.locator(".kora-widget-error")).to_have_count(0)
-    expect(admin_page.locator(".kora-widget--timeseries canvas").first).to_be_visible()
+    expect(admin_page.locator(".kora-widget--timeseries .kora-columns").first).to_be_visible()
 
     seven = admin_page.get_by_role("button", name="7 days")
     seven.click()
@@ -42,7 +42,9 @@ def test_dashboard_widgets_load_and_follow_the_range(admin_page: Page) -> None:
     toggle = admin_page.locator(".kora-widget--timeseries").get_by_role(
         "button", name="Show as a table"
     )
-    toggle.click()
+    toggle.focus()  # visually hidden until focused: the table is a keyboard affordance
+    expect(toggle).to_be_visible()
+    toggle.press("Enter")
     expect(admin_page.locator(".kora-widget--timeseries table")).to_be_visible()
     admin_page.reload()
     expect(admin_page.get_by_role("button", name="7 days")).to_have_attribute(
@@ -156,7 +158,7 @@ def test_mobile_sidebar_opens_and_closes_with_the_keyboard(admin_page: Page) -> 
 def test_pages_are_translated(page: Page, live_server: object, demo_data: None) -> None:
     with override_settings(LANGUAGE_CODE="fr"):
         login(page, str(live_server), "root", "password")
-        expect(page.get_by_role("heading", name="Vue d’ensemble")).to_be_visible()  # noqa: RUF001 - French apostrophe
+        expect(page.get_by_role("heading", name=re.compile("^Bonjour"))).to_be_visible()
         page.keyboard.press("Control+k")
         page.keyboard.type("zzzz-nothing")
         expect(page.locator("[data-kora-palette-status]")).to_have_text("Aucun résultat.")

@@ -43,7 +43,7 @@ body.kora a.button {
   min-height: 36px;
   padding: 0 var(--kora-space-4);
   border: 1px solid var(--kora-border-strong);
-  border-radius: var(--kora-radius-sm);
+  border-radius: var(--kora-radius-button);
   background: var(--kora-surface);
   color: var(--kora-text);
   font-family: inherit;
@@ -51,7 +51,11 @@ body.kora a.button {
   font-weight: 500;
   line-height: 34px;
   cursor: pointer;
-  transition: background var(--kora-transition), border-color var(--kora-transition);
+  transition:
+    background var(--kora-transition),
+    border-color var(--kora-transition),
+    box-shadow var(--kora-transition),
+    transform var(--kora-transition);
 }
 
 body.kora .button:hover,
@@ -65,12 +69,23 @@ body.kora input[type="submit"].default,
 body.kora .submit-row input.default {
   border-color: var(--kora-accent);
   background: var(--kora-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 1px 2px rgb(0 0 0 / 0.1),
+    0 6px 16px -8px color-mix(in oklab, var(--kora-accent) 80%, transparent);
   color: var(--kora-accent-fg);
+  font-weight: 600;
 }
 
 body.kora .button.default:hover,
 body.kora input[type="submit"].default:hover {
   background: var(--kora-accent-hover);
+}
+
+body.kora .button:active,
+body.kora input[type="submit"]:active,
+body.kora input[type="button"]:active {
+  transform: translateY(1px);
 }
 
 /* Inputs */
@@ -94,6 +109,7 @@ body.kora .vTextField {
   font-family: inherit;
   font-size: 0.875rem;
   box-sizing: border-box;
+  transition: border-color var(--kora-transition), box-shadow var(--kora-transition);
 }
 
 body.kora textarea {
@@ -104,18 +120,25 @@ body.kora input:focus,
 body.kora textarea:focus,
 body.kora select:focus {
   border-color: var(--kora-accent);
-  outline: 2px solid var(--kora-accent-soft);
-  outline-offset: 0;
+  outline: 0;
+  box-shadow: 0 0 0 4px var(--kora-accent-soft);
 }
+
+body.kora .kora-toast-close .kora-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Palette trigger and keyboard keys live in palette.css. */
 
 /* Cards */
 body.kora .module {
   margin-bottom: var(--kora-space-5);
   overflow: hidden;
-  border: 1px solid var(--kora-border);
+  border: 1px solid var(--kora-card-border);
   border-radius: var(--kora-radius);
-  background: var(--kora-surface);
-  box-shadow: var(--kora-shadow);
+  background: var(--kora-card-bg);
+  box-shadow: var(--kora-card-shadow);
 }
 
 body.kora .module h2,
@@ -173,6 +196,12 @@ body.kora .object-tools a.addlink {
 }
 
 /* User menu */
+body.kora #user-tools.kora-user-menu {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 body.kora .kora-user-menu {
   position: relative;
   margin: 0;
@@ -204,13 +233,13 @@ body.kora .kora-user-menu__summary:hover {
 body.kora .kora-avatar {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
-  background: var(--kora-accent-soft);
-  color: var(--kora-accent-text);
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 body.kora .kora-user-menu__panel {
@@ -226,11 +255,24 @@ body.kora .kora-user-menu__panel {
   border-radius: var(--kora-radius);
   background: var(--kora-surface);
   box-shadow: var(--kora-shadow-overlay);
+  animation: kora-pop 160ms var(--kora-ease) both;
+  transform-origin: top right;
+}
+
+body.kora #user-tools .kora-user-menu__panel a,
+body.kora #user-tools .kora-user-menu__panel button {
+  border-bottom: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 body.kora .kora-user-menu__panel a,
 body.kora .kora-user-menu__panel button {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-2);
   width: 100%;
   padding: 8px 10px;
   border: 0;
@@ -280,6 +322,14 @@ body.kora ul.messagelist li {
   color: var(--kora-text);
   box-shadow: var(--kora-shadow-overlay);
   font-size: 0.875rem;
+  animation: kora-toast-in 360ms var(--kora-ease) both;
+}
+
+@keyframes kora-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.98);
+  }
 }
 
 body.kora ul.messagelist li.warning {
@@ -291,8 +341,11 @@ body.kora ul.messagelist li.error {
 }
 
 body.kora .kora-toast-close {
+  display: inline-grid;
+  place-items: center;
   margin-inline-start: auto;
-  padding: 0 4px;
+  padding: 2px;
+  border-radius: 6px;
   border: 0;
   background: none;
   color: var(--kora-muted);

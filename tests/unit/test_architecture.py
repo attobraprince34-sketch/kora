@@ -12,8 +12,11 @@ PACKAGE_DIR = Path(kora.__file__).parent
 # A module may import Kora modules of a strictly lower level, or modules of its own
 # top-level package. Every top-level module must be listed here.
 LAYERS: dict[str, int] = {
+    "colors": 0,
     "compat": 0,
     "conf": 0,
+    "design": 1,
+    "icons": 1,
     "introspection": 1,
     "db": 1,
     "paginator": 2,

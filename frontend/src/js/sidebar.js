@@ -1,11 +1,12 @@
 /*
- * Sidebar: collapse to icons on desktop (remembered), off-canvas on mobile,
- * quick filter of models. Keyboard: Escape closes the mobile panel.
+ * Sidebar: an icon rail on desktop that expands to show the names (remembered),
+ * off-canvas on mobile, quick filter of models. Keyboard: Escape closes the
+ * mobile panel.
  */
 const DESKTOP = window.matchMedia("(min-width: 1024px)");
-const COLLAPSED_CLASS = "kora-sidebar-collapsed";
+const EXPANDED_CLASS = "kora-sidebar-expanded";
 const OPEN_CLASS = "kora-sidebar-open";
-const STORAGE_KEY = "kora.sidebar.collapsed";
+const STORAGE_KEY = "kora.sidebar.expanded";
 
 function store(value) {
   try {
@@ -17,9 +18,7 @@ function store(value) {
 
 function setupToggle(root, sidebar, toggle, backdrop) {
   const syncExpanded = () => {
-    const expanded = DESKTOP.matches
-      ? !root.classList.contains(COLLAPSED_CLASS)
-      : root.classList.contains(OPEN_CLASS);
+    const expanded = root.classList.contains(DESKTOP.matches ? EXPANDED_CLASS : OPEN_CLASS);
     toggle.setAttribute("aria-expanded", String(expanded));
   };
 
@@ -31,8 +30,7 @@ function setupToggle(root, sidebar, toggle, backdrop) {
 
   toggle.addEventListener("click", () => {
     if (DESKTOP.matches) {
-      const collapsed = root.classList.toggle(COLLAPSED_CLASS);
-      store(collapsed);
+      store(root.classList.toggle(EXPANDED_CLASS));
     } else {
       const open = root.classList.toggle(OPEN_CLASS);
       if (backdrop) backdrop.hidden = !open;

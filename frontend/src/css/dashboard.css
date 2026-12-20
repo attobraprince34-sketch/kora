@@ -1,7 +1,9 @@
 /*
- * Dashboard: KPI row, main curve, then a grid of donuts, top lists and the
- * activity feed. Series colours come from --kora-chart-* (validated categorical
- * order); text always uses the text tokens, never a series colour.
+ * Dashboard: a greeting and the period selector, the KPI row, then one 12-column
+ * grid: the period's activity (grouped columns) beside the first distribution,
+ * the rest in thirds. Few words, no decoration: solid shapes carry the figures.
+ * Series colours come from --kora-chart-* (shades of the accent, by position);
+ * text always uses the text tokens, never a series colour.
  */
 /* Django's dashboard.css narrows the index content to 600px for its app list. */
 body.kora.kora-has-dashboard #content {
@@ -9,10 +11,22 @@ body.kora.kora-has-dashboard #content {
   max-width: 1400px;
 }
 
+/* --- Greeting ------------------------------------------------------------------------ */
+body.kora #content h1.kora-hero__title {
+  margin: 0;
+  padding: 0;
+  color: var(--kora-text);
+  font-size: clamp(1.625rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* --- Header and period selector ---------------------------------------------- */
 body.kora .kora-dashboard {
   display: grid;
-  gap: var(--kora-space-5);
-  margin-bottom: var(--kora-space-6);
+  gap: var(--kora-gap);
+  margin: var(--kora-space-2) 0 var(--kora-space-6);
 }
 
 body.kora .kora-dashboard-header {
@@ -23,38 +37,28 @@ body.kora .kora-dashboard-header {
   gap: var(--kora-space-3);
 }
 
-body.kora .kora-dashboard-header h2 {
-  margin: 0;
-  padding: 0;
-  background: none;
-  color: var(--kora-text);
-  font-size: 1.125rem;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
 /* Period selector: one segmented control above everything it scopes. */
 body.kora .kora-range {
   display: inline-flex;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid var(--kora-border);
-  border-radius: var(--kora-radius-sm);
-  background: var(--kora-surface-2);
+  border-radius: 999px;
+  background: var(--kora-surface);
 }
 
 body.kora .kora-range button {
-  min-height: 30px;
+  min-height: 32px;
   margin: 0;
-  padding: 0 var(--kora-space-3);
+  padding: 0 var(--kora-space-4);
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: transparent;
   color: var(--kora-muted);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
+  transition: background var(--kora-transition), color var(--kora-transition);
 }
 
 body.kora .kora-range button:hover {
@@ -62,39 +66,92 @@ body.kora .kora-range button:hover {
 }
 
 body.kora .kora-range button[aria-pressed="true"] {
-  background: var(--kora-surface);
-  box-shadow: var(--kora-shadow);
-  color: var(--kora-text);
+  background: var(--kora-accent-soft);
+  color: var(--kora-accent-text);
   font-weight: 600;
 }
 
+/* --- Layout ----------------------------------------------------------------------- */
 body.kora .kora-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: var(--kora-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--kora-gap);
 }
 
 body.kora .kora-dashboard-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   align-items: start;
-  gap: var(--kora-space-4);
+  gap: var(--kora-gap);
 }
 
-/* Widget card */
+@media (min-width: 1200px) {
+  body.kora .kora-dashboard-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  body.kora .kora-dashboard-grid > .kora-widget {
+    grid-column: span 4;
+  }
+
+  body.kora .kora-dashboard-grid > .kora-widget--timeseries {
+    grid-column: span 8;
+  }
+
+  body.kora .kora-dashboard-grid > .kora-widget--timeseries:last-child,
+  body.kora .kora-dashboard-grid > .kora-widget--activity:nth-child(3n + 1):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- Widget card -------------------------------------------------------------------- */
 body.kora .kora-widget {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--kora-space-3);
   min-width: 0;
   margin: 0;
-  padding: var(--kora-space-4) var(--kora-space-5);
-  border: 1px solid var(--kora-border);
+  padding: var(--kora-pad-y) var(--kora-pad-x);
+  overflow: hidden;
+  border: 1px solid var(--kora-card-border);
   border-radius: var(--kora-radius);
-  background: var(--kora-surface);
-  box-shadow: var(--kora-shadow);
-  transition: opacity var(--kora-transition);
+  background: var(--kora-card-bg);
+  box-shadow: var(--kora-card-shadow);
+  transition:
+    opacity var(--kora-transition),
+    box-shadow 260ms var(--kora-ease),
+    border-color 260ms var(--kora-ease);
+  animation: kora-rise 560ms var(--kora-ease) backwards;
 }
+
+/* A soft light that follows the pointer (effects.js). */
+body.kora .kora-widget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(320px circle at var(--kora-mx, 50%) var(--kora-my, -200px), color-mix(in oklab, var(--kora-accent) 7%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 260ms var(--kora-ease);
+  pointer-events: none;
+}
+
+body.kora .kora-widget:hover {
+  border-color: color-mix(in oklab, var(--kora-accent) 26%, var(--kora-border));
+  box-shadow: var(--kora-shadow-lift);
+}
+
+body.kora .kora-widget:hover::before {
+  opacity: 1;
+}
+
+body.kora .kora-kpis > :nth-child(2) { animation-delay: 60ms; }
+body.kora .kora-kpis > :nth-child(3) { animation-delay: 120ms; }
+body.kora .kora-kpis > :nth-child(4) { animation-delay: 180ms; }
+body.kora .kora-dashboard-grid > .kora-widget { animation-delay: 240ms; }
 
 body.kora .kora-widget.kora-is-refreshing {
   opacity: 0.55;
@@ -102,30 +159,30 @@ body.kora .kora-widget.kora-is-refreshing {
 
 body.kora .kora-widget-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--kora-space-2);
+  align-items: center;
+  gap: 10px;
 }
 
 body.kora .kora-widget-title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   padding: 0;
   background: none;
-  color: var(--kora-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-transform: none;
+  color: var(--kora-text);
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0;
+  text-transform: none;
 }
 
-body.kora .kora-widget-title a {
+body.kora #content .kora-widget-title a {
   color: inherit;
   text-decoration: none;
 }
 
-body.kora .kora-widget-title a:hover {
-  color: var(--kora-text);
-  text-decoration: underline;
+body.kora #content .kora-widget-title a:hover {
+  color: var(--kora-accent-text);
 }
 
 body.kora .kora-widget-note {
@@ -170,23 +227,23 @@ body.kora .kora-link-button:hover {
 /* Skeletons (loading) */
 body.kora .kora-skeleton {
   border-radius: var(--kora-radius-sm);
-  background: linear-gradient(90deg, var(--kora-surface-2), var(--kora-border), var(--kora-surface-2));
+  background: linear-gradient(100deg, var(--kora-surface-2) 30%, color-mix(in oklab, var(--kora-accent) 8%, var(--kora-surface-2)) 50%, var(--kora-surface-2) 70%);
   background-size: 200% 100%;
-  animation: kora-shimmer 1.4s ease-in-out infinite;
+  animation: kora-shimmer 1.6s ease-in-out infinite;
 }
 
 body.kora .kora-skeleton--kpi {
-  height: 76px;
+  height: 92px;
 }
 
 body.kora .kora-skeleton--timeseries {
-  height: 260px;
+  height: 300px;
 }
 
 body.kora .kora-skeleton--distribution,
 body.kora .kora-skeleton--top,
 body.kora .kora-skeleton--activity {
-  height: 180px;
+  height: 200px;
 }
 
 @keyframes kora-shimmer {
@@ -198,7 +255,15 @@ body.kora .kora-skeleton--activity {
   }
 }
 
-/* KPI */
+/* --- KPI --------------------------------------------------------------------------- */
+body.kora .kora-kpi-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kora-space-2);
+}
+
 body.kora .kora-kpi-value {
   display: flex;
   align-items: center;
@@ -206,51 +271,54 @@ body.kora .kora-kpi-value {
   margin: 0;
   padding: 0;
   color: var(--kora-text);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-body.kora .kora-kpi-delta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--kora-space-2);
-  margin: 0;
-  padding: 0;
-  color: var(--kora-muted);
-  font-size: 0.8125rem;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 /* Kora cannot know whether "up" is good for a model: variations stay neutral,
    carried by the arrow and the signed number, never by colour alone. */
 body.kora .kora-delta {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--kora-surface-2);
   color: var(--kora-text);
+  font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-body.kora .kora-sparkline {
+/* The trend: a soft filled area bleeding to the card's bottom edge. */
+body.kora .kora-area {
   display: block;
-  width: 100%;
-  height: 32px;
-  overflow: visible;
+  width: calc(100% + 2 * var(--kora-pad-x));
+  height: 56px;
+  margin: var(--kora-space-3) calc(-1 * var(--kora-pad-x)) calc(-1 * var(--kora-pad-y));
+  border-radius: 0 0 var(--kora-radius) var(--kora-radius);
+  animation: kora-fade-in 600ms var(--kora-ease) backwards;
 }
 
-body.kora .kora-sparkline polyline {
-  stroke: var(--kora-muted);
-  stroke-width: 1.5;
+body.kora .kora-area__fill {
+  fill: var(--kora-accent-soft);
+}
+
+body.kora .kora-area__edge {
+  fill: none;
+  stroke: var(--kora-accent);
+  stroke-width: 2.5;
   stroke-linejoin: round;
-  stroke-linecap: round;
 }
 
-/* Series colours, by slot */
+/* --- Series, keys and legends --------------------------------------------------------- */
 body.kora .kora-series-1 { --kora-series: var(--kora-chart-1); }
 body.kora .kora-series-2 { --kora-series: var(--kora-chart-2); }
 body.kora .kora-series-3 { --kora-series: var(--kora-chart-3); }
 body.kora .kora-series-4 { --kora-series: var(--kora-chart-4); }
 body.kora .kora-series-5 { --kora-series: var(--kora-chart-5); }
-body.kora .kora-series-6 { --kora-series: var(--kora-chart-6); }
 body.kora .kora-series-other { --kora-series: var(--kora-chart-other); }
 
 body.kora .kora-legend {
@@ -265,64 +333,154 @@ body.kora .kora-legend:empty {
   display: none;
 }
 
-body.kora .kora-key-row,
-body.kora .kora-chart-tooltip-row {
+body.kora .kora-key-row {
   display: inline-flex;
   align-items: center;
   gap: var(--kora-space-2);
 }
 
-body.kora .kora-line-key {
-  display: inline-block;
-  width: 14px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--kora-series);
-}
-
+body.kora .kora-line-key,
 body.kora .kora-swatch {
   display: inline-block;
+  flex: none;
   width: 10px;
   height: 10px;
   border-radius: 3px;
   background: var(--kora-series);
 }
 
-/* Main curve */
-body.kora .kora-chart-frame {
-  position: relative;
-  min-height: 260px;
-}
-
-body.kora .kora-chart-tooltip {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  gap: 2px;
-  min-width: 140px;
-  padding: var(--kora-space-2) var(--kora-space-3);
-  border: 1px solid var(--kora-border);
-  border-radius: var(--kora-radius-sm);
-  background: var(--kora-surface);
-  box-shadow: var(--kora-shadow-overlay);
+/* --- Grouped columns (activity over the period) ------------------------------------------ */
+body.kora .kora-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--kora-space-3);
+  min-height: 2rem;
+  margin: 0;
+  padding: 0;
   color: var(--kora-muted);
   font-size: 0.8125rem;
+}
+
+body.kora .kora-readout strong {
+  color: var(--kora-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+body.kora .kora-readout strong:not(:only-of-type, :first-child) {
+  font-size: 1rem;
+}
+
+body.kora .kora-columns__frame {
+  position: relative;
+  height: 240px;
+  margin-top: var(--kora-space-2);
+  padding-inline-start: 40px;
+}
+
+body.kora .kora-columns__grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   pointer-events: none;
 }
 
-body.kora .kora-chart-tooltip[hidden] {
-  display: none;
+body.kora .kora-columns__line {
+  position: relative;
+  height: 0;
+  border-top: 1px solid color-mix(in oklab, var(--kora-border) 60%, transparent);
 }
 
-body.kora .kora-chart-tooltip-date {
+body.kora .kora-columns__line span {
+  position: absolute;
+  inset-inline-start: 0;
+  top: -0.6em;
+  color: var(--kora-muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+body.kora .kora-columns {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: end;
+  gap: clamp(4px, 1vw, 14px);
+  height: 100%;
+}
+
+body.kora .kora-columns__col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 4px;
+  border-radius: 10px;
+  cursor: default;
+  transition: background var(--kora-transition);
+}
+
+body.kora .kora-columns__col.is-active {
+  background: color-mix(in oklab, var(--kora-accent) 6%, transparent);
+}
+
+body.kora .kora-columns__col:focus-visible {
+  outline: 2px solid var(--kora-accent);
+  outline-offset: 2px;
+}
+
+body.kora .kora-columns__stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: min(100%, 44px);
+  overflow: hidden;
+  border-radius: 10px 10px 6px 6px;
+  transform-origin: bottom;
+  animation: kora-grow-y 700ms var(--kora-ease) backwards;
+}
+
+body.kora .kora-columns__part {
+  flex: 1 1 0;
+  min-height: 3px;
+  background: var(--kora-series);
+}
+
+body.kora .kora-columns__col:nth-child(2n) .kora-columns__stack { animation-delay: 40ms; }
+body.kora .kora-columns__col:nth-child(3n) .kora-columns__stack { animation-delay: 80ms; }
+
+body.kora .kora-columns__axis {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: clamp(4px, 1vw, 14px);
+  margin-top: var(--kora-space-2);
+  padding-inline-start: 40px;
   color: var(--kora-muted);
   font-size: 0.75rem;
+  text-align: center;
+  white-space: nowrap;
 }
 
-body.kora .kora-chart-tooltip-row strong {
-  min-width: 3ch;
-  color: var(--kora-text);
-  font-variant-numeric: tabular-nums;
+@keyframes kora-grow-y {
+  from { transform: scaleY(0); }
+}
+
+/* The data table stays one Tab away (keyboard and screen readers) without cluttering the card. */
+body.kora .kora-table-toggle:not(:focus-visible, [aria-expanded="true"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 body.kora .kora-chart-table {
@@ -339,49 +497,60 @@ body.kora .kora-chart-table td {
   text-align: end;
 }
 
-/* Donut */
+/* --- Distribution: solid ring + legend ------------------------------------------------- */
 body.kora .kora-donut-wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--kora-space-5);
 }
 
 body.kora .kora-donut {
   flex: none;
-  width: 140px;
-  height: 140px;
+  width: min(100%, 190px);
 }
 
-body.kora .kora-donut-segment {
+body.kora .kora-donut__track,
+body.kora .kora-donut__arc {
   fill: none;
+  stroke-width: 18;
+}
+
+body.kora .kora-donut__track {
+  stroke: var(--kora-surface-2);
+}
+
+body.kora .kora-donut__arc {
   stroke: var(--kora-series);
-  stroke-width: 16;
-  cursor: default;
-  transition: stroke-width var(--kora-transition);
+  transition: opacity var(--kora-transition), stroke-width var(--kora-transition);
+  animation: kora-fade-in 500ms var(--kora-ease) backwards;
 }
 
-body.kora .kora-donut-segment:hover,
-body.kora .kora-donut-segment:focus-visible {
-  stroke-width: 20;
-  outline: none;
+body.kora .kora-donut.is-focused .kora-donut__arc:not(.is-lit) {
+  opacity: 0.3;
 }
 
-body.kora .kora-donut-value {
+body.kora .kora-donut .kora-donut__arc.is-lit {
+  stroke-width: 22;
+}
+
+body.kora .kora-donut__value {
   fill: var(--kora-text);
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-body.kora .kora-donut-caption {
-  fill: var(--kora-muted);
-  font-size: 9px;
+@keyframes kora-fade-in {
+  from { opacity: 0; }
 }
 
 body.kora .kora-donut-legend {
   display: grid;
-  flex: 1 1 200px; /* below the donut when the card is narrow: labels stay readable */
-  gap: var(--kora-space-2);
+  flex: 1 1 180px;
+  align-content: start;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -390,11 +559,19 @@ body.kora .kora-donut-legend {
 
 body.kora .kora-donut-legend li {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--kora-space-2);
-  padding: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
   list-style: none;
+  cursor: default;
+}
+
+body.kora .kora-donut-legend li:hover,
+body.kora .kora-donut-legend li:focus-visible {
+  background: var(--kora-surface-2);
+  outline: none;
 }
 
 body.kora .kora-legend-label {
@@ -404,18 +581,12 @@ body.kora .kora-legend-label {
   white-space: nowrap;
 }
 
-body.kora .kora-donut-legend strong,
-body.kora .kora-legend-share {
+body.kora .kora-donut-legend strong {
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
 
-body.kora .kora-legend-share {
-  min-width: 5ch;
-  color: var(--kora-muted);
-}
-
-/* Top list */
+/* --- Top list: ranked rows ------------------------------------------------------------- */
 body.kora .kora-top-list {
   display: grid;
   gap: var(--kora-space-3);
@@ -426,11 +597,30 @@ body.kora .kora-top-list {
 
 body.kora .kora-top-list li {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--kora-space-1) var(--kora-space-3);
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px var(--kora-space-3);
   padding: 0;
   list-style: none;
   font-size: 0.875rem;
+}
+
+body.kora .kora-top-rank {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--kora-surface-2);
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+body.kora .kora-top-list li:first-child .kora-top-rank {
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
 }
 
 body.kora .kora-top-label {
@@ -439,67 +629,105 @@ body.kora .kora-top-label {
   white-space: nowrap;
 }
 
+body.kora #content a.kora-top-label {
+  color: var(--kora-text);
+  text-decoration: none;
+}
+
+body.kora #content a.kora-top-label:hover {
+  color: var(--kora-accent-text);
+}
+
 body.kora .kora-top-list strong {
   font-variant-numeric: tabular-nums;
 }
 
 body.kora .kora-top-track {
-  grid-column: 1 / -1;
-  display: block;
-  height: 6px;
-  border-radius: 3px;
+  grid-column: 2 / -1;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
   background: var(--kora-surface-2);
 }
 
 body.kora .kora-top-bar {
   display: block;
   height: 100%;
-  border-radius: 3px;
-  background: var(--kora-series);
+  border-radius: 999px;
+  background: var(--kora-accent);
+  transform-origin: left;
+  animation: kora-grow 700ms var(--kora-ease) backwards;
 }
 
-/* Activity feed */
-body.kora .kora-activity {
-  display: grid;
-  gap: var(--kora-space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+body.kora .kora-top-list li:nth-child(n + 2) .kora-top-bar {
+  background: color-mix(in oklab, var(--kora-accent) 45%, var(--kora-surface));
 }
 
-body.kora .kora-activity-item {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: var(--kora-space-3);
-  padding: 0;
-  list-style: none;
+/* --- Activity table ---------------------------------------------------------------------- */
+body.kora .kora-activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
 }
 
-body.kora .kora-activity-icon {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--kora-surface-2);
+body.kora .kora-activity-table tr {
+  background: none;
+}
+
+body.kora .kora-activity-table td {
+  padding: 12px 4px;
+  border-bottom: 1px solid color-mix(in oklab, var(--kora-border) 60%, transparent);
+  background: none;
   color: var(--kora-muted);
-  font-weight: 600;
+  vertical-align: middle;
 }
 
-body.kora .kora-activity-text p {
-  margin: 0;
-  padding: 0;
+body.kora .kora-activity-table tr:last-child td {
+  border-bottom: 0;
 }
 
-body.kora .kora-activity-title {
-  overflow-wrap: anywhere;
+body.kora .kora-activity-table__object {
+  max-width: 0;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--kora-text);
   font-size: 0.875rem;
 }
 
-body.kora .kora-activity-meta,
-body.kora .kora-activity-message {
-  color: var(--kora-muted);
-  font-size: 0.75rem;
+
+
+body.kora #content .kora-activity-table__object a {
+  text-decoration: none;
+}
+
+body.kora #content .kora-activity-table__object a:hover {
+  text-decoration: underline;
+}
+
+body.kora .kora-activity-table__time {
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* A small dot per action; the action itself is read out (sr-only) and in the tooltip. */
+body.kora .kora-activity-dot {
+  display: inline-block;
+  margin-inline-end: 10px;
+  vertical-align: middle;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kora-accent);
+}
+
+body.kora .kora-activity--addition .kora-activity-dot {
+  background: var(--kora-success);
+}
+
+body.kora .kora-activity--deletion .kora-activity-dot {
+  background: var(--kora-danger);
 }
 
 body.kora .kora-sr-only {
@@ -512,14 +740,4 @@ body.kora .kora-sr-only {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-/* uPlot's own stylesheet sets a font and a dashed crosshair: follow the theme,
-   with a solid hairline. */
-body.kora .uplot {
-  font-family: inherit;
-}
-
-body.kora .u-cursor-x {
-  border-right: 1px solid var(--kora-border-strong);
 }

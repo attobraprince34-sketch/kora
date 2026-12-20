@@ -1,4 +1,15 @@
-/* Sidebar: apps -> models, collapsible to icons (72 px), off-canvas on mobile. */
+/* Sidebar: apps -> models with icons; an icon rail on desktop (expandable), off-canvas on mobile. */
+body.kora .kora-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 body.kora .kora-sidebar {
   grid-column: 1;
   grid-row: 2 / span 2;
@@ -7,46 +18,89 @@ body.kora .kora-sidebar {
   display: flex;
   flex-direction: column;
   height: calc(100dvh - var(--kora-topbar-h));
+  overflow-x: hidden;
   overflow-y: auto;
-  background: var(--kora-surface);
-  border-inline-end: 1px solid var(--kora-border);
+  background: var(--kora-glass);
+  border-inline-end: 1px solid color-mix(in oklab, var(--kora-border) 70%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  scrollbar-width: thin;
   transition: width var(--kora-transition);
 }
 
 body.kora .kora-sidebar__filter {
-  padding: var(--kora-space-3);
+  position: relative;
+  padding: var(--kora-space-3) var(--kora-space-3) var(--kora-space-2);
 }
 
-body.kora .kora-sidebar__search {
+body.kora .kora-sidebar__filter .kora-icon {
+  position: absolute;
+  inset-inline-start: 22px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  color: var(--kora-sidebar-muted);
+  transform: translateY(-35%);
+  pointer-events: none;
+}
+
+body.kora #kora-sidebar a {
+  text-decoration: none;
+}
+
+body.kora #kora-sidebar input.kora-sidebar__search {
   width: 100%;
+  padding-inline-start: 32px;
+  border-color: transparent;
+  background: var(--kora-sidebar-hover);
+  color: var(--kora-sidebar-text);
   box-sizing: border-box;
+}
+
+body.kora #kora-sidebar input.kora-sidebar__search::placeholder {
+  color: var(--kora-sidebar-muted);
+}
+
+/* Brand inside the sidebar: only for full-height sidebars (design.css). */
+body.kora .kora-sidebar__brand {
+  display: none;
 }
 
 body.kora .kora-sidebar__nav {
   display: flex;
   flex-direction: column;
-  gap: var(--kora-space-1);
-  padding: 0 var(--kora-space-2) var(--kora-space-4);
+  gap: 2px;
+  padding: var(--kora-space-1) var(--kora-space-2) var(--kora-space-4);
 }
 
-body.kora .kora-sidebar__home,
-body.kora .kora-sidebar__app-title,
-body.kora .kora-sidebar__link {
+body.kora .kora-sidebar__link,
+body.kora .kora-sidebar__app-title {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--kora-space-2);
-  padding: 6px var(--kora-space-2);
+  gap: 10px;
+  padding: 7px 10px;
   border-radius: var(--kora-radius-sm);
-  color: var(--kora-text);
+  color: var(--kora-sidebar-muted);
+  font-weight: 500;
   text-decoration: none;
+  transition: background var(--kora-transition), color var(--kora-transition);
+}
+
+body.kora .kora-sidebar__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 body.kora .kora-sidebar__app-title {
-  color: var(--kora-muted);
+  margin-top: var(--kora-space-3);
+  padding-block: 4px;
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   list-style: none;
   text-transform: uppercase;
 }
@@ -57,8 +111,9 @@ body.kora .kora-sidebar__app-title::-webkit-details-marker {
 
 body.kora .kora-sidebar__app-title::after {
   content: "";
-  width: 6px;
-  height: 6px;
+  flex: none;
+  width: 5px;
+  height: 5px;
   margin-inline-start: auto;
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
@@ -71,81 +126,132 @@ body.kora .kora-sidebar__app[open] > .kora-sidebar__app-title::after {
 }
 
 body.kora .kora-sidebar__models {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
-  padding: 0 0 var(--kora-space-2) 0;
+  padding: 0;
   list-style: none;
 }
 
 body.kora .kora-sidebar__models li {
-  list-style: none;
   padding: 0;
+  list-style: none;
 }
 
-body.kora .kora-sidebar__link {
-  padding-inline-start: 38px;
+body.kora .kora-sidebar__link:hover,
+body.kora .kora-sidebar__app-title:hover {
+  background: var(--kora-sidebar-hover);
+  color: var(--kora-sidebar-text);
 }
 
-body.kora .kora-sidebar__home:hover,
-body.kora .kora-sidebar__app-title:hover,
-body.kora .kora-sidebar__link:hover {
-  background: var(--kora-surface-2);
-  color: var(--kora-text);
-}
-
-body.kora .kora-sidebar [aria-current="page"] {
-  background: var(--kora-accent-soft);
-  color: var(--kora-accent-text);
+body.kora .kora-sidebar__link[aria-current="page"] {
+  background: var(--kora-nav-active-bg);
+  color: var(--kora-nav-active-text);
   font-weight: 600;
 }
 
 body.kora .kora-sidebar__link.is-disabled {
-  color: var(--kora-muted);
+  opacity: 0.6;
 }
 
-body.kora .kora-sidebar__badge {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--kora-surface-2);
-  color: var(--kora-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-body.kora .kora-sidebar__app-link {
-  display: none;
+body.kora .kora-sidebar__footer {
+  margin: auto 0 0;
+  padding: var(--kora-space-3) var(--kora-space-4);
+  color: var(--kora-sidebar-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
 }
 
 body.kora .kora-sidebar [hidden] {
   display: none;
 }
 
-/* Collapsed (desktop): icons only. */
+/*
+ * Desktop: the navigation runs the full height of the page, beside the top bar.
+ * By default it is a rail of icons (names in tooltips); the menu button expands it
+ * to show the names (remembered, see sidebar.js).
+ */
 @media (min-width: 1024px) {
-  html.kora-sidebar-collapsed body.kora .kora-sidebar__filter,
-  html.kora-sidebar-collapsed body.kora .kora-sidebar__label,
-  html.kora-sidebar-collapsed body.kora .kora-sidebar__app-title,
-  html.kora-sidebar-collapsed body.kora .kora-sidebar__models {
+  body.kora:has(#kora-sidebar) #header.kora-topbar {
+    grid-column: 2;
+  }
+
+  body.kora .kora-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 31;
+    width: var(--kora-sidebar-w);
+    height: 100dvh;
+    box-sizing: border-box;
+    border-inline-end: 1px solid var(--kora-border);
+    background: var(--kora-sidebar-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body.kora .kora-sidebar__brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--kora-topbar-h);
+    padding: 0 var(--kora-space-4);
+    color: var(--kora-sidebar-text);
+    text-decoration: none;
+  }
+
+  /* Kora's own branding moves to the navigation; a project's custom branding stays. */
+  body.kora:has(#kora-sidebar) #branding.kora-topbar__branding:has(> .kora-brand) {
     display: none;
   }
 
-  html.kora-sidebar-collapsed body.kora .kora-sidebar__nav {
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__filter,
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__label,
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__app-title,
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__footer {
+    display: none;
+  }
+
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__nav {
     align-items: center;
-    padding-top: var(--kora-space-3);
+    gap: 6px;
+    padding: var(--kora-space-3) 0;
   }
 
-  html.kora-sidebar-collapsed body.kora .kora-sidebar__app-link {
-    display: flex;
-    padding: 6px;
-    border-radius: var(--kora-radius-sm);
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__app {
+    display: contents;
   }
 
-  html.kora-sidebar-collapsed body.kora .kora-sidebar__home {
-    padding: 6px;
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__models {
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* A hairline between the home link and each application's models. */
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__models::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    margin: 4px 0;
+    background: var(--kora-border);
+  }
+
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__link {
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 14px;
+  }
+
+  html:not(.kora-sidebar-expanded) body.kora .kora-sidebar__link .kora-icon {
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -157,8 +263,9 @@ body.kora .kora-sidebar [hidden] {
     z-index: 40;
     width: min(300px, 85vw);
     height: auto;
+    background: var(--kora-surface);
     transform: translateX(-100%);
-    transition: transform var(--kora-transition);
+    transition: transform 240ms var(--kora-ease);
     box-shadow: var(--kora-shadow-overlay);
   }
 
@@ -171,5 +278,7 @@ body.kora .kora-sidebar [hidden] {
     inset: var(--kora-topbar-h) 0 0 0;
     z-index: 35;
     background: rgb(0 0 0 / 0.35);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
   }
 }

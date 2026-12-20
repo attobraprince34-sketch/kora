@@ -19,15 +19,15 @@ html[data-theme="light"] {
   --kora-danger: #b91c1c;
   --kora-warning: #92400e;
   --kora-accent-text: var(--kora-accent-text-light, color-mix(in oklab, var(--kora-accent) 72%, black));
-  --kora-shadow: 0 1px 2px rgb(24 24 27 / 0.06), 0 1px 1px rgb(24 24 27 / 0.04);
-  --kora-shadow-overlay: 0 12px 32px rgb(24 24 27 / 0.14);
-  /* Chart series: validated categorical order (never cycled), then neutral "other". */
-  --kora-chart-1: #257de0;
-  --kora-chart-2: #f47230;
-  --kora-chart-3: #00b894;
-  --kora-chart-4: #f2a600;
-  --kora-chart-5: #ee7fac;
-  --kora-chart-6: #008a17;
+  --kora-shadow: 0 1px 2px rgb(24 24 27 / 0.05), 0 2px 8px -2px rgb(24 24 27 / 0.06);
+  --kora-shadow-lift: 0 2px 4px rgb(24 24 27 / 0.04), 0 16px 36px -12px rgb(24 24 27 / 0.18);
+  --kora-shadow-overlay: 0 16px 48px -8px rgb(24 24 27 / 0.22);
+  /* Chart series: shades of the accent (kora.design), then a neutral "other". */
+  --kora-chart-1: #18181b;
+  --kora-chart-2: #a7a7a8;
+  --kora-chart-3: #626264;
+  --kora-chart-4: #d1d1d1;
+  --kora-chart-5: #858586;
   --kora-chart-other: #b4b4bd;
   --kora-chart-grid: #ececf0;
 }
@@ -46,14 +46,14 @@ html[data-theme="dark"] {
   --kora-danger: #f87171;
   --kora-warning: #fbbf24;
   --kora-accent-text: var(--kora-accent-text-dark, color-mix(in oklab, var(--kora-accent) 55%, white));
-  --kora-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-  --kora-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
-  --kora-chart-1: #338ced;
-  --kora-chart-2: #e76624;
-  --kora-chart-3: #00a888;
-  --kora-chart-4: #d28e05;
-  --kora-chart-5: #e24d8b;
-  --kora-chart-6: #0aac23;
+  --kora-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
+  --kora-shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.75);
+  --kora-shadow-overlay: 0 20px 56px -8px rgb(0 0 0 / 0.7);
+  --kora-chart-1: #e4e4e7;
+  --kora-chart-2: #646469;
+  --kora-chart-3: #a2a2a6;
+  --kora-chart-4: #3e3e45;
+  --kora-chart-5: #838388;
   --kora-chart-other: #5a5a66;
   --kora-chart-grid: #25252f;
 }
@@ -73,14 +73,14 @@ html[data-theme="dark"] {
     --kora-danger: #f87171;
     --kora-warning: #fbbf24;
     --kora-accent-text: var(--kora-accent-text-dark, color-mix(in oklab, var(--kora-accent) 55%, white));
-    --kora-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-    --kora-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
-    --kora-chart-1: #338ced;
-    --kora-chart-2: #e76624;
-    --kora-chart-3: #00a888;
-    --kora-chart-4: #d28e05;
-    --kora-chart-5: #e24d8b;
-    --kora-chart-6: #0aac23;
+    --kora-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
+    --kora-shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.75);
+    --kora-shadow-overlay: 0 20px 56px -8px rgb(0 0 0 / 0.7);
+    --kora-chart-1: #e4e4e7;
+    --kora-chart-2: #646469;
+    --kora-chart-3: #a2a2a6;
+    --kora-chart-4: #3e3e45;
+    --kora-chart-5: #838388;
     --kora-chart-other: #5a5a66;
     --kora-chart-grid: #25252f;
   }
@@ -89,15 +89,33 @@ html[data-theme="dark"] {
 /* Theme-independent tokens, and Django's admin variables mapped onto Kora's. */
 :root,
 html[data-theme] {
-  --kora-accent: #4f46e5;
+  --kora-accent: #18181b;
   --kora-accent-fg: #ffffff;
-  --kora-accent-hover: color-mix(in oklab, var(--kora-accent) 88%, black);
+  /* Towards the readable foreground: darker for light accents, lighter for dark ones. */
+  --kora-accent-hover: color-mix(in oklab, var(--kora-accent) 86%, var(--kora-accent-fg));
   --kora-accent-soft: color-mix(in oklab, var(--kora-accent) 14%, transparent);
   --kora-success-soft: color-mix(in oklab, var(--kora-success) 14%, transparent);
   --kora-danger-soft: color-mix(in oklab, var(--kora-danger) 14%, transparent);
   --kora-warning-soft: color-mix(in oklab, var(--kora-warning) 16%, transparent);
-  --kora-radius: 12px;
-  --kora-radius-sm: 8px;
+  --kora-accent-2: color-mix(in oklab, var(--kora-accent) 70%, white);
+  /* Defaults of the tokens that kora-theme.js sets from the accent (kora.design). */
+  --kora-sidebar-bg: var(--kora-surface);
+  --kora-sidebar-text: var(--kora-text);
+  --kora-sidebar-muted: var(--kora-muted);
+  --kora-sidebar-hover: var(--kora-surface-2);
+  --kora-nav-active-bg: var(--kora-accent-soft);
+  --kora-nav-active-text: var(--kora-accent-text);
+  /* Cards, spacing and shapes. */
+  --kora-card-bg: var(--kora-surface);
+  --kora-card-border: var(--kora-border);
+  --kora-card-shadow: var(--kora-shadow);
+  --kora-gap: 18px;
+  --kora-pad-y: 20px;
+  --kora-pad-x: 22px;
+  --kora-radius-button: 12px;
+  --kora-glass: color-mix(in oklab, var(--kora-surface) 72%, transparent);
+  --kora-radius: 20px;
+  --kora-radius-sm: 12px;
   --kora-space-1: 4px;
   --kora-space-2: 8px;
   --kora-space-3: 12px;
@@ -105,9 +123,10 @@ html[data-theme] {
   --kora-space-5: 24px;
   --kora-space-6: 32px;
   --kora-topbar-h: 56px;
-  --kora-sidebar-w: 260px;
-  --kora-transition: 150ms ease;
-  --kora-font: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  --kora-sidebar-w: 80px;
+  --kora-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --kora-transition: 160ms var(--kora-ease);
+  --kora-font: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --kora-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -155,6 +174,7 @@ html[data-theme] {
   --font-family-monospace: var(--kora-font-mono);
 }
 
-html.kora-sidebar-collapsed {
-  --kora-sidebar-w: 72px;
+html.kora-sidebar-expanded {
+  --kora-sidebar-w: 260px;
 }
+

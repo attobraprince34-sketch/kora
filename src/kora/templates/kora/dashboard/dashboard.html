@@ -1,7 +1,8 @@
-{% load i18n %}
+{% load i18n static %}
 <section id="content-main" class="kora-dashboard" data-kora-dashboard data-kora-default-range="{{ dashboard.default_range }}" aria-labelledby="kora-dashboard-title">
   <div class="kora-dashboard-header">
-    <h2 id="kora-dashboard-title">{% translate "Overview" %}</h2>
+    {% firstof user.get_short_name user.get_username as display_name %}
+    <h1 id="kora-dashboard-title" class="kora-hero__title">{% blocktranslate with name=display_name %}Hello, {{ name }}{% endblocktranslate %}</h1>
     <div class="kora-range" role="group" aria-label="{% translate 'Period' %}">
       {% for days in dashboard.ranges %}
         <button type="button" data-kora-range="{{ days }}" aria-pressed="{% if days == dashboard.default_range %}true{% else %}false{% endif %}">{% blocktranslate count days=days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</button>
@@ -13,11 +14,12 @@
       {% for widget in dashboard.kpis %}{% include "kora/dashboard/widget.html" %}{% endfor %}
     </div>
   {% endif %}
-  {% if dashboard.timeseries %}{% include "kora/dashboard/widget.html" with widget=dashboard.timeseries %}{% endif %}
   <div class="kora-dashboard-grid">
+    {% if dashboard.timeseries %}{% include "kora/dashboard/widget.html" with widget=dashboard.timeseries %}{% endif %}
     {% for widget in dashboard.distributions %}{% include "kora/dashboard/widget.html" %}{% endfor %}
     {% for widget in dashboard.top_lists %}{% include "kora/dashboard/widget.html" %}{% endfor %}
     {% if dashboard.activity %}{% include "kora/dashboard/widget.html" with widget=dashboard.activity %}{% endif %}
   </div>
   {{ dashboard.strings|json_script:"kora-dashboard-strings" }}
+  <script src="{% static 'kora/kora-dashboard.js' %}" defer{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
 </section>

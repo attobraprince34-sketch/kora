@@ -1,4 +1,5 @@
 {% extends "admin/index.html" %}
+{% load i18n %}
 {% comment %}
 Kora keeps the sidebar on the index and replaces the app list and "Recent actions"
 with the dashboard. kora.dashboard is computed lazily, once, only on this page;
@@ -6,6 +7,8 @@ without it (dashboard disabled, nothing visible, another AdminSite) the page is 
 {% endcomment %}
 
 {% block bodyclass %}{{ block.super }}{% if kora.dashboard %} kora-has-dashboard{% endif %}{% endblock %}
+
+{% block content_title %}{% if not kora.dashboard %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block coltype %}{% if kora.dashboard %}colM{% else %}{{ block.super }}{% endif %}{% endblock %}
 

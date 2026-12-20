@@ -3,13 +3,14 @@ body.kora .kora-palette-trigger {
   display: inline-flex;
   align-items: center;
   gap: var(--kora-space-2);
-  min-width: 220px;
+  min-width: 260px;
   height: 36px;
   margin: 0;
   padding: 0 var(--kora-space-2) 0 var(--kora-space-3);
   border: 1px solid var(--kora-border);
-  border-radius: var(--kora-radius-sm);
-  background: var(--kora-surface-2);
+  border-radius: 999px;
+  background: var(--kora-glass);
+  box-shadow: var(--kora-shadow);
   color: var(--kora-muted);
   font: inherit;
   font-size: 0.8125rem;
@@ -18,8 +19,13 @@ body.kora .kora-palette-trigger {
 }
 
 body.kora .kora-palette-trigger:hover {
-  border-color: var(--kora-border-strong);
+  border-color: color-mix(in oklab, var(--kora-accent) 45%, var(--kora-border));
   color: var(--kora-text);
+}
+
+body.kora .kora-palette-trigger .kora-icon {
+  width: 16px;
+  height: 16px;
 }
 
 body.kora .kora-palette-trigger__label {
@@ -29,9 +35,10 @@ body.kora .kora-palette-trigger__label {
 
 body.kora .kora-palette-trigger kbd,
 body.kora .kora-palette__esc {
-  padding: 1px 6px;
+  padding: 1px 7px;
   border: 1px solid var(--kora-border);
-  border-radius: 4px;
+  border-bottom-width: 2px;
+  border-radius: 6px;
   background: var(--kora-surface);
   color: var(--kora-muted);
   font-family: inherit;
@@ -62,19 +69,24 @@ body.kora .kora-palette {
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--kora-border);
-  border-radius: var(--kora-radius);
-  background: var(--kora-surface);
-  box-shadow: var(--kora-shadow-overlay);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--kora-surface) 88%, transparent);
+  box-shadow: var(--kora-shadow-overlay), 0 0 0 1px color-mix(in oklab, var(--kora-accent) 12%, transparent);
   color: var(--kora-text);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
 }
 
 body.kora .kora-palette[open] {
   display: flex;
   flex-direction: column;
+  animation: kora-pop 180ms var(--kora-ease) both;
 }
 
 body.kora .kora-palette::backdrop {
-  background: rgb(12 12 16 / 0.45);
+  background: rgb(12 12 16 / 0.4);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 body.kora .kora-palette__search {

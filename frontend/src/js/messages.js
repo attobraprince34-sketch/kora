@@ -2,6 +2,8 @@
  * Django messages displayed as toasts: announced politely to screen readers,
  * dismissible, success messages auto-hidden after a delay (never errors).
  */
+import { icon } from "./icons.js";
+
 const AUTO_HIDE_MS = 6000;
 
 function closeButton(item, label) {
@@ -9,7 +11,7 @@ function closeButton(item, label) {
   button.type = "button";
   button.className = "kora-toast-close";
   button.setAttribute("aria-label", label);
-  button.textContent = "×";
+  button.append(icon("x"));
   button.addEventListener("click", () => item.remove());
   return button;
 }

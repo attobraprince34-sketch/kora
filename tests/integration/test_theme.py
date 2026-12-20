@@ -1,5 +1,6 @@
 """Kora's theme on admin pages, and stock rendering everywhere else."""
 
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -88,11 +89,14 @@ def test_login_page(client: Client) -> None:
 def test_settings_drive_brand_and_accent(client: Client, superuser: User) -> None:
     html = _get(client, "/admin/", superuser)
     assert "Acme &lt;Shop&gt;" in html  # escaped
-    assert '<meta name="kora-accent" content="#facc15">' in html
-    assert '<meta name="kora-accent-fg" content="#000000">' in html
-    # #facc15 is too light for links on a light page: darkened, still yellow-ish.
-    assert '<meta name="kora-accent-text-light" content="#7d660a">' in html
-    assert '<meta name="kora-accent-text-dark" content="#facc15">' in html
+    (meta,) = [a for t, a in _tags(html) if t == "meta" and a.get("name") == "kora-design"]
+    tokens = json.loads(meta["content"] or "")
+    assert tokens["dark"]["accent"] == "#facc15"
+    assert tokens["dark"]["accent-text"] == "#facc15"
+    # Too light on a light page: darkened just enough (3:1 as a fill, 4.5:1 as text).
+    assert tokens["light"]["accent"] == "#a2850e"
+    assert tokens["light"]["accent-fg"] == "#000000"
+    assert tokens["light"]["accent-text"] == "#7a640a"
 
 
 def test_default_brand_is_the_site_header(client: Client, superuser: User) -> None:
