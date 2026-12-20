@@ -30,7 +30,9 @@ No `urls.py` change, no base class, no setting, no migration.
 * **Dashboard**: KPI cards, activity curve, donuts, top list and recent actions,
   chosen from your models, loaded lazily and only for what each user may see.
 * **Command palette** (`Ctrl+K` / `⌘K`): every page, plus object search in the
-  admins that declare `search_fields`.
+  admins that declare `search_fields`, recently viewed objects and commands.
+* **Keyboard**: `j` / `k` through rows, `x`, `p`, `n`, `/`, `Ctrl+S` and `?`.
+  See [Keyboard](keyboard.md).
 * **CSV export**: a streaming action on every change list.
 * **Large tables**: estimated counts, automatic joins, autocomplete widgets for big
   foreign keys (forms and inlines). See [Performance](performance.md).

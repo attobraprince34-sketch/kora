@@ -26,6 +26,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Related objects (ADR 0014): change pages end with the models pointing to the
   object, counted, with links to the filtered list and to a pre-filled add form.
   New setting `KORA["related_objects"]`.
+- Keyboard shortcuts (ADR 0015): `/` to search, `j` / `k` through list rows,
+  `Enter` / `o` to open, `x` to select, `p` for a quick look, `n` to add,
+  `g h` for the dashboard, `Ctrl+S` / `⌘S` to save and continue, `?` for the
+  list. New setting `KORA["keyboard_shortcuts"]`.
+- Command palette: recently viewed objects (kept in the browser) and actions
+  (switch the theme, keyboard shortcuts, Kora Doctor, log out).
 - Model icons in the sidebar, from a bundled Lucide sprite: guessed from model
   names, or chosen with `ModelAdmin.kora_icon`.
 

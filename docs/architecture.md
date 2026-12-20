@@ -255,6 +255,17 @@ relations of models the user may view, through each related admin's
 Endpoints: `/admin/kora/related/` and `/admin/kora/peek/`, both taking only
 `model=app_label.model_name` and `id`. See ADR 0014.
 
+## 8f. Keyboard and palette commands
+
+`shortcuts.js` reads `kora-shortcuts-data` (`json_script`, from
+`ui.shortcuts_context`) and acts only by focusing or clicking elements the page
+already holds; it ignores keys with modifiers, while typing and while a dialog
+is open. The palette's `commands` (from `ui.palette_context`) are URLs or names
+of commands `palette.js` knows (`theme`, `shortcuts`, `logout`). Recently viewed
+objects live in `localStorage` (key `kora.recent.<site>.<user pk>`, built by
+`ui.storage_key`), written by `recent.js` from the `data-kora-recent` marker of
+change pages. See ADR 0015 and [Keyboard](keyboard.md).
+
 ## 9. Security model
 
 * Every Kora view is registered through `admin_site.admin_view(...)` (staff login,
