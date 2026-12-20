@@ -30,9 +30,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   list writes a real `.xlsx` with the standard library only. Numbers, booleans,
   dates and times stay typed; the header is bold, frozen and filtered. Feature
   `xlsx_export`.
-- Customisable dashboard (ADR 0016): **Customize** lets users reorder widgets
-  (drag or arrow keys) and hide them; the layout is kept in the browser. New
-  setting `KORA["customize_dashboard"]`.
+- Language choice in the user menu: the project's `LANGUAGES`, each in its own
+  name, when `LocaleMiddleware` is installed. Uses Django's `set_language` behind
+  `admin_view`, no `urls.py` change. New setting `KORA["language_switcher"]`.
 - Custom dashboard widgets: subclass `kora.dashboard.KpiWidget`,
   `DistributionWidget` or `ListWidget`, implement one method and `register` it.
   Shown only to users who can view the widget's `models`.
@@ -58,6 +58,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Charts use the accent, green and red (with accent shades), checked for
   colour-blind readers. KPI variations are green when they rise and red when
   they fall, and the Kora Doctor score ring turns green when healthy.
+- Kora Doctor page redesigned as cards: admins to fix with a "what first"
+  banner, overall health, scores by admin as columns and findings by severity,
+  then the details.
 - Login page: two flat bands, a centred card and a mascot that follows the
   username and covers its eyes while the password is typed. The page also has a
   show / hide password button and a Caps Lock warning.

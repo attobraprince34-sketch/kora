@@ -23,7 +23,18 @@ shop.Order  72/100 · Needs attention
 ```
 
 Superusers can also open the report in the admin: **user menu → Kora Doctor**
-(`/admin/kora/doctor/`). Each fix has a **Copy** button.
+(`/admin/kora/doctor/`). The page opens on four cards:
+
+* **To fix**: one tile per admin with findings, worst first, with its counts by
+  severity and its score; a tile jumps to the admin's details. A dark banner
+  says what to do first (critical problems, then warnings).
+* **Health**: the overall score, its verdict and one dot per admin.
+* **Scores by admin**: one column per admin (eight at most, worst first).
+* **Findings by severity**: how many critical problems, warnings and notes.
+
+The details follow, admin by admin. Each fix has a **Copy** button. The page
+draws without JavaScript and without inline styles (bar lengths are CSS classes),
+so it works under a strict Content Security Policy.
 
 Kora Doctor only reads. It never changes your data, your models or your
 migrations: you decide which fixes to apply.

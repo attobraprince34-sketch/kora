@@ -236,7 +236,8 @@ checks: `probe` builds the real change list, renders 5 rows and records queries
 with `connection.execute_wrapper`, in a transaction that is always rolled back.
 Every rule is isolated (a failure is logged and skipped). Entry points:
 `manage.py kora_doctor` (layer `management`) and the superuser-only
-`/admin/kora/doctor/` view. See ADR 0012 and [Kora Doctor](doctor.md).
+`/admin/kora/doctor/` view, whose cards and charts are shaped by
+`doctor/page.py` (`build_page`). See ADR 0012 and [Kora Doctor](doctor.md).
 
 ## 8d. Saved views
 
@@ -268,7 +269,7 @@ objects live in `localStorage` (key `kora.recent.<site>.<user pk>`, built by
 `ui.storage_key`), written by `recent.js` from the `data-kora-recent` marker of
 change pages. See ADR 0015 and [Keyboard](keyboard.md).
 
-## 8g. Custom widgets and layouts (`dashboard/custom.py`)
+## 8g. Custom widgets (`dashboard/custom.py`)
 
 `register` validates a `KpiWidget`, `DistributionWidget` or `ListWidget`
 subclass and stores it by key. `DashboardRequest.layout()` adds
@@ -276,10 +277,14 @@ subclass and stores it by key. `DashboardRequest.layout()` adds
 all visible and whose `has_permission(request)` is true, as `WidgetSpec`s with a
 `key` (id `custom.<key>`). The widget endpoint finds them in that layout and
 calls `Widget.payload`, which formats and validates the developer's values,
-cached per user. Layouts (order and hidden ids) live in `localStorage`, key
-`kora.layout.<site>.<user pk>` (`ui.storage_key`), applied by
-`dashboard-layout.js` before any widget is fetched. See ADR 0016 and
-[Dashboard](dashboard.md).
+cached per user. See ADR 0016 and [Dashboard](dashboard.md).
+
+## 8h. Language switcher (`ui.languages_context`)
+
+With `LocaleMiddleware` and a project `LANGUAGES` of two or more entries, the
+user menu gets a form posting to `kora_language`, Django's `set_language` behind
+`admin_site.admin_view`. Language names come from `get_language_info` (their own
+name), the label of `LANGUAGES` otherwise. See [Configuration](configuration.md#languages).
 
 ## 9. Security model
 

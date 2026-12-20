@@ -3,24 +3,7 @@
 The admin index becomes a dashboard: KPI cards, the period's activity,
 distributions, a top list and recent actions, chosen automatically from the
 models each user can view (see [Configuration](configuration.md#dashboard)).
-Users can arrange it, and you can add your own widgets.
-
-## Arrange the dashboard
-
-Click **Customize** next to the period selector:
-
-* **Move** a widget by dragging its handle, or focus the handle and use the
-  arrow keys (`Home` and `End` move it first or last). KPI cards move within
-  their row, the other widgets within the grid.
-* **Hide** a widget with its crossed-out eye. Hidden widgets are listed in the
-  panel, with a button to show them again; a hidden widget is not computed.
-* **Reset** restores the default layout. **Done** leaves the customisation mode.
-
-The layout is kept **in the browser** (`localStorage`), per admin site and
-user, like [saved views](change-lists.md#saved-views): no migration, nothing on
-the server (ADR 0016). It holds only widget ids: a widget the user may no longer
-see is not shown, whatever the layout says; a new widget appears at the end.
-`KORA["customize_dashboard"] = False` removes the **Customize** button.
+You can add your own widgets.
 
 ## Your own widgets
 

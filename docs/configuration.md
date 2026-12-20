@@ -17,7 +17,7 @@ KORA = {
     "related_objects": True,  # related objects panel of change pages
     "quick_peek": True,  # quick look from change lists
     "keyboard_shortcuts": True,  # /, j, k, n, ?... and Ctrl+S
-    "customize_dashboard": True,  # reorder and hide dashboard widgets
+    "language_switcher": True,  # language choice in the user menu
     "estimated_count_threshold": 100_000,
     "fk_autocomplete_threshold": 500,
     "dashboard_cache_ttl": 300,  # seconds
@@ -36,7 +36,7 @@ KORA = {
 | `saved_views` | `bool` | `True` | Show [saved views](change-lists.md#saved-views) on change lists and in the palette. They are kept in the browser. |
 | `related_objects` | `bool` | `True` | Show the [related objects](change-lists.md#related-objects) panel on change pages. |
 | `quick_peek` | `bool` | `True` | Show the [quick look](change-lists.md#quick-look) button on change list rows. |
-| `customize_dashboard` | `bool` | `True` | Let users [reorder and hide](dashboard.md#arrange-the-dashboard) dashboard widgets. The layout is kept in the browser. |
+| `language_switcher` | `bool` | `True` | Show the [language choice](#languages) in the user menu, when the project allows several languages. |
 | `keyboard_shortcuts` | `bool` | `True` | Enable the [keyboard shortcuts](keyboard.md) (`/`, `j`, `k`, `n`, `?`… and `Ctrl S` on forms). |
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
@@ -128,6 +128,32 @@ Users can reorder and hide widgets, and you can add your own: see
 Kora's own strings are translated in English and French (`kora/locale`); Django's
 `LANGUAGE_CODE`, `LocaleMiddleware` and `USE_I18N` decide which one is used, as for
 the rest of the admin. Dates and numbers in the dashboard follow the page language.
+
+### Choosing the language
+
+The user menu lists the project's languages, each in its own name ("English",
+"Français"), with the current one highlighted. It appears when:
+
+* `django.middleware.locale.LocaleMiddleware` is in `MIDDLEWARE`, so the choice
+  can be honoured;
+* `LANGUAGES` is set in the project's settings with at least two languages
+  (Django's default list of every language is not offered).
+
+```python
+MIDDLEWARE = [
+    # ...
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    # ...
+]
+LANGUAGES = [("en", "English"), ("fr", "Français")]
+```
+
+A choice posts to `/admin/kora/language/`, which is Django's own `set_language`
+view behind `admin_site.admin_view` (staff login, CSRF): it stores the language
+in Django's language cookie and comes back to the same page. Nothing to add to
+`urls.py`. `KORA["language_switcher"] = False` removes the menu.
 
 ## CSV and Excel exports
 

@@ -1,6 +1,6 @@
 # ADR 0016 — Customisable dashboard and custom widgets
 
-* Status: accepted (2026-12-20)
+* Status: accepted (2026-12-20); the layout part was withdrawn on 2026-12-20, see below
 * Date: 2026-12-20
 
 ## Context
@@ -43,3 +43,10 @@ automatic rules cannot guess ("orders to ship", "low stock").
 * Custom widgets cannot draw new chart types. A fourth kind, if needed, would be
   added with its renderer rather than opening the page to arbitrary HTML.
 * At most 12 custom widgets are shown, to keep the page light.
+
+## Withdrawal of the layout (2026-12-20)
+
+The **Customize** mode (reordering and hiding widgets, the `kora.layout.*` key
+and `KORA["customize_dashboard"]`) was removed before any release, at the
+maintainer's request: the automatic layout is the product, and one more mode
+was more interface than it was worth. Custom widgets stay as decided above.
