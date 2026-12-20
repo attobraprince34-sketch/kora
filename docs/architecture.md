@@ -238,16 +238,18 @@ logged and skipped. See ADR 0009.
 ## 10. Front-end
 
 Vanilla ES modules bundled by esbuild, Tailwind v4 for Kora's own partials plus a
-hand-written layer that restyles Django's admin DOM, uPlot for charts. Built
+hand-written layer that restyles Django's admin DOM, figures drawn without a chart
+library (HTML columns, SVG ring and area; ADR 0011). Built
 artefacts committed in `src/kora/static/kora/` and shipped in the wheel. Budget
-< 200 KB (JS + CSS, uncompressed, fonts excluded) enforced by the test suite; the
+< 200 KB per page (CSS, JS, icon sprite and font of the dashboard page) enforced by
+the test suite; the
 `assets` nox session checks that the committed build matches the sources. See ADR
 0004 and 0005.
 
 Theme context: `kora/ui.py` builds the `kora` template context (brand, logo URL,
-accent, its WCAG-compliant foreground and per-theme link colours (ADR 0010),
-version) from `KoraSettings`. Front-end
-modules (`frontend/src/js/`): `theme.js` (blocking, applies the accent and the
+accent, the design tokens of both themes computed by `kora/design.py` from the
+accent (ADR 0010, ADR 0011), the icon sprite URL, version) from `KoraSettings`. Front-end
+modules (`frontend/src/js/`): `theme.js` (blocking, applies the design tokens and the
 persisted sidebar state before first paint), `sidebar.js` (collapse, off-canvas on
 mobile, filter), `messages.js` (dismissible toasts). Motion is disabled under
 `prefers-reduced-motion`. Every user-visible string comes from Python or the

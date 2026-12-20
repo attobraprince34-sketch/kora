@@ -9,7 +9,7 @@ Kora works without any configuration. Everything below is optional.
 KORA = {
     "brand": "My project",  # default: admin.site.site_header
     "logo": "img/logo.svg",  # static path, default: none
-    "accent": "#4f46e5",  # accent colour, #rgb or #rrggbb
+    "accent": "#18181b",  # accent colour, #rgb or #rrggbb
     "dashboard": True,  # replace the admin index with the dashboard
     "command_palette": True,  # Ctrl+K / Cmd+K palette
     "estimated_count_threshold": 100_000,
@@ -23,7 +23,7 @@ KORA = {
 |---|---|---|---|
 | `brand` | non-empty `str` or `None` | `None` | Name shown in the sidebar. `None` uses `admin.site.site_header`. |
 | `logo` | non-empty `str` or `None` | `None` | Static file path of the logo. |
-| `accent` | `"#rgb"` / `"#rrggbb"` | `"#4f46e5"` | Accent colour, any value. Kora derives readable button text (white or black) and, per theme, a link colour that reaches WCAG AA on every background (ADR 0010). |
+| `accent` | `"#rgb"` / `"#rrggbb"` | `"#18181b"` | Accent colour, any value. The default graphite is neutral, so it suits any brand; set your brand colour to make the admin yours. Kora derives every colour of the interface from it, per theme: fills, button and link text that reach WCAG AA on every background, the sidebar and the chart series (ADR 0010, ADR 0011). |
 | `dashboard` | `bool` | `True` | Enable the dashboard on the admin index. |
 | `command_palette` | `bool` | `True` | Enable the command palette. |
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
@@ -46,7 +46,12 @@ class OrderAdmin(admin.ModelAdmin):
     kora_kpi_sum = ["total"]  # sum these fields in the dashboard
     kora_dashboard = True  # force inclusion (False: exclusion)
     kora_disabled_features = ["smart_list_display"]
+    kora_icon = "truck"  # sidebar icon (a Lucide name shipped in icons.svg)
 ```
+
+Without `kora_icon`, Kora guesses an icon from the model's name (`Order` gets a
+shopping cart, `Customer` a person…). An unknown name is ignored with a warning in
+the `kora` logger.
 
 ## System checks
 

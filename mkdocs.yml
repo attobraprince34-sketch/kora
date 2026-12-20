@@ -59,4 +59,5 @@ nav:
       - adr/0008-dashboard.md
       - adr/0009-command-palette-and-csv-export.md
       - adr/0010-accessible-colours-i18n-and-e2e.md
+      - adr/0011-single-design-derived-colours.md
   - Changelog: changelog.md

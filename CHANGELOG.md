@@ -6,6 +6,31 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- New design (ADR 0011): an icon rail sidebar that expands to labels, a greeting
+  and period selector, KPI cards with a filled trend, the period's activity as
+  stacked columns, distributions as solid rings, a ranked top list and a compact
+  activity table. Flat colours only, no gradients. Outfit replaces Inter.
+- Every colour now derives from `KORA["accent"]` (`kora.design`), with WCAG AA
+  contrast for any accent in both themes. The default accent is a neutral
+  graphite, `#18181b` (light grey in the dark theme), that suits any brand. It was
+  indigo `#4f46e5`.
+- Login page: two flat bands, a centred card and a mascot that follows the
+  username and covers its eyes while the password is typed. The page also has a
+  show / hide password button and a Caps Lock warning.
+- The asset budget is now checked per page (CSS, JS, icons and font < 200 KB). The
+  dashboard script is a separate file, loaded only on the index.
+
+### Added
+
+- Model icons in the sidebar, from a bundled Lucide sprite: guessed from model
+  names, or chosen with `ModelAdmin.kora_icon`.
+
+### Removed
+
+- uPlot: the figures are drawn without a chart library.
+
 ## [0.1.0] - 2026-12-18
 
 First release.

@@ -28,9 +28,9 @@ Coverage must stay at or above 90 %; warnings are errors.
 
 ## Front end
 
-Sources in `frontend/src` (vanilla JavaScript, Tailwind CSS v4, uPlot), bundled by
+Sources in `frontend/src` (vanilla JavaScript, Tailwind CSS v4), bundled by
 esbuild into `src/kora/static/kora/` with `npm run build --prefix frontend`. The
-build is committed and must stay under 200 KB (JS + CSS). No inline script or
+build is committed and every page must stay under 200 KB (CSS, JS, icons, font). No inline script or
 style: data goes through `json_script` or `<meta>` tags.
 
 ## Translations

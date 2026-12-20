@@ -30,8 +30,8 @@ the line and you are back to the stock admin.
 
 | | |
 |---|---|
-| **Theme** | Clean light and dark themes on Django's own toggle, collapsible sidebar with a filter, mobile layout, your accent colour and logo. WCAG 2.2 AA contrast for any accent. |
-| **Dashboard** | KPI cards with trends and sparklines, an activity curve, donuts, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. |
+| **Theme** | One calm design in light and dark on Django's own toggle: icon rail sidebar, a login page with a mascot, your logo and an accent colour every other colour derives from. WCAG 2.2 AA contrast for any accent. |
+| **Dashboard** | KPI cards with trends, the period's activity, distribution rings, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. |
 | **Command palette** | `Ctrl+K` / `⌘K`: jump to any page, search objects across every admin that declares `search_fields`. |
 | **CSV export** | A streaming "Export as CSV" action on every change list, with its columns and protection against formula injection. |
 | **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. |
@@ -95,4 +95,4 @@ choose a heavier toolkit if you want to redesign the admin itself.
 
 ## License
 
-MIT. Bundles the Inter font (SIL Open Font License) and uPlot (MIT).
+MIT. Bundles the Outfit font (SIL Open Font License) and Lucide icons (ISC).
