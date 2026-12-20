@@ -6,7 +6,7 @@ from collections.abc import Iterator
 import pytest
 from django.contrib.auth.models import User
 from django.http import HttpRequest
-from django.test import Client, override_settings
+from django.test import Client
 
 from kora.dashboard import DistributionWidget, KpiWidget, ListWidget, Period, Row, custom, register
 from tests.conftest import grant
@@ -78,7 +78,6 @@ def test_superusers_see_every_widget_in_place(client: Client, superuser: User) -
         f'data-kora-widget="{WIDGET.format("custom.customers")}" '
         'data-kora-widget-id="custom.customers" data-kora-ranged="false"'
     ) in html
-    assert f'data-kora-layout-key="kora.layout.admin.{superuser.pk}"' in html
 
 
 def test_widgets_follow_model_permissions(client: Client, staff_user: User) -> None:
@@ -132,11 +131,3 @@ def test_a_failing_widget_is_a_json_error(
 def test_unregistered_widgets_are_not_found(client: Client, superuser: User) -> None:
     client.force_login(superuser)
     assert client.get(WIDGET.format("custom.nothing")).status_code == 404
-
-
-@override_settings(KORA={"customize_dashboard": False})
-def test_the_setting_turns_customisation_off(client: Client, superuser: User) -> None:
-    client.force_login(superuser)
-    html = client.get("/admin/").content.decode()
-    assert "data-kora-layout-key" not in html
-    assert "custom.customers" in ids(html)

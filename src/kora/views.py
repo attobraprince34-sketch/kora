@@ -13,7 +13,8 @@ from django.utils.translation import gettext
 
 from kora.conf import get_settings
 from kora.dashboard import DEFAULT_RANGE, RANGES, widget_payload
-from kora.doctor import Severity, diagnose
+from kora.doctor import diagnose
+from kora.doctor.page import build_page
 from kora.objects import find_object, peek, related_groups
 from kora.search import MAX_TERM_LENGTH as MAX_SEARCH_LENGTH
 from kora.search import (
@@ -180,14 +181,9 @@ def doctor(request: HttpRequest, *, site: AdminSite) -> TemplateResponse:
     if request.GET:
         message = "Kora Doctor takes no parameters."
         raise BadRequest(message)
-    report = diagnose(site, settings, request)
-    counts = [(severity, report.count(severity)) for severity in reversed(Severity)]
     context = {
         **site.each_context(request),
         "title": gettext("Kora Doctor"),
-        "report": report,
-        "counts": counts,
-        "ailing": [admin for admin in report.admins if admin.findings],
-        "healthy": [admin for admin in report.admins if not admin.findings],
+        "page": build_page(diagnose(site, settings, request)),
     }
     return TemplateResponse(request, "kora/doctor.html", context)

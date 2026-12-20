@@ -1,120 +1,152 @@
 /*
- * Kora Doctor page: a score card, then one card per admin with problems. Status
- * colours (success, warning, danger) always come with their written level, never alone.
+ * Kora Doctor page: a bento of rounded cards (admins to fix with a dark advice
+ * banner, health, scores by admin as hatched columns, findings by severity), then
+ * the details of each admin. Status colours always come with their written level
+ * or score, never alone. Lengths come from the kora-fill-* classes (no inline style).
  */
 body.kora .kora-doctor {
+  --kd-good: #15803d;
+  --kd-good-fg: #ffffff;
+  --kd-fair: #c2410c;
+  --kd-fair-fg: #ffffff;
+  --kd-poor: var(--kora-text);
+  --kd-poor-fg: var(--kora-surface);
+  --kd-radius: 26px;
+  --kd-hatch: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--kora-border) 85%, transparent) 0 5px,
+    transparent 5px 11px
+  );
   display: grid;
   gap: var(--kora-gap);
-  max-width: 980px;
+  max-width: 1240px;
 }
 
-body.kora .kora-doctor-summary,
-body.kora .kora-doctor-admin,
-body.kora .kora-doctor-healthy {
-  padding: var(--kora-pad-y) var(--kora-pad-x);
+html[data-theme="dark"] body.kora .kora-doctor {
+  --kd-good: #4ade80;
+  --kd-good-fg: #0c0c10;
+  --kd-fair: #fb923c;
+  --kd-fair-fg: #0c0c10;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) body.kora .kora-doctor {
+    --kd-good: #4ade80;
+    --kd-good-fg: #0c0c10;
+    --kd-fair: #fb923c;
+    --kd-fair-fg: #0c0c10;
+  }
+}
+
+body.kora .kora-fill-0 { --kora-fill: 0%; }
+body.kora .kora-fill-5 { --kora-fill: 5%; }
+body.kora .kora-fill-10 { --kora-fill: 10%; }
+body.kora .kora-fill-15 { --kora-fill: 15%; }
+body.kora .kora-fill-20 { --kora-fill: 20%; }
+body.kora .kora-fill-25 { --kora-fill: 25%; }
+body.kora .kora-fill-30 { --kora-fill: 30%; }
+body.kora .kora-fill-35 { --kora-fill: 35%; }
+body.kora .kora-fill-40 { --kora-fill: 40%; }
+body.kora .kora-fill-45 { --kora-fill: 45%; }
+body.kora .kora-fill-50 { --kora-fill: 50%; }
+body.kora .kora-fill-55 { --kora-fill: 55%; }
+body.kora .kora-fill-60 { --kora-fill: 60%; }
+body.kora .kora-fill-65 { --kora-fill: 65%; }
+body.kora .kora-fill-70 { --kora-fill: 70%; }
+body.kora .kora-fill-75 { --kora-fill: 75%; }
+body.kora .kora-fill-80 { --kora-fill: 80%; }
+body.kora .kora-fill-85 { --kora-fill: 85%; }
+body.kora .kora-fill-90 { --kora-fill: 90%; }
+body.kora .kora-fill-95 { --kora-fill: 95%; }
+body.kora .kora-fill-100 { --kora-fill: 100%; }
+
+body.kora .kora-doctor--good {
+  --kd-fill: var(--kd-good);
+  --kd-fill-fg: var(--kd-good-fg);
+}
+
+body.kora .kora-doctor--fair {
+  --kd-fill: var(--kd-fair);
+  --kd-fill-fg: var(--kd-fair-fg);
+}
+
+body.kora .kora-doctor--poor {
+  --kd-fill: var(--kd-poor);
+  --kd-fill-fg: var(--kd-poor-fg);
+}
+
+/* --- Title -------------------------------------------------------------------------- */
+body.kora .kora-doctor-hero {
+  margin: var(--kora-space-2) 0 var(--kora-space-5);
+}
+
+body.kora #content .kora-doctor-hero h1 {
+  margin: 0;
+  color: var(--kora-text);
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+body.kora .kora-doctor-hero p {
+  margin: var(--kora-space-2) 0 0;
+  color: var(--kora-muted);
+  font-size: 0.9375rem;
+}
+
+/* --- Bento -------------------------------------------------------------------------- */
+body.kora .kora-doctor-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--kora-gap);
+}
+
+body.kora .kora-doctor-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kora-space-4);
+  grid-column: span 12;
+  min-width: 0;
+  padding: var(--kora-pad-x);
   border: 1px solid var(--kora-card-border);
-  border-radius: var(--kora-radius);
+  border-radius: var(--kd-radius);
   background: var(--kora-card-bg);
   box-shadow: var(--kora-card-shadow);
 }
 
-body.kora .kora-doctor-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--kora-space-5);
+@media (min-width: 1100px) {
+  body.kora .kora-doctor-card--fix,
+  body.kora .kora-doctor-card--scores {
+    grid-column: span 7;
+  }
+
+  body.kora .kora-doctor-card--health,
+  body.kora .kora-doctor-card--severity {
+    grid-column: span 5;
+  }
 }
 
-body.kora .kora-doctor-score {
-  display: grid;
-  place-content: center;
-  width: 112px;
-  aspect-ratio: 1;
-  margin: 0;
-  border: 10px solid var(--kora-accent);
+body.kora .kora-doctor-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-3);
+}
+
+body.kora .kora-doctor-card__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--kora-border);
   border-radius: 50%;
   color: var(--kora-text);
-  text-align: center;
-  line-height: 1;
 }
 
-body.kora .kora-doctor-score--good {
-  border-color: var(--kora-success);
-}
-
-body.kora .kora-doctor-score--fair {
-  border-color: var(--kora-warning);
-}
-
-body.kora .kora-doctor-score--poor {
-  border-color: var(--kora-danger);
-}
-
-body.kora .kora-doctor-score strong {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-body.kora .kora-doctor-score span {
-  color: var(--kora-muted);
-  font-size: 0.75rem;
-}
-
-body.kora .kora-doctor-summary__status {
-  margin: 0 0 var(--kora-space-2);
-  padding: 0;
-  color: var(--kora-text);
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-body.kora .kora-doctor-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--kora-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-body.kora .kora-doctor-counts li {
-  list-style: none;
-}
-
-body.kora .kora-doctor-badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--kora-surface-2);
-  color: var(--kora-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-body.kora .kora-doctor-badge--critical {
-  background: var(--kora-danger-soft);
-  color: var(--kora-danger);
-}
-
-body.kora .kora-doctor-badge--warning {
-  background: color-mix(in oklab, var(--kora-warning) 16%, transparent);
-  color: var(--kora-warning);
-}
-
-body.kora .kora-doctor-note {
-  margin: var(--kora-space-2) 0 0;
-  color: var(--kora-muted);
-  font-size: 0.8125rem;
-}
-
-body.kora .kora-doctor-admin__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--kora-space-2) var(--kora-space-3);
-  margin-bottom: var(--kora-space-3);
+body.kora .kora-doctor-card__icon .kora-icon {
+  width: 18px;
+  height: 18px;
 }
 
 body.kora #content .kora-doctor h2 {
@@ -122,10 +154,474 @@ body.kora #content .kora-doctor h2 {
   padding: 0;
   background: none;
   color: var(--kora-text);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   text-transform: none;
+}
+
+body.kora .kora-doctor-chip {
+  margin-inline-start: auto;
+  padding: 5px 12px;
+  border: 1px solid var(--kora-border);
+  border-radius: 999px;
+  color: var(--kora-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.kora .kora-doctor-chip--good,
+body.kora .kora-doctor-chip--fair,
+body.kora .kora-doctor-chip--poor {
+  border-color: transparent;
+}
+
+body.kora .kora-doctor-chip--good {
+  background: var(--kd-good);
+  color: var(--kd-good-fg);
+}
+
+body.kora .kora-doctor-chip--fair {
+  background: var(--kd-fair);
+  color: var(--kd-fair-fg);
+}
+
+body.kora .kora-doctor-chip--poor {
+  background: var(--kd-poor);
+  color: var(--kd-poor-fg);
+}
+
+/* --- To fix: tiles and the dark banner ------------------------------------------------ */
+body.kora .kora-doctor-tiles {
+  display: grid;
+  flex: none;
+  grid-auto-columns: minmax(230px, 1fr);
+  grid-auto-flow: column;
+  gap: var(--kora-space-3);
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+body.kora .kora-doctor-tiles li {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scroll-snap-align: start;
+}
+
+body.kora #content a.kora-doctor-tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--kora-space-2) var(--kora-space-3);
+  padding: var(--kora-space-4);
+  border-radius: calc(var(--kd-radius) - 6px);
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+  text-decoration: none;
+  transition: background var(--kora-transition), transform var(--kora-transition);
+}
+
+body.kora #content a.kora-doctor-tile:hover {
+  background: color-mix(in oklab, var(--kora-surface-2) 80%, var(--kora-border));
+}
+
+body.kora .kora-doctor-tile__name {
+  grid-column: 1 / -1;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.kora .kora-doctor-tile__label {
+  grid-column: 1 / -1;
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-doctor-tile__counts {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 6px;
+  margin: var(--kora-space-2) 0;
+}
+
+body.kora .kora-doctor-meter {
+  align-self: center;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--kd-hatch), var(--kora-surface);
+}
+
+body.kora .kora-doctor-meter__bar {
+  display: block;
+  inline-size: var(--kora-fill, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kd-fill);
+}
+
+body.kora .kora-doctor-tile__score {
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora .kora-doctor-empty {
+  margin: 0;
+  color: var(--kora-muted);
+}
+
+body.kora .kora-doctor-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-3);
+  margin: auto 0 0;
+  padding: 10px 10px 10px 12px;
+  border-radius: 999px;
+  background: var(--kd-poor);
+  color: var(--kd-poor-fg);
+  font-weight: 500;
+}
+
+body.kora .kora-doctor-banner[hidden] {
+  display: none;
+}
+
+body.kora .kora-doctor-banner__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--kd-good);
+  color: var(--kd-good-fg);
+}
+
+body.kora .kora-doctor-banner__icon .kora-icon {
+  width: 16px;
+  height: 16px;
+}
+
+body.kora .kora-doctor-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+body.kora .kora-doctor-banner__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--kd-poor-fg) 14%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+body.kora .kora-doctor-banner__close[hidden] {
+  display: none;
+}
+
+body.kora .kora-doctor-banner__close .kora-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Health ------------------------------------------------------------------------- */
+body.kora .kora-doctor-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  color: var(--kora-text);
+  line-height: 1;
+}
+
+body.kora .kora-doctor-score strong {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora .kora-doctor-score span {
+  color: var(--kora-muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+body.kora .kora-doctor-dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-dot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--kd-fill);
+  color: var(--kd-fill-fg);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+body.kora .kora-doctor-dot--healthy {
+  background: var(--kd-hatch), var(--kora-surface-2);
+  color: var(--kora-text);
+}
+
+body.kora .kora-doctor-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kora-space-2) var(--kora-space-4);
+  margin: auto 0 0;
+  padding: 0;
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+body.kora .kora-doctor-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--kd-fill);
+}
+
+/* --- Scores by admin: hatched columns --------------------------------------------------- */
+body.kora .kora-doctor-columns {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--kora-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-column {
+  display: grid;
+  grid-template-rows: 200px auto;
+  gap: var(--kora-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-column__track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 999px;
+  background: var(--kd-hatch), var(--kora-surface-2);
+}
+
+body.kora .kora-doctor-column__fill {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: max(var(--kora-fill, 0%), 34px);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--kd-fill) 22%, transparent);
+}
+
+body.kora .kora-doctor-column--worst .kora-doctor-column__fill {
+  background: var(--kd-fill);
+}
+
+body.kora .kora-doctor-column__value {
+  position: absolute;
+  inset-block-start: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--kd-fill);
+  color: var(--kd-fill-fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora .kora-doctor-column--worst .kora-doctor-column__value {
+  background: var(--kora-card-bg);
+  color: var(--kora-text);
+}
+
+body.kora .kora-doctor-column--worst .kora-doctor-column__fill::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -14px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--kora-card-bg);
+  border-radius: 50%;
+  background: var(--kd-fair);
+}
+
+body.kora .kora-doctor-column__name {
+  overflow: hidden;
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Findings by severity: lanes ------------------------------------------------------- */
+body.kora .kora-doctor-lanes {
+  display: grid;
+  gap: var(--kora-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-lane {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--kora-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.kora .kora-doctor-lane__label {
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+body.kora .kora-doctor-lane__track {
+  display: flex;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--kd-hatch), var(--kora-surface-2);
+}
+
+body.kora .kora-doctor-lane__bar {
+  display: flex;
+  align-items: center;
+  inline-size: var(--kora-fill, 0%);
+  min-inline-size: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora .kora-doctor-lane__bar--critical {
+  background: var(--kd-poor);
+  color: var(--kd-poor-fg);
+}
+
+body.kora .kora-doctor-lane__bar--warning {
+  background: var(--kd-fair);
+  color: var(--kd-fair-fg);
+}
+
+body.kora .kora-doctor-lane__bar--info {
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
+}
+
+body.kora .kora-doctor-lane__none {
+  align-self: center;
+  padding: 0 16px;
+  color: var(--kora-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* --- Badges ---------------------------------------------------------------------------- */
+body.kora .kora-doctor-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--kora-surface);
+  color: var(--kora-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.kora .kora-doctor-badge--critical {
+  background: var(--kd-poor);
+  color: var(--kd-poor-fg);
+}
+
+body.kora .kora-doctor-badge--warning {
+  background: var(--kd-fair);
+  color: var(--kd-fair-fg);
+}
+
+body.kora .kora-doctor-badge--info {
+  background: var(--kora-accent-soft);
+  color: var(--kora-accent-text);
+}
+
+body.kora .kora-doctor-note {
+  margin: 0;
+  color: var(--kora-muted);
+  font-size: 0.8125rem;
+}
+
+/* --- Details ---------------------------------------------------------------------------- */
+body.kora #content .kora-doctor h2.kora-doctor-section-title {
+  margin: var(--kora-space-4) 0 0;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+body.kora .kora-doctor-admin,
+body.kora .kora-doctor-healthy {
+  padding: var(--kora-pad-x);
+  border: 1px solid var(--kora-card-border);
+  border-radius: var(--kd-radius);
+  background: var(--kora-card-bg);
+  box-shadow: var(--kora-card-shadow);
+  scroll-margin-top: 80px;
+}
+
+body.kora .kora-doctor-admin__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kora-space-2) var(--kora-space-3);
+  margin-bottom: var(--kora-space-4);
 }
 
 body.kora .kora-doctor-admin__label {
@@ -133,24 +629,18 @@ body.kora .kora-doctor-admin__label {
   font-size: 0.8125rem;
 }
 
-body.kora .kora-doctor-admin__score {
-  margin-inline-start: auto;
-  color: var(--kora-text);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
 body.kora .kora-doctor-findings {
   display: grid;
-  gap: var(--kora-space-4);
+  gap: var(--kora-space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 body.kora .kora-doctor-finding {
-  padding-top: var(--kora-space-4);
-  border-top: 1px solid var(--kora-border);
+  padding: var(--kora-space-4);
+  border-radius: calc(var(--kd-radius) - 6px);
+  background: var(--kora-surface-2);
   list-style: none;
 }
 
@@ -171,7 +661,7 @@ body.kora .kora-doctor-finding__title code {
 }
 
 body.kora .kora-doctor-finding__detail {
-  margin: var(--kora-space-1) 0 0;
+  margin: var(--kora-space-2) 0 0;
   padding: 0;
   color: var(--kora-muted);
 }
@@ -184,10 +674,10 @@ body.kora .kora-doctor-fix {
 body.kora .kora-doctor-fix pre {
   margin: 0;
   padding: var(--kora-space-3) var(--kora-space-4);
-  padding-inline-end: 84px;
+  padding-inline-end: 96px;
   overflow-x: auto;
-  border-radius: var(--kora-radius-sm);
-  background: var(--kora-surface-2);
+  border-radius: calc(var(--kd-radius) - 10px);
+  background: var(--kora-card-bg);
   color: var(--kora-text);
   font-size: 0.8125rem;
   line-height: 1.55;
@@ -195,14 +685,14 @@ body.kora .kora-doctor-fix pre {
 
 body.kora .kora-doctor-copy {
   position: absolute;
-  inset: 8px 8px auto auto;
-  min-height: 30px;
+  inset: 10px 10px auto auto;
+  min-height: 32px;
   margin: 0;
-  padding: 0 12px;
-  border: 1px solid var(--kora-border);
-  border-radius: 8px;
-  background: var(--kora-surface);
-  color: var(--kora-text);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kd-poor);
+  color: var(--kd-poor-fg);
   font: inherit;
   font-size: 0.75rem;
   font-weight: 600;
@@ -210,7 +700,7 @@ body.kora .kora-doctor-copy {
 }
 
 body.kora .kora-doctor-copy:hover {
-  border-color: var(--kora-border-strong);
+  background: color-mix(in oklab, var(--kd-poor) 85%, var(--kd-poor-fg));
 }
 
 body.kora .kora-doctor-copy[hidden] {
@@ -227,12 +717,24 @@ body.kora .kora-doctor-healthy ul {
 }
 
 body.kora .kora-doctor-healthy li {
-  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 8px;
   border-radius: 999px;
   background: var(--kora-surface-2);
   color: var(--kora-text);
   font-size: 0.8125rem;
   list-style: none;
+}
+
+body.kora .kora-doctor-healthy li .kora-icon {
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--kd-good);
+  color: var(--kd-good-fg);
 }
 
 body.kora .kora-doctor-healthy li span {

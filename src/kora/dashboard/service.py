@@ -143,22 +143,6 @@ class DashboardView:
             "addition": gettext("Added"),
             "change": gettext("Changed"),
             "deletion": gettext("Deleted"),
-            "customize": gettext("Customize"),
-            "done": gettext("Done"),
-            "reset": gettext("Reset"),
-            "help": gettext(
-                "Drag the widgets to reorder them, or use the arrow keys on their handle."
-            ),
-            "hiddenTitle": gettext("Hidden widgets"),
-            "noneHidden": gettext("No hidden widget."),
-            "move": gettext("Move %(title)s"),
-            "hide": gettext("Hide %(title)s"),
-            "show": gettext("Show %(title)s"),
-            "moved": gettext("%(title)s moved to position %(position)s of %(total)s."),
-            "hidden": gettext("%(title)s hidden."),
-            "shown": gettext("%(title)s shown."),
-            "restored": gettext("Default layout restored."),
-            "unsaved": gettext("The layout could not be saved in this browser."),
         }
 
 

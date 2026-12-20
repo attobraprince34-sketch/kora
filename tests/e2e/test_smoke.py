@@ -289,40 +289,6 @@ def test_palette_commands_and_recent_objects(admin_page: Page) -> None:
     expect(root).not_to_have_attribute("data-theme", before or "auto")
 
 
-def test_customize_the_dashboard(admin_page: Page) -> None:
-    def order() -> list[str]:
-        ids = admin_page.eval_on_selector_all(
-            ".kora-dashboard-grid [data-kora-widget-id]:not([hidden])",
-            "nodes => nodes.map(node => node.dataset.koraWidgetId)",
-        )
-        return [str(widget_id) for widget_id in ids]
-
-    toggle = admin_page.get_by_role("button", name="Customize")
-    toggle.click()
-    expect(toggle).to_have_attribute("aria-pressed", "true")
-    start = order()
-    first, second = start[0], start[1]
-    admin_page.locator(f"[data-kora-widget-id='{first}'] .kora-widget-handle").focus()
-    admin_page.keyboard.press("ArrowRight")
-    assert order()[:2] == [second, first]
-    expect(admin_page.get_by_role("status")).to_contain_text("moved to position 2")
-
-    activity = admin_page.locator("[data-kora-widget-id='activity']")
-    activity.get_by_role("button", name="Hide Recent activity").click()
-    expect(activity).to_be_hidden()
-    admin_page.get_by_role("button", name="Done").click()
-
-    admin_page.reload()
-    expect(activity).to_be_hidden()
-    assert order()[:2] == [second, first]
-
-    admin_page.get_by_role("button", name="Customize").click()
-    admin_page.get_by_role("button", name="Show Recent activity").click()
-    expect(activity).to_have_attribute("aria-busy", "false")  # loaded when shown
-    admin_page.get_by_role("button", name="Reset").click()
-    assert order() == start
-
-
 def test_excel_export(admin_page: Page) -> None:
     admin_page.goto(admin_page.url + "testapp/customer/?q=ada")
     admin_page.locator("#action-toggle").check()

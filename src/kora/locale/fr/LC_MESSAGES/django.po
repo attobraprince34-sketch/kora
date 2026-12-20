@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 11:19+0000\n"
+"POT-Creation-Date: 2026-12-20 12:11+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -117,71 +117,6 @@ msgstr "Modification"
 msgid "Deleted"
 msgstr "Suppression"
 
-#: dashboard/service.py
-msgid "Customize"
-msgstr "Personnaliser"
-
-#: dashboard/service.py
-msgid "Done"
-msgstr "Terminé"
-
-#: dashboard/service.py
-msgid "Reset"
-msgstr "Réinitialiser"
-
-#: dashboard/service.py
-msgid ""
-"Drag the widgets to reorder them, or use the arrow keys on their handle."
-msgstr ""
-"Faites glisser les widgets pour les réordonner, ou utilisez les flèches sur "
-"leur poignée."
-
-#: dashboard/service.py
-msgid "Hidden widgets"
-msgstr "Widgets masqués"
-
-#: dashboard/service.py
-msgid "No hidden widget."
-msgstr "Aucun widget masqué."
-
-#: dashboard/service.py
-#, python-format
-msgid "Move %(title)s"
-msgstr "Déplacer %(title)s"
-
-#: dashboard/service.py
-#, python-format
-msgid "Hide %(title)s"
-msgstr "Masquer %(title)s"
-
-#: dashboard/service.py
-#, python-format
-msgid "Show %(title)s"
-msgstr "Afficher %(title)s"
-
-#: dashboard/service.py
-#, python-format
-msgid "%(title)s moved to position %(position)s of %(total)s."
-msgstr "%(title)s déplacé en position %(position)s sur %(total)s."
-
-#: dashboard/service.py
-#, python-format
-msgid "%(title)s hidden."
-msgstr "%(title)s masqué."
-
-#: dashboard/service.py
-#, python-format
-msgid "%(title)s shown."
-msgstr "%(title)s affiché."
-
-#: dashboard/service.py
-msgid "Default layout restored."
-msgstr "Disposition par défaut rétablie."
-
-#: dashboard/service.py
-msgid "The layout could not be saved in this browser."
-msgstr "La disposition n’a pas pu être enregistrée dans ce navigateur."
-
 #: doctor/findings.py
 msgid "Info"
 msgstr "Info"
@@ -194,17 +129,37 @@ msgstr "Avertissement"
 msgid "Critical"
 msgstr "Critique"
 
-#: doctor/findings.py
+#: doctor/findings.py templates/kora/doctor.html
 msgid "Healthy"
 msgstr "En bonne santé"
 
-#: doctor/findings.py
+#: doctor/findings.py templates/kora/doctor.html
 msgid "Needs attention"
 msgstr "À surveiller"
 
-#: doctor/findings.py
+#: doctor/findings.py templates/kora/doctor.html
 msgid "At risk"
 msgstr "À risque"
+
+#: doctor/page.py
+#, python-format
+msgid "%(count)s critical problem: fix it first."
+msgid_plural "%(count)s critical problems: fix them first."
+msgstr[0] "%(count)s problème critique : corrigez-le d’abord."
+msgstr[1] "%(count)s problèmes critiques : corrigez-les d’abord."
+msgstr[2] "%(count)s problèmes critiques : corrigez-les d’abord."
+
+#: doctor/page.py
+#, python-format
+msgid "No critical problem, %(count)s warning left."
+msgid_plural "No critical problem, %(count)s warnings left."
+msgstr[0] "Aucun problème critique, %(count)s avertissement restant."
+msgstr[1] "Aucun problème critique, %(count)s avertissements restants."
+msgstr[2] "Aucun problème critique, %(count)s avertissements restants."
+
+#: doctor/page.py
+msgid "Nothing serious: your admin is in good shape."
+msgstr "Rien de grave : votre admin est en bonne forme."
 
 #: doctor/rules.py
 #, python-format
@@ -321,7 +276,7 @@ msgstr ""
 msgid "No problem found."
 msgstr "Aucun problème trouvé."
 
-#: templates/admin/base.html ui.py
+#: templates/admin/base.html templates/kora/doctor.html ui.py
 msgid "Close"
 msgstr "Fermer"
 
@@ -344,6 +299,10 @@ msgstr "Documentation"
 #: templates/admin/base.html
 msgid "Change password"
 msgstr "Modifier le mot de passe"
+
+#: templates/admin/base.html
+msgid "Language"
+msgstr "Langue"
 
 #: templates/admin/base.html ui.py
 msgid "Log out"
@@ -419,12 +378,32 @@ msgid "Home"
 msgstr "Accueil"
 
 #: templates/kora/doctor.html
-msgid "Copied"
-msgstr "Copié"
+#, python-format
+msgid "%(admins)s admin checked"
+msgid_plural "%(admins)s admins checked"
+msgstr[0] "%(admins)s admin vérifié"
+msgstr[1] "%(admins)s admins vérifiés"
+msgstr[2] "%(admins)s admins vérifiés"
 
 #: templates/kora/doctor.html
 msgid "Row checks were skipped."
 msgstr "Les vérifications sur les lignes ont été ignorées."
+
+#: templates/kora/doctor.html
+msgid "Copied"
+msgstr "Copié"
+
+#: templates/kora/doctor.html
+msgid "To fix"
+msgstr "À corriger"
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(admins)s admin"
+msgid_plural "%(admins)s admins"
+msgstr[0] "%(admins)s admin"
+msgstr[1] "%(admins)s admins"
+msgstr[2] "%(admins)s admins"
 
 #: templates/kora/doctor.html
 #, python-format
@@ -435,12 +414,40 @@ msgstr[1] "%(text)s lignes"
 msgstr[2] "%(text)s lignes"
 
 #: templates/kora/doctor.html
-msgid "Copy"
-msgstr "Copier"
-
-#: templates/kora/doctor.html
 msgid "No problem found"
 msgstr "Aucun problème trouvé"
+
+#: templates/kora/doctor.html
+msgid "Health"
+msgstr "Santé"
+
+#: templates/kora/doctor.html
+msgid "Score of each admin"
+msgstr "Score de chaque admin"
+
+#: templates/kora/doctor.html
+msgid "Scores by admin"
+msgstr "Scores par admin"
+
+#: templates/kora/doctor.html
+msgid "Findings by severity"
+msgstr "Constats par gravité"
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(total)s finding"
+msgid_plural "%(total)s findings"
+msgstr[0] "%(total)s constat"
+msgstr[1] "%(total)s constats"
+msgstr[2] "%(total)s constats"
+
+#: templates/kora/doctor.html
+msgid "Details"
+msgstr "Détails"
+
+#: templates/kora/doctor.html
+msgid "Copy"
+msgstr "Copier"
 
 #: templates/kora/doctor.html
 msgid "No model is registered in this admin."

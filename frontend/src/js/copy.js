@@ -27,3 +27,15 @@ export function initCopy() {
     });
   }
 }
+
+/* Kora Doctor's advice banner: its close button only works (and shows) with JavaScript. */
+export function initDismiss() {
+  for (const button of document.querySelectorAll("[data-kora-dismiss]")) {
+    const target = button.closest("[data-kora-dismissible]");
+    if (!target) continue;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      target.hidden = true;
+    });
+  }
+}

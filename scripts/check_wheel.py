@@ -33,6 +33,7 @@ REQUIRED = {
     "kora/objects/peek.py",
     "kora/dashboard/custom.py",
     "kora/xlsx.py",
+    "kora/doctor/page.py",
     "kora/filters.py",
     "kora/management/commands/kora_doctor.py",
     "kora/locale/fr/LC_MESSAGES/django.mo",

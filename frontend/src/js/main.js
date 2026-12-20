@@ -1,5 +1,5 @@
 /* Entry point of kora.js (loaded with defer): initialise each module. */
-import { initCopy } from "./copy.js";
+import { initCopy, initDismiss } from "./copy.js";
 import { initLogin } from "./login.js";
 import { initMessages } from "./messages.js";
 import { initPalette } from "./palette.js";
@@ -11,7 +11,7 @@ import { initSidebar } from "./sidebar.js";
 import { initViews } from "./views.js";
 
 function start() {
-  for (const init of [initSidebar, initMessages, initPalette, initLogin, initCopy, initViews, initPeek, initRelated, initRecent, initShortcuts]) {
+  for (const init of [initSidebar, initMessages, initPalette, initLogin, initCopy, initDismiss, initViews, initPeek, initRelated, initRecent, initShortcuts]) {
     try {
       // A module may be async: its late errors are logged too.
       Promise.resolve(init()).catch((error) => console.error("[kora]", error));

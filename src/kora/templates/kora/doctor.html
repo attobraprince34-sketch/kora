@@ -1,8 +1,10 @@
 {% extends "admin/base_site.html" %}
 {% load i18n %}
 {% comment %}
-  Kora Doctor: one card per admin with problems, worst first; each problem has its
-  fix ready to copy. Superusers only (kora.views.doctor). No inline script or style.
+  Kora Doctor: a bento of cards (admins to fix, health, scores by admin, findings by
+  severity), then the details of each admin with problems, worst first, each fix ready
+  to copy. Superusers only (kora.views.doctor). Bar lengths come from kora-fill-*
+  classes (kora.doctor.page): no inline script or style.
 {% endcomment %}
 
 {% block bodyclass %}{{ block.super }} kora-doctor-page{% endblock %}
@@ -14,32 +16,118 @@
 </div>
 {% endblock %}
 
+{% block content_title %}
+<div class="kora-doctor-hero">
+  <h1>{{ title }}</h1>
+  <p>{% blocktranslate count admins=page.report.admins|length %}{{ admins }} admin checked{% plural %}{{ admins }} admins checked{% endblocktranslate %}{% if not page.report.probed %} · {% translate "Row checks were skipped." %}{% endif %}</p>
+</div>
+{% endblock %}
+
 {% block content %}
 <div id="content-main" class="kora-doctor" data-copied="{% translate 'Copied' %}">
-  <section class="kora-doctor-summary" aria-labelledby="kora-doctor-score">
-    <p class="kora-doctor-score kora-doctor-score--{% if report.score >= 90 %}good{% elif report.score >= 70 %}fair{% else %}poor{% endif %}">
-      <strong id="kora-doctor-score">{{ report.score }}</strong><span>/100</span>
-    </p>
-    <div class="kora-doctor-summary__text">
-      <p class="kora-doctor-summary__status">{{ report.status }}</p>
-      <ul class="kora-doctor-counts">
-        {% for severity, count in counts %}
-          <li class="kora-doctor-badge kora-doctor-badge--{{ severity.name|lower }}">{{ count }} {{ severity.label|lower }}</li>
+  <div class="kora-doctor-bento">
+    <section class="kora-doctor-card kora-doctor-card--fix" aria-labelledby="kora-doctor-fix-title">
+      <header class="kora-doctor-card__head">
+        <span class="kora-doctor-card__icon"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#list-checks"></use></svg></span>
+        <h2 id="kora-doctor-fix-title">{% translate "To fix" %}</h2>
+        <span class="kora-doctor-chip">{% blocktranslate count admins=page.ailing|length %}{{ admins }} admin{% plural %}{{ admins }} admins{% endblocktranslate %}</span>
+      </header>
+      {% if page.ailing %}
+      <ul class="kora-doctor-tiles">
+        {% for card in page.ailing %}
+        <li>
+          <a class="kora-doctor-tile" href="#{{ card.anchor }}">
+            <span class="kora-doctor-tile__name">{{ card.report.name }}</span>
+            <span class="kora-doctor-tile__label">{{ card.report.label }}{% if card.report.rows is not None %} · {% blocktranslate count rows=card.report.rows with text=card.report.rows_text %}{{ text }} row{% plural %}{{ text }} rows{% endblocktranslate %}{% endif %}</span>
+            <span class="kora-doctor-tile__counts">
+              {% for severity, count in card.counts %}<span class="kora-doctor-badge kora-doctor-badge--{{ severity.name|lower }}">{{ count }} {{ severity.label|lower }}</span>{% endfor %}
+            </span>
+            <span class="kora-doctor-meter" aria-hidden="true"><span class="kora-doctor-meter__bar kora-doctor--{{ card.level }} kora-fill-{{ card.fill }}"></span></span>
+            <span class="kora-doctor-tile__score">{{ card.report.score }}/100</span>
+          </a>
+        </li>
         {% endfor %}
       </ul>
-      {% if not report.probed %}<p class="kora-doctor-note">{% translate "Row checks were skipped." %}</p>{% endif %}
-    </div>
-  </section>
+      {% else %}
+      <p class="kora-doctor-empty">{% translate "No problem found" %}</p>
+      {% endif %}
+      <p class="kora-doctor-banner" data-kora-dismissible>
+        <span class="kora-doctor-banner__icon"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#{% if page.critical %}circle-alert{% else %}sparkles{% endif %}"></use></svg></span>
+        <span class="kora-doctor-banner__text">{{ page.advice }}</span>
+        <button type="button" class="kora-doctor-banner__close" data-kora-dismiss aria-label="{% translate 'Close' %}" hidden><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#x"></use></svg></button>
+      </p>
+    </section>
 
-  {% for admin_report in ailing %}
-  <section class="kora-doctor-admin" aria-labelledby="kora-doctor-{{ forloop.counter }}">
+    <section class="kora-doctor-card kora-doctor-card--health" aria-labelledby="kora-doctor-health-title">
+      <header class="kora-doctor-card__head">
+        <span class="kora-doctor-card__icon"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#shield-check"></use></svg></span>
+        <h2 id="kora-doctor-health-title">{% translate "Health" %}</h2>
+        <span class="kora-doctor-chip kora-doctor-chip--{{ page.level }}">{{ page.report.status }}</span>
+      </header>
+      <p class="kora-doctor-score kora-doctor-score--{{ page.level }}">
+        <strong>{{ page.report.score }}</strong><span>/100</span>
+      </p>
+      <ul class="kora-doctor-dots" aria-label="{% translate 'Score of each admin' %}">
+        {% for card in page.ailing %}<li class="kora-doctor-dot kora-doctor--{{ card.level }}" title="{{ card.report.name }}"><span class="kora-sr-only">{{ card.report.name }}: </span>{{ card.report.score }}</li>{% endfor %}
+        {% for card in page.healthy %}<li class="kora-doctor-dot kora-doctor-dot--healthy" title="{{ card.report.name }}"><span class="kora-sr-only">{{ card.report.name }}: </span>{{ card.report.score }}</li>{% endfor %}
+      </ul>
+      <ul class="kora-doctor-legend">
+        <li><span class="kora-doctor-key kora-doctor--good"></span>{% translate "Healthy" %}</li>
+        <li><span class="kora-doctor-key kora-doctor--fair"></span>{% translate "Needs attention" %}</li>
+        <li><span class="kora-doctor-key kora-doctor--poor"></span>{% translate "At risk" %}</li>
+      </ul>
+    </section>
+
+    <section class="kora-doctor-card kora-doctor-card--scores" aria-labelledby="kora-doctor-scores-title">
+      <header class="kora-doctor-card__head">
+        <span class="kora-doctor-card__icon"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#chart-line"></use></svg></span>
+        <h2 id="kora-doctor-scores-title">{% translate "Scores by admin" %}</h2>
+      </header>
+      <ol class="kora-doctor-columns">
+        {% for card in page.columns %}
+        <li class="kora-doctor-column{% if card.worst %} kora-doctor-column--worst{% endif %}">
+          <span class="kora-doctor-column__track">
+            <span class="kora-doctor-column__fill kora-doctor--{{ card.level }} kora-fill-{{ card.fill }}">
+              <span class="kora-doctor-column__value">{{ card.report.score }}</span>
+            </span>
+          </span>
+          <span class="kora-doctor-column__name" title="{{ card.report.label }}">{{ card.report.name }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="kora-doctor-card kora-doctor-card--severity" aria-labelledby="kora-doctor-severity-title">
+      <header class="kora-doctor-card__head">
+        <span class="kora-doctor-card__icon"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#activity"></use></svg></span>
+        <h2 id="kora-doctor-severity-title">{% translate "Findings by severity" %}</h2>
+        <span class="kora-doctor-chip">{% blocktranslate count total=page.total %}{{ total }} finding{% plural %}{{ total }} findings{% endblocktranslate %}</span>
+      </header>
+      <ul class="kora-doctor-lanes">
+        {% for bar in page.severities %}
+        <li class="kora-doctor-lane">
+          <span class="kora-doctor-lane__label">{{ bar.severity.label }}</span>
+          <span class="kora-doctor-lane__track">
+            {% if bar.count %}<span class="kora-doctor-lane__bar kora-doctor-lane__bar--{{ bar.severity.name|lower }} kora-fill-{{ bar.fill }}">{{ bar.count }}</span>{% else %}<span class="kora-doctor-lane__none">0</span>{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  {% if page.ailing %}
+  <h2 class="kora-doctor-section-title">{% translate "Details" %}</h2>
+  {% endif %}
+  {% for card in page.ailing %}
+  <section class="kora-doctor-admin" id="{{ card.anchor }}" aria-labelledby="{{ card.anchor }}-title">
     <header class="kora-doctor-admin__head">
-      <h2 id="kora-doctor-{{ forloop.counter }}">{{ admin_report.name }}</h2>
-      <span class="kora-doctor-admin__label">{{ admin_report.label }}{% if admin_report.rows is not None %} · {% blocktranslate count rows=admin_report.rows with text=admin_report.rows_text %}{{ text }} row{% plural %}{{ text }} rows{% endblocktranslate %}{% endif %}</span>
-      <span class="kora-doctor-admin__score">{{ admin_report.score }}/100</span>
+      <h2 id="{{ card.anchor }}-title">{{ card.report.name }}</h2>
+      <span class="kora-doctor-admin__label">{{ card.report.label }}{% if card.report.rows is not None %} · {% blocktranslate count rows=card.report.rows with text=card.report.rows_text %}{{ text }} row{% plural %}{{ text }} rows{% endblocktranslate %}{% endif %}</span>
+      <span class="kora-doctor-chip kora-doctor-chip--{{ card.level }}">{{ card.report.score }}/100</span>
     </header>
     <ol class="kora-doctor-findings">
-      {% for finding in admin_report.findings %}
+      {% for finding in card.report.findings %}
       <li class="kora-doctor-finding">
         <p class="kora-doctor-finding__title">
           <span class="kora-doctor-badge kora-doctor-badge--{{ finding.severity.name|lower }}">{{ finding.severity.label }}</span>
@@ -58,14 +146,14 @@
   </section>
   {% endfor %}
 
-  {% if healthy %}
+  {% if page.healthy %}
   <section class="kora-doctor-healthy" aria-labelledby="kora-doctor-healthy-title">
     <h2 id="kora-doctor-healthy-title">{% translate "No problem found" %}</h2>
     <ul>
-      {% for admin_report in healthy %}<li>{{ admin_report.name }} <span>{{ admin_report.label }}</span></li>{% endfor %}
+      {% for card in page.healthy %}<li><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#check"></use></svg>{{ card.report.name }} <span>{{ card.report.label }}</span></li>{% endfor %}
     </ul>
   </section>
-  {% elif not ailing %}
+  {% elif not page.ailing %}
   <p class="kora-doctor-note">{% translate "No model is registered in this admin." %}</p>
   {% endif %}
 </div>

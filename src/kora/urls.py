@@ -6,6 +6,7 @@ from functools import partial
 from typing import TYPE_CHECKING
 
 from django.urls import URLPattern, path
+from django.views.i18n import set_language
 
 from kora import views
 
@@ -40,6 +41,11 @@ def kora_urlpatterns(site: AdminSite) -> list[URLPattern]:
             "kora/peek/",
             site.admin_view(partial(views.quick_peek, site=site)),
             name="kora_peek",
+        ),
+        path(
+            "kora/language/",
+            site.admin_view(set_language),
+            name="kora_language",
         ),
         path(
             "kora/search/",

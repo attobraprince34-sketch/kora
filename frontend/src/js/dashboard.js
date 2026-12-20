@@ -6,7 +6,6 @@
  * the server (json_script), already translated.
  */
 import { area, columns, donut, element, highlightSegment, keyed, seriesClass } from "./charts.js";
-import { Customizer } from "./dashboard-layout.js";
 import { countUp } from "./effects.js";
 import {
   formatCompact,
@@ -224,7 +223,6 @@ async function load(widget, t, range) {
   const { node } = widget;
   const token = {};
   widget.token = token;
-  widget.range = range;
   node.setAttribute("aria-busy", "true");
   node.classList.toggle("kora-is-refreshing", Boolean(widget.payload));
   const url = new URL(node.dataset.koraWidget, window.location.href);
@@ -265,15 +263,6 @@ export function initDashboard() {
   const buttons = [...root.querySelectorAll("[data-kora-range]")];
   const allowed = buttons.map((button) => Number(button.dataset.koraRange));
   const widgets = [...root.querySelectorAll("[data-kora-widget]")].map((node) => ({ node }));
-  const byNode = new Map(widgets.map((widget) => [widget.node, widget]));
-  if (root.dataset.koraLayoutKey) {
-    const customizer = new Customizer(root, root.dataset.koraLayoutKey, t, (node) => {
-      const widget = byNode.get(node);
-      const stale = widget?.node.dataset.koraRanged === "true" && widget.range !== range;
-      if (widget && (widget.token === undefined || stale)) load(widget, t, range);
-    });
-    customizer.start();
-  }
   let range = storedRange(allowed, Number(root.dataset.koraDefaultRange));
   const select = (value) => {
     range = value;
@@ -292,10 +281,10 @@ export function initDashboard() {
         // Storage may be disabled (private mode): the choice simply is not kept.
       }
       for (const widget of widgets) {
-        if (widget.node.dataset.koraRanged === "true" && !widget.node.hidden) load(widget, t, range);
+        if (widget.node.dataset.koraRanged === "true") load(widget, t, range);
       }
     });
   }
   select(range);
-  for (const widget of widgets) if (!widget.node.hidden) load(widget, t, range);
+  for (const widget of widgets) load(widget, t, range);
 }

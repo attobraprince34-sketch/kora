@@ -6,9 +6,11 @@ import json
 import logging
 from typing import TYPE_CHECKING, Any
 
+from django.conf import global_settings
+from django.conf import settings as django_settings
 from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
-from django.utils.translation import gettext
+from django.utils.translation import get_language, get_language_info, gettext
 
 from kora import __version__
 from kora.dashboard import dashboard_view
@@ -205,6 +207,41 @@ def _kora_url(site: AdminSite, name: str) -> str:
         return ""
 
 
+def _locale_middleware() -> bool:
+    return any(path.endswith(".LocaleMiddleware") for path in django_settings.MIDDLEWARE)
+
+
+def _local_name(code: str, name: object) -> str:
+    """Name of a language in itself ("Français"), else the label of ``LANGUAGES``."""
+    try:
+        local = str(get_language_info(code)["name_local"])
+    except KeyError:
+        local = str(name)
+    return local[:1].upper() + local[1:]
+
+
+def languages_context(site: AdminSite) -> dict[str, object] | None:
+    """Choices of the user menu's language switcher, or ``None`` when it would do nothing.
+
+    The language follows the user only with ``LocaleMiddleware``; Django's default
+    ``LANGUAGES`` (every language) is not a list worth showing, so the project must set it.
+    """
+    languages = list(django_settings.LANGUAGES)
+    if not _locale_middleware() or languages == list(global_settings.LANGUAGES):
+        return None
+    url = _kora_url(site, "kora_language")
+    if len(languages) < 2 or not url:
+        return None
+    current = (get_language() or "").lower()
+    return {
+        "url": url,
+        "choices": [
+            {"code": code, "name": _local_name(code, name), "current": code.lower() == current}
+            for code, name in languages
+        ],
+    }
+
+
 def related_context(url: str) -> dict[str, object]:
     """Build the data of the related objects panel, for ``related.js``."""
     return {
@@ -252,10 +289,12 @@ def build_ui_context(
     }
     if settings.doctor and getattr(getattr(request, "user", None), "is_superuser", False):
         context["doctor_url"] = _kora_url(site, "kora_doctor")
+    if request is not None and settings.language_switcher:
+        languages = languages_context(site)
+        if languages:
+            context["languages"] = languages
     if request is not None and settings.dashboard:
         context["dashboard"] = LazyDashboard(request, site, settings)
-        if settings.customize_dashboard:
-            context["layout_key"] = storage_key(site, request, "layout")
     if available_apps:
         try:
             annotate_icons(site, available_apps)

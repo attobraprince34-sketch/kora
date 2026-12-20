@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 11:19+0000\n"
+"POT-Creation-Date: 2026-12-20 12:11+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: en\n"
@@ -116,69 +116,6 @@ msgstr ""
 msgid "Deleted"
 msgstr ""
 
-#: dashboard/service.py
-msgid "Customize"
-msgstr ""
-
-#: dashboard/service.py
-msgid "Done"
-msgstr ""
-
-#: dashboard/service.py
-msgid "Reset"
-msgstr ""
-
-#: dashboard/service.py
-msgid ""
-"Drag the widgets to reorder them, or use the arrow keys on their handle."
-msgstr ""
-
-#: dashboard/service.py
-msgid "Hidden widgets"
-msgstr ""
-
-#: dashboard/service.py
-msgid "No hidden widget."
-msgstr ""
-
-#: dashboard/service.py
-#, python-format
-msgid "Move %(title)s"
-msgstr ""
-
-#: dashboard/service.py
-#, python-format
-msgid "Hide %(title)s"
-msgstr ""
-
-#: dashboard/service.py
-#, python-format
-msgid "Show %(title)s"
-msgstr ""
-
-#: dashboard/service.py
-#, python-format
-msgid "%(title)s moved to position %(position)s of %(total)s."
-msgstr ""
-
-#: dashboard/service.py
-#, python-format
-msgid "%(title)s hidden."
-msgstr ""
-
-#: dashboard/service.py
-#, python-format
-msgid "%(title)s shown."
-msgstr ""
-
-#: dashboard/service.py
-msgid "Default layout restored."
-msgstr ""
-
-#: dashboard/service.py
-msgid "The layout could not be saved in this browser."
-msgstr ""
-
 #: doctor/findings.py
 msgid "Info"
 msgstr ""
@@ -191,16 +128,34 @@ msgstr ""
 msgid "Critical"
 msgstr ""
 
-#: doctor/findings.py
+#: doctor/findings.py templates/kora/doctor.html
 msgid "Healthy"
 msgstr ""
 
-#: doctor/findings.py
+#: doctor/findings.py templates/kora/doctor.html
 msgid "Needs attention"
 msgstr ""
 
-#: doctor/findings.py
+#: doctor/findings.py templates/kora/doctor.html
 msgid "At risk"
+msgstr ""
+
+#: doctor/page.py
+#, python-format
+msgid "%(count)s critical problem: fix it first."
+msgid_plural "%(count)s critical problems: fix them first."
+msgstr[0] ""
+msgstr[1] ""
+
+#: doctor/page.py
+#, python-format
+msgid "No critical problem, %(count)s warning left."
+msgid_plural "No critical problem, %(count)s warnings left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: doctor/page.py
+msgid "Nothing serious: your admin is in good shape."
 msgstr ""
 
 #: doctor/rules.py
@@ -301,7 +256,7 @@ msgstr ""
 msgid "No problem found."
 msgstr ""
 
-#: templates/admin/base.html ui.py
+#: templates/admin/base.html templates/kora/doctor.html ui.py
 msgid "Close"
 msgstr ""
 
@@ -323,6 +278,10 @@ msgstr ""
 
 #: templates/admin/base.html
 msgid "Change password"
+msgstr ""
+
+#: templates/admin/base.html
+msgid "Language"
 msgstr ""
 
 #: templates/admin/base.html ui.py
@@ -396,12 +355,30 @@ msgid "Home"
 msgstr ""
 
 #: templates/kora/doctor.html
-msgid "Copied"
-msgstr ""
+#, python-format
+msgid "%(admins)s admin checked"
+msgid_plural "%(admins)s admins checked"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/kora/doctor.html
 msgid "Row checks were skipped."
 msgstr ""
+
+#: templates/kora/doctor.html
+msgid "Copied"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "To fix"
+msgstr ""
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(admins)s admin"
+msgid_plural "%(admins)s admins"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/kora/doctor.html
 #, python-format
@@ -411,11 +388,38 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/kora/doctor.html
-msgid "Copy"
+msgid "No problem found"
 msgstr ""
 
 #: templates/kora/doctor.html
-msgid "No problem found"
+msgid "Health"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "Score of each admin"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "Scores by admin"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "Findings by severity"
+msgstr ""
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(total)s finding"
+msgid_plural "%(total)s findings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/kora/doctor.html
+msgid "Details"
+msgstr ""
+
+#: templates/kora/doctor.html
+msgid "Copy"
 msgstr ""
 
 #: templates/kora/doctor.html

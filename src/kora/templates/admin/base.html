@@ -50,6 +50,18 @@
           {% endif %}
           {% if kora.doctor_url %}<a href="{{ kora.doctor_url }}">{% translate 'Kora Doctor' %}</a>{% endif %}
           {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate 'Change password' %}</a>{% endif %}
+          {% if kora.languages %}
+            <form class="kora-language" method="post" action="{{ kora.languages.url }}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <p class="kora-language__label" id="kora-language-label"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#globe"></use></svg>{% translate 'Language' %}</p>
+              <div class="kora-language__choices" role="group" aria-labelledby="kora-language-label">
+                {% for language in kora.languages.choices %}
+                  <button type="submit" name="language" value="{{ language.code }}" lang="{{ language.code }}" aria-pressed="{% if language.current %}true{% else %}false{% endif %}">{{ language.name }}</button>
+                {% endfor %}
+              </div>
+            </form>
+          {% endif %}
           <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
             {% csrf_token %}
             <button type="submit"><svg class="kora-icon" aria-hidden="true" focusable="false"><use href="{{ kora.icons }}#log-out"></use></svg>{% translate 'Log out' %}</button>
