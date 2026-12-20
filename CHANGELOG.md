@@ -8,6 +8,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Spanish, Portuguese and German translations of every Kora string. The demo
+  offers the five languages in its user menu.
 - Kora Doctor (ADR 0012): `manage.py kora_doctor` and a page for superusers
   (user menu, `/admin/kora/doctor/`) audit every `ModelAdmin`. They report
   missing indexes on filters and ordering, substring searches on large tables,
@@ -47,6 +49,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Kora Doctor badges read "Critical 2" rather than "2 critical", which suits
+  every language. KPI values and ring totals shrink to fit long units such as
+  "137,1 Mio.".
 - New design (ADR 0011): an icon rail sidebar that expands to labels, a greeting
   and period selector, KPI cards with a filled trend, the period's activity as
   stacked columns, distributions as solid rings, a ranked top list and a compact

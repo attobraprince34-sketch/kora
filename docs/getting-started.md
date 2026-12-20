@@ -45,7 +45,8 @@ python manage.py runserver
 ```
 
 Open <http://127.0.0.1:8000/admin/>. `seed_demo` accepts `--orders`, `--customers`,
-`--products`, `--seed` and `--reset`. With a French browser the admin is in French.
+`--products`, `--seed` and `--reset`. The admin follows the browser's language (English, French, Spanish, Portuguese or
+German), and the user menu switches it.
 
 To see estimated counts on large lists, run the demo on PostgreSQL: start the
 repository's `docker compose up -d` and set `DEMO_DB=postgres`.

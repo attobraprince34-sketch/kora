@@ -40,7 +40,7 @@ No `urls.py` change, no base class, no setting, no migration.
   foreign keys (forms and inlines). See [Performance](performance.md).
 * **Safe**: Django's permissions and `get_queryset` everywhere, strict-CSP friendly,
   and the stock admin keeps working if Kora fails.
-* **English and French**, chosen from the user menu. See [Languages](configuration.md#languages).
+* **English, French, Spanish, Portuguese and German**, chosen from the user menu. See [Languages](configuration.md#languages).
 
 | Dark theme | Command palette |
 |---|---|

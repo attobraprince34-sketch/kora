@@ -35,9 +35,16 @@ style: data goes through `json_script` or `<meta>` tags.
 
 ## Translations
 
-Every user-visible string lives in Python or the templates. After adding one, run
-`nox -s i18n` (or `django-admin makemessages` in `src/kora`), translate it in
-`src/kora/locale/fr/LC_MESSAGES/django.po` and commit the `.po` and `.mo` files.
+Every user-visible string lives in Python or the templates, JavaScript included: its
+strings come from the server through `json_script`. After adding one, run
+`nox -s i18n` (or `django-admin makemessages` in `src/kora`), translate it in each
+`src/kora/locale/<language>/LC_MESSAGES/django.po` (`fr`, `es`, `pt`, `de`) and
+commit the `.po` and `.mo` files. `tests/unit/test_locale.py` fails on an empty,
+fuzzy or stale entry and on placeholders that differ from the English string.
+
+To add a language, append its code to `LOCALES` in `noxfile.py` and to `LANGUAGES`
+in `tests/unit/test_locale.py`, run `nox -s i18n`, then translate the new catalog
+(set its `Plural-Forms` header for the language).
 
 ## Architecture and decisions
 

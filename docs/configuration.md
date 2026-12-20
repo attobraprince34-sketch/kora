@@ -125,9 +125,18 @@ You can add your own widgets: see
 
 ## Languages
 
-Kora's own strings are translated in English and French (`kora/locale`); Django's
-`LANGUAGE_CODE`, `LocaleMiddleware` and `USE_I18N` decide which one is used, as for
-the rest of the admin. Dates and numbers in the dashboard follow the page language.
+Kora's own strings are translated in English, French (`fr`), Spanish (`es`),
+Portuguese (`pt`) and German (`de`), in `kora/locale`. Django's `LANGUAGE_CODE`,
+`LocaleMiddleware` and `USE_I18N` decide which one is used, as for the rest of the
+admin. Dates and numbers in the dashboard follow the page language.
+
+Portuguese is one catalog, `pt`, used for `pt-br` too (Python's `gettext` falls back
+from `pt_BR` to `pt`). It avoids words that differ between Portugal and Brazil, and
+uses the Brazilian one where there is no common word ("senha", "salvar"). Django's
+own strings still come from its `pt` or `pt_BR` catalog.
+
+Another language falls back to English for Kora's strings. To add one, see
+[Development](development.md#translations).
 
 ### Choosing the language
 

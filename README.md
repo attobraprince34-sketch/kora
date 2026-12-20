@@ -39,7 +39,7 @@ the line and you are back to the stock admin.
 | **Kora Doctor** | `manage.py kora_doctor` (and a page for superusers) audits every admin: missing indexes, columns that query for every row, slow searches, unsearchable models. Each problem comes with the code that fixes it. |
 | **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. |
 | **Safe by default** | Every endpoint behind `admin_view` and your permissions, row filters of `get_queryset` honoured, strict-CSP compatible (no inline script or style). If Kora fails, the stock admin keeps working. |
-| **Languages** | English and French, chosen from the user menu. |
+| **Languages** | English, French, Spanish, Portuguese and German, chosen from the user menu. |
 
 | Dark theme | Command palette |
 |---|---|
