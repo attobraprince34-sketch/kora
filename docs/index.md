@@ -2,7 +2,7 @@
 
 **A modern, fast, zero-config Django admin.** Add `"kora"` to `INSTALLED_APPS`, before
 `django.contrib.admin`: your existing admin gets a new theme, a dashboard, a command
-palette, CSV exports and large-table performance fixes. Your `ModelAdmin` classes,
+palette, CSV and Excel exports and large-table performance fixes. Your `ModelAdmin` classes,
 URLs and templates stay as they are.
 
 ![Kora dashboard](images/dashboard-light.png)
@@ -34,7 +34,8 @@ No `urls.py` change, no base class, no setting, no migration.
   admins that declare `search_fields`, recently viewed objects and commands.
 * **Keyboard**: `j` / `k` through rows, `x`, `p`, `n`, `/`, `Ctrl+S` and `?`.
   See [Keyboard](keyboard.md).
-* **CSV export**: a streaming action on every change list.
+* **CSV and Excel exports**: two actions on every change list; the `.xlsx` keeps
+  numbers and dates typed, with no dependency.
 * **Large tables**: estimated counts, automatic joins, autocomplete widgets for big
   foreign keys (forms and inlines). See [Performance](performance.md).
 * **Safe**: Django's permissions and `get_queryset` everywhere, strict-CSP friendly,

@@ -69,4 +69,5 @@ nav:
       - adr/0014-related-objects-and-quick-look.md
       - adr/0015-keyboard-shortcuts.md
       - adr/0016-customisable-dashboard.md
+      - adr/0017-excel-export.md
   - Changelog: changelog.md

@@ -1,8 +1,8 @@
 # Kora
 
 **A modern, fast, zero-config Django admin.** Add one line to `INSTALLED_APPS`: your
-existing admin gets a new theme, a dashboard, a command palette, CSV exports and
-large-table performance fixes. You keep your `ModelAdmin` classes as they are.
+existing admin gets a new theme, a dashboard, a command palette, CSV and Excel exports
+and large-table performance fixes. You keep your `ModelAdmin` classes as they are.
 
 ![Kora dashboard](docs/images/dashboard-light.png)
 
@@ -35,7 +35,7 @@ the line and you are back to the stock admin.
 | **Command palette** | `Ctrl+K` / `⌘K`: jump to any page, reopen recently viewed objects, run commands (theme, log out…), search objects across every admin that declares `search_fields`. |
 | **Keyboard** | `j` / `k` through list rows, `x` to select, `p` for a quick look, `n` to add, `/` to search, `Ctrl+S` to save, `?` for the list. |
 | **Lists and objects** | Date filters with a "from … to …" range next to Django's shortcuts; saved views (filters, search and ordering under a name, also in `Ctrl+K`); a quick look at any row without leaving the list; and on change pages, the related objects with their count and a link to them. |
-| **CSV export** | A streaming "Export as CSV" action on every change list, with its columns and protection against formula injection. |
+| **CSV and Excel export** | "Export as CSV" (streamed) and "Export as Excel" (a real `.xlsx` with typed cells, bold frozen header and filters, no dependency) on every change list, with its columns. |
 | **Kora Doctor** | `manage.py kora_doctor` (and a page for superusers) audits every admin: missing indexes, columns that query for every row, slow searches, unsearchable models. Each problem comes with the code that fixes it. |
 | **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. |
 | **Safe by default** | Every endpoint behind `admin_view` and your permissions, row filters of `get_queryset` honoured, strict-CSP compatible (no inline script or style). If Kora fails, the stock admin keeps working. |

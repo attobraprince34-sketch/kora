@@ -142,6 +142,7 @@ any admin view can run, and after every `admin.py` was imported. See ADR 0002.
 | `fk_autocomplete` | Per request, FKs to tables above the threshold get Django's autocomplete widget (related admin with `search_fields`), Kora's (without), or a raw id input (unregistered / not viewable). | Model has no FK; `formfield_for_foreignkey` customised; per field: in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or a `widget` passed explicitly. |
 | `inline_fk_autocomplete` | The parent's `get_inlines` returns `Kora<Inline>(FkAutocompleteMixin, Inline)` subclasses (built once), so inlines get the same widgets. | No inlines; `get_inlines` customised; `fk_autocomplete` disabled in settings. Per inline: `formfield_for_foreignkey` customised, `kora_enabled = False`, either key in `kora_disabled_features`, no FK. |
 | `csv_export` | Adds a streaming "Export as CSV" action with the change list's columns, for users with the view permission. | `get_actions` customised. At runtime: `actions = None`, popups, or an action named `kora_export_csv` already exists. |
+| `xlsx_export` | Adds an "Export as Excel" action: same columns and rules, typed cells written by `kora.xlsx` (standard library). | Same as `csv_export`, with `kora_export_xlsx`. |
 | `date_range_filter` | Turns bare date names of `list_filter` into `kora.filters.DateRangeListFilter`: Django's shortcuts plus a "from … to …" form (see [Change lists](change-lists.md)). | `get_list_filter` customised, or no bare date name. Per entry: a filter class given or registered for the field is kept. |
 
 Why `select_related` is still useful on recent Django: up to 6.0 the change list
@@ -291,7 +292,8 @@ cached per user. Layouts (order and hidden ids) live in `localStorage`, key
 * GET parameters are parsed with explicit whitelists (`range ∈ {7,30,90}`,
   `q` length 2–100, `page` ≤ 20…). Result counts are capped.
 * No `mark_safe`/`|safe` on data; JSON passed with `json_script`; CSV cells
-  starting with `= + - @ \t \r` are prefixed with `'` (formula injection).
+  starting with `= + - @ \t \r` are prefixed with `'` (formula injection);
+  Excel text cells are inline strings, never formulas.
 
 ## 10. Front-end
 

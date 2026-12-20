@@ -26,6 +26,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Related objects (ADR 0014): change pages end with the models pointing to the
   object, counted, with links to the filtered list and to a pre-filled add form.
   New setting `KORA["related_objects"]`.
+- Excel export (ADR 0017): an "Export selected … as Excel" action on every change
+  list writes a real `.xlsx` with the standard library only. Numbers, booleans,
+  dates and times stay typed; the header is bold, frozen and filtered. Feature
+  `xlsx_export`.
 - Customisable dashboard (ADR 0016): **Customize** lets users reorder widgets
   (drag or arrow keys) and hide them; the layout is kept in the browser. New
   setting `KORA["customize_dashboard"]`.

@@ -41,7 +41,7 @@ KORA = {
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. `0` disables the cache. |
-| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `inline_fk_autocomplete`, `csv_export`, `date_range_filter`. Disabling `fk_autocomplete` disables it in inlines too. |
+| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `inline_fk_autocomplete`, `csv_export`, `xlsx_export`, `date_range_filter`. Disabling `fk_autocomplete` disables it in inlines too. |
 
 Settings are read once and cached. Invalid values never raise at runtime: the
 default value is used and a system check reports the problem.
@@ -78,6 +78,8 @@ the `kora` logger.
 | `kora.E002` | Error | A `ModelAdmin.kora_date_field` does not name a `DateField`/`DateTimeField` of its model (automatic detection is used). |
 | `kora.E003` | Error | A `ModelAdmin.kora_kpi_sum` is not a list of numeric fields of its model (invalid names are ignored). |
 | `kora.E004` | Error | A `ModelAdmin.kora_dashboard` is not `True`, `False` or `None` (ignored). |
+
+Silence a check with Django's `SILENCED_SYSTEM_CHECKS`, e.g. `["kora.W003"]`.
 
 ## Dashboard
 
@@ -127,17 +129,33 @@ Kora's own strings are translated in English and French (`kora/locale`); Django'
 `LANGUAGE_CODE`, `LocaleMiddleware` and `USE_I18N` decide which one is used, as for
 the rest of the admin. Dates and numbers in the dashboard follow the page language.
 
-## CSV export
+## CSV and Excel exports
 
-Every change list gets an "Export selected … as CSV" action for users with the
-view permission. The columns are those of the change list (`get_list_display`);
+Every change list gets two actions, "Export selected … as CSV" and "Export
+selected … as Excel", for users with the view permission.
+
+### CSV
+
+The columns are those of the change list (`get_list_display`);
 choices are written as labels, booleans as Yes/No, dates in ISO 8601 (local time),
 HTML from display callables as plain text. Text cells starting with `= + - @`, a
 tab or a carriage return are prefixed with `'` so spreadsheets do not run them as
 formulas. Rows are streamed: memory stays flat on large selections.
 
-The action is not added when the admin sets `actions = None`, customises
-`get_actions`, already has an action named `kora_export_csv`, or disables the
-`csv_export` feature.
+### Excel
 
-Silence a check with Django's `SILENCED_SYSTEM_CHECKS`, e.g. `["kora.W003"]`.
+A real `.xlsx` workbook, written with Python's standard library (no dependency,
+ADR 0017), with the same columns. Numbers, booleans, dates and times keep their
+type, so the spreadsheet can sum, sort and filter them; date-times are in the
+current time zone. Choices are written as labels and HTML from display callables
+as plain text. Text is never read as a formula. The header row is bold and
+frozen, with a filter. Values a spreadsheet would misread are written as text:
+dates before March 1900 and integers of more than 15 digits. The file is built
+in a temporary file on disk, so memory stays flat; it is sent once complete.
+
+### When the actions are not added
+
+An action is not added when the admin sets `actions = None`, customises
+`get_actions`, already has an action of the same name (`kora_export_csv`,
+`kora_export_xlsx`), in popups, or when its feature is disabled (`csv_export`,
+`xlsx_export`).
