@@ -46,6 +46,27 @@ To add a language, append its code to `LOCALES` in `noxfile.py` and to `LANGUAGE
 in `tests/unit/test_locale.py`, run `nox -s i18n`, then translate the new catalog
 (set its `Plural-Forms` header for the language).
 
+## Releasing
+
+Releases are published by `.github/workflows/publish.yml` when a tag `vX.Y.Z` is
+pushed (ADR 0018):
+
+1. Set `__version__` in `src/kora/__init__.py` and move the `[Unreleased]` notes of
+   `CHANGELOG.md` under the new version.
+2. Commit, push `main` and wait for CI to pass.
+3. `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The workflow checks that the tag is the package version, runs `nox -s build`,
+publishes to TestPyPI, installs that release from TestPyPI and imports it, then
+publishes to PyPI. A version can be published only once: fix a broken release with
+a new version.
+
+PyPI trusts the workflow, so the repository holds no password or token. This is set
+once, on <https://test.pypi.org> and <https://pypi.org>, under **Your account →
+Publishing → Add a new pending publisher**: project `django-kora`, owner
+`attobraprince34-sketch`, repository `kora`, workflow `publish.yml`, environment
+`testpypi` (TestPyPI) or `pypi` (PyPI).
+
 ## Architecture and decisions
 
 Start with [Architecture](architecture.md), then the [ADRs](adr/0001-augmentation-by-dynamic-subclass.md).

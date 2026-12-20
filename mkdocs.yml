@@ -78,3 +78,4 @@ nav:
       - "0015 Keyboard shortcuts": adr/0015-keyboard-shortcuts.md
       - "0016 Custom dashboard widgets": adr/0016-customisable-dashboard.md
       - "0017 Excel export": adr/0017-excel-export.md
+      - "0018 Releases with trusted publishing": adr/0018-release-with-trusted-publishing.md

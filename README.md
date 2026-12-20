@@ -4,10 +4,10 @@
 existing admin gets a new theme, a dashboard, a command palette, CSV and Excel exports
 and large-table performance fixes. You keep your `ModelAdmin` classes as they are.
 
-![Kora dashboard](docs/images/dashboard-light.png)
+![Kora dashboard](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/dashboard-light.png)
 
-> **Status: 0.1.0, alpha.** Django 4.2 to 6.1, Python 3.10 to 3.14, SQLite, PostgreSQL,
-> MySQL/MariaDB. Not on PyPI yet.
+> **Status: 0.2.0, alpha.** Django 4.2 to 6.1, Python 3.10 to 3.14, SQLite, PostgreSQL,
+> MySQL/MariaDB.
 
 ## Install
 
@@ -37,13 +37,13 @@ the line and you are back to the stock admin.
 | **Lists and objects** | Date filters with a "from … to …" range next to Django's shortcuts; saved views (filters, search and ordering under a name, also in `Ctrl+K`); a quick look at any row without leaving the list; and on change pages, the related objects with their count and a link to them. |
 | **CSV and Excel export** | "Export as CSV" (streamed) and "Export as Excel" (a real `.xlsx` with typed cells, bold frozen header and filters, no dependency) on every change list, with its columns. |
 | **Kora Doctor** | `manage.py kora_doctor` (and a page for superusers) audits every admin: missing indexes, columns that query for every row, slow searches, unsearchable models. Each problem comes with the code that fixes it. |
-| **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. On the demo, a form with a 20,000-customer foreign key renders in 40 ms instead of 2 s ([benchmarks](docs/benchmarks.md)). |
+| **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. On the demo, a form with a 20,000-customer foreign key renders in 40 ms instead of 2 s ([benchmarks](https://attobraprince34-sketch.github.io/kora/benchmarks/)). |
 | **Safe by default** | Every endpoint behind `admin_view` and your permissions, row filters of `get_queryset` honoured, strict-CSP compatible (no inline script or style). If Kora fails, the stock admin keeps working. |
 | **Languages** | English, French, Spanish, Portuguese and German, chosen from the user menu. |
 
 | Dark theme | Command palette |
 |---|---|
-| ![Dark theme](docs/images/dashboard-dark.png) | ![Command palette](docs/images/command-palette.png) |
+| ![Dark theme](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/dashboard-dark.png) | ![Command palette](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/command-palette.png) |
 
 ## Optional settings
 
@@ -58,7 +58,7 @@ KORA = {
 
 Per admin: `kora_enabled = False`, `kora_disabled_features`, `kora_dashboard`,
 `kora_date_field`, `kora_kpi_sum`. See the
-[configuration guide](docs/configuration.md).
+[configuration guide](https://attobraprince34-sketch.github.io/kora/configuration/).
 
 ## Try the demo
 
@@ -90,10 +90,10 @@ choose a heavier toolkit if you want to redesign the admin itself.
 
 ## Documentation
 
-* [Configuration](docs/configuration.md) · [Performance](docs/performance.md) ·
-  [Benchmarks](docs/benchmarks.md) ·
-  [Architecture](docs/architecture.md) · [Decisions (ADRs)](docs/adr/) ·
-  [Development](docs/development.md) · [Changelog](CHANGELOG.md)
+* [Configuration](https://attobraprince34-sketch.github.io/kora/configuration/) · [Performance](https://attobraprince34-sketch.github.io/kora/performance/) ·
+  [Benchmarks](https://attobraprince34-sketch.github.io/kora/benchmarks/) ·
+  [Architecture](https://attobraprince34-sketch.github.io/kora/architecture/) · [Decisions (ADRs)](https://attobraprince34-sketch.github.io/kora/adr/0001-augmentation-by-dynamic-subclass/) ·
+  [Development](https://attobraprince34-sketch.github.io/kora/development/) · [Changelog](https://attobraprince34-sketch.github.io/kora/changelog/)
 * Online: <https://attobraprince34-sketch.github.io/kora/> · build it locally with
   `nox -s docs` (MkDocs Material, output in `site/`).
 

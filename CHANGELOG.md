@@ -6,8 +6,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
+First release on PyPI.
+
 ### Added
 
+- Releases are published by GitHub Actions when a version tag is pushed: TestPyPI,
+  an install check, then PyPI, with trusted publishing (ADR 0018).
 - Benchmarks (`example_project/benchmark.py`, docs page "Benchmarks"): the demo
   admin with and without Kora on PostgreSQL. Forms with large foreign keys go from
   about 2 s and 1 MB of HTML to about 40 ms and 30 KB.
@@ -160,5 +166,6 @@ First release.
 - Dashboard donuts: in narrow cards the legend moves below the chart instead of
   cutting its labels.
 
-[Unreleased]: https://github.com/attobraprince34-sketch/kora/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/attobraprince34-sketch/kora/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/attobraprince34-sketch/kora/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/attobraprince34-sketch/kora/releases/tag/v0.1.0
