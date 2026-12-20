@@ -13,6 +13,7 @@ KORA = {
     "dashboard": True,  # replace the admin index with the dashboard
     "command_palette": True,  # Ctrl+K / Cmd+K palette
     "doctor": True,  # Kora Doctor page for superusers
+    "saved_views": True,  # saved views on change lists
     "estimated_count_threshold": 100_000,
     "fk_autocomplete_threshold": 500,
     "dashboard_cache_ttl": 300,  # seconds
@@ -28,10 +29,11 @@ KORA = {
 | `dashboard` | `bool` | `True` | Enable the dashboard on the admin index. |
 | `command_palette` | `bool` | `True` | Enable the command palette. |
 | `doctor` | `bool` | `True` | Show the [Kora Doctor](doctor.md) page to superusers. The `kora_doctor` command works either way. |
+| `saved_views` | `bool` | `True` | Show [saved views](change-lists.md#saved-views) on change lists and in the palette. They are kept in the browser. |
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. `0` disables the cache. |
-| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `inline_fk_autocomplete`, `csv_export`. Disabling `fk_autocomplete` disables it in inlines too. |
+| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `inline_fk_autocomplete`, `csv_export`, `date_range_filter`. Disabling `fk_autocomplete` disables it in inlines too. |
 
 Settings are read once and cached. Invalid values never raise at runtime: the
 default value is used and a system check reports the problem.

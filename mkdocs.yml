@@ -46,6 +46,7 @@ nav:
   - Getting started: getting-started.md
   - Configuration: configuration.md
   - Performance: performance.md
+  - Change lists: change-lists.md
   - Kora Doctor: doctor.md
   - Architecture: architecture.md
   - Development: development.md
@@ -62,4 +63,5 @@ nav:
       - adr/0010-accessible-colours-i18n-and-e2e.md
       - adr/0011-single-design-derived-colours.md
       - adr/0012-kora-doctor.md
+      - adr/0013-saved-views-in-the-browser.md
   - Changelog: changelog.md

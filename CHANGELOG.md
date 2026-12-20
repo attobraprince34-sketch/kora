@@ -15,6 +15,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   search, and relation filters over large tables. Each finding has a stable code,
   a severity, a health score and the code that fixes it. `--format json` and
   `--fail-on` support CI. New setting `KORA["doctor"]`.
+- Date range filters: a date field named in `list_filter` gets a "from … to …"
+  form below Django's shortcuts, with the same URLs (`kora.filters.DateRangeListFilter`,
+  feature `date_range_filter`).
+- Saved views (ADR 0013): save the filters, search and ordering of a change list
+  under a name, open them from the list or the command palette. Kept in the
+  browser, per site and user. New setting `KORA["saved_views"]`.
 - Model icons in the sidebar, from a bundled Lucide sprite: guessed from model
   names, or chosen with `ModelAdmin.kora_icon`.
 

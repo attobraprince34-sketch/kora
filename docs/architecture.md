@@ -42,6 +42,7 @@ flowchart TD
         I[introspection/]
         DB[db/ counting strategies]
         P[paginator.py]
+        F[filters.py]
         PERM[permissions.py]
     end
     subgraph Base["Base layer"]
@@ -141,6 +142,7 @@ any admin view can run, and after every `admin.py` was imported. See ADR 0002.
 | `fk_autocomplete` | Per request, FKs to tables above the threshold get Django's autocomplete widget (related admin with `search_fields`), Kora's (without), or a raw id input (unregistered / not viewable). | Model has no FK; `formfield_for_foreignkey` customised; per field: in `autocomplete_fields`, `raw_id_fields`, `radio_fields`, or a `widget` passed explicitly. |
 | `inline_fk_autocomplete` | The parent's `get_inlines` returns `Kora<Inline>(FkAutocompleteMixin, Inline)` subclasses (built once), so inlines get the same widgets. | No inlines; `get_inlines` customised; `fk_autocomplete` disabled in settings. Per inline: `formfield_for_foreignkey` customised, `kora_enabled = False`, either key in `kora_disabled_features`, no FK. |
 | `csv_export` | Adds a streaming "Export as CSV" action with the change list's columns, for users with the view permission. | `get_actions` customised. At runtime: `actions = None`, popups, or an action named `kora_export_csv` already exists. |
+| `date_range_filter` | Turns bare date names of `list_filter` into `kora.filters.DateRangeListFilter`: Django's shortcuts plus a "from … to …" form (see [Change lists](change-lists.md)). | `get_list_filter` customised, or no bare date name. Per entry: a filter class given or registered for the field is kept. |
 
 Why `select_related` is still useful on recent Django: up to 6.0 the change list
 calls `select_related()` without arguments when a FK is displayed, which skips
@@ -233,6 +235,14 @@ with `connection.execute_wrapper`, in a transaction that is always rolled back.
 Every rule is isolated (a failure is logged and skipped). Entry points:
 `manage.py kora_doctor` (layer `management`) and the superuser-only
 `/admin/kora/doctor/` view. See ADR 0012 and [Kora Doctor](doctor.md).
+
+## 8d. Saved views
+
+Saved views live in the browser (`localStorage`, key `kora.views.<site>.<user
+pk>`, built by `ui.views_key`). `views.js` draws the bar of change lists from
+`kora-views-data` (`json_script`) and `palette.js` lists them; both read through
+`views-store.js`, which drops any entry whose path is not a same-origin path.
+The server never reads them. See ADR 0013.
 
 ## 9. Security model
 
