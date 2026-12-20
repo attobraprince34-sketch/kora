@@ -8,4 +8,6 @@
   <p class="kora-related__status" role="status"></p>
 </section>
 {{ kora.related|json_script:"kora-related-data" }}
+{% endif %}{% if kora.recent_key and change and original and not is_popup %}
+<div hidden data-kora-recent data-key="{{ kora.recent_key }}" data-label="{{ original }}" data-model="{{ opts.verbose_name|capfirst }}"></div>
 {% endif %}{% endblock %}

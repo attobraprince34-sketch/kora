@@ -239,3 +239,50 @@ def test_quick_look_from_a_change_list(admin_page: Page) -> None:
     )
     admin_page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
+
+
+def test_keyboard_shortcuts(admin_page: Page) -> None:
+    home = admin_page.url
+    admin_page.keyboard.press("?")
+    help_dialog = admin_page.get_by_role("dialog", name="Keyboard shortcuts")
+    expect(help_dialog).to_be_visible()
+    admin_page.keyboard.press("Escape")
+    expect(help_dialog).to_be_hidden()
+
+    admin_page.goto(home + "testapp/customer/")
+    admin_page.keyboard.press("j")
+    first = admin_page.locator("#result_list tbody tr").first
+    expect(first.locator(":focus")).to_have_count(1)
+    admin_page.keyboard.press("x")
+    expect(first.locator("input.action-select")).to_be_checked()
+    admin_page.keyboard.press("o")
+    admin_page.wait_for_url(re.compile(r"/admin/testapp/customer/\d+/change/$"))
+
+    admin_page.locator("#id_first_name").fill("Adah")
+    admin_page.keyboard.press("Control+s")
+    admin_page.wait_for_url(re.compile(r"/change/$"))
+    expect(admin_page.locator(".messagelist .success")).to_be_visible()
+    expect(admin_page.locator("#id_first_name")).to_have_value("Adah")
+
+    admin_page.locator("body").click()
+    admin_page.keyboard.press("g")
+    admin_page.keyboard.press("h")
+    admin_page.wait_for_url(home)
+
+
+def test_palette_commands_and_recent_objects(admin_page: Page) -> None:
+    home = admin_page.url
+    admin_page.goto(home + "testapp/customer/")
+    admin_page.get_by_role("link", name="Ada Tester", exact=True).click()
+    admin_page.wait_for_url(re.compile(r"/change/$"))
+    admin_page.goto(home)
+
+    admin_page.keyboard.press("Control+k")
+    expect(admin_page.get_by_role("option", name=re.compile("^Ada Tester"))).to_be_visible()
+
+    root = admin_page.locator("html")
+    before = root.get_attribute("data-theme")
+    admin_page.keyboard.type("switch the theme")
+    admin_page.keyboard.press("Enter")
+    expect(admin_page.get_by_role("dialog", name="Command palette")).to_be_hidden()
+    expect(root).not_to_have_attribute("data-theme", before or "auto")

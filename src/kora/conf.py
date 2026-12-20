@@ -43,6 +43,8 @@ class KoraSettings:
     """Panel of the objects pointing to an object, on its change page."""
     quick_peek: bool = True
     """Quick look at an object from its change list row."""
+    keyboard_shortcuts: bool = True
+    """Single-key shortcuts (``/``, ``j``, ``k``, ``n``, ``?``...) and ``Ctrl+S`` on forms."""
     estimated_count_threshold: int = 100_000
     fk_autocomplete_threshold: int = 500
     dashboard_cache_ttl: int = 300
@@ -107,6 +109,7 @@ _VALIDATORS: Mapping[str, Callable[[object], Any]] = {
     "saved_views": _boolean,
     "related_objects": _boolean,
     "quick_peek": _boolean,
+    "keyboard_shortcuts": _boolean,
     "estimated_count_threshold": _non_negative_int,
     "fk_autocomplete_threshold": _non_negative_int,
     "dashboard_cache_ttl": _non_negative_int,

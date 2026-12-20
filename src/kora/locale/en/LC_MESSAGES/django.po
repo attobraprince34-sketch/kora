@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 10:15+0000\n"
+"POT-Creation-Date: 2026-12-20 10:37+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: en\n"
@@ -220,7 +220,7 @@ msgstr ""
 msgid "No user named %(name)s."
 msgstr ""
 
-#: management/commands/kora_doctor.py templates/admin/base.html views.py
+#: management/commands/kora_doctor.py templates/admin/base.html ui.py views.py
 msgid "Kora Doctor"
 msgstr ""
 
@@ -257,7 +257,7 @@ msgstr ""
 msgid "Change password"
 msgstr ""
 
-#: templates/admin/base.html
+#: templates/admin/base.html ui.py
 msgid "Log out"
 msgstr ""
 
@@ -409,7 +409,23 @@ msgid "Add %(model)s"
 msgstr ""
 
 #: ui.py
+msgid "Switch the theme"
+msgstr ""
+
+#: ui.py
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: ui.py
+msgid "Recently viewed"
+msgstr ""
+
+#: ui.py
 msgid "Pages"
+msgstr ""
+
+#: ui.py
+msgid "Actions"
 msgstr ""
 
 #: ui.py
@@ -435,6 +451,50 @@ msgstr ""
 #: ui.py
 #, python-format
 msgid "Results: %(count)s"
+msgstr ""
+
+#: ui.py
+msgid "then"
+msgstr ""
+
+#: ui.py
+msgid "Open the command palette"
+msgstr ""
+
+#: ui.py
+msgid "Search the list"
+msgstr ""
+
+#: ui.py
+msgid "Next or previous row"
+msgstr ""
+
+#: ui.py
+msgid "Open the row"
+msgstr ""
+
+#: ui.py
+msgid "Select the row"
+msgstr ""
+
+#: ui.py
+msgid "Quick look at the row"
+msgstr ""
+
+#: ui.py
+msgid "Add an object"
+msgstr ""
+
+#: ui.py
+msgid "Go to the dashboard"
+msgstr ""
+
+#: ui.py
+msgid "Save and continue editing"
+msgstr ""
+
+#: ui.py
+msgid "Show this help"
 msgstr ""
 
 #: ui.py

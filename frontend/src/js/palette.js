@@ -2,12 +2,20 @@
  * Command palette (Ctrl+K / Cmd+K). A native <dialog> (modal: focus trapped,
  * background inert, Escape closes) holding an ARIA combobox: the input keeps the
  * focus and points at the active option with aria-activedescendant.
- * Pages (models the user may open, from Django's app list) are filtered locally;
- * saved views (localStorage) too; objects come from the search endpoint,
- * debounced, previous request aborted.
+ * Recently viewed objects and saved views (localStorage), pages (models the user
+ * may open, from Django's app list) and actions are filtered locally; objects
+ * come from the search endpoint, debounced, previous request aborted.
  * Labels are untrusted data: always inserted with textContent.
  */
+import { loadRecent } from "./recent.js";
 import { loadViews, viewUrl } from "./views-store.js";
+
+/* Actions of the palette that are not links. */
+const COMMANDS = {
+  theme: () => document.querySelector(".theme-toggle")?.click(),
+  shortcuts: () => document.dispatchEvent(new CustomEvent("kora:shortcuts")),
+  logout: () => document.getElementById("logout-form")?.requestSubmit(),
+};
 
 const DEBOUNCE_MS = 200;
 const MAX_PAGES = 8;
@@ -135,7 +143,7 @@ class Palette {
       option.addEventListener("pointermove", () => this.select(index));
       option.addEventListener("click", () => this.go(index));
       this.list.append(option);
-      this.options.push({ node: option, url: entry.url });
+      this.options.push({ node: option, url: entry.url, command: entry.command });
     }
   }
 
@@ -143,14 +151,26 @@ class Palette {
   render(query, note, pending) {
     this.list.replaceChildren();
     this.options = [];
+    this.group(this.t.recent, filterPages(this.recent(), query).slice(0, query ? undefined : 5), (item) => item.group);
     this.group(this.t.pages, filterPages(this.data.items, query), (item) => item.group);
     this.group(this.t.views, filterPages(this.views(), query), (view) => view.group);
+    this.group(this.t.actions, filterPages(this.commands(), query), () => "");
     this.group(this.t.objects, this.objects, (hit) => hit.model);
     this.select(this.options.length ? 0 : -1);
     if (note) this.status.textContent = note;
     else if (pending) this.status.textContent = this.t.searching;
     else if (!this.options.length) this.status.textContent = this.t.noResults;
     else this.status.textContent = this.t.count.replace("%(count)s", String(this.options.length));
+  }
+
+  recent() {
+    return loadRecent(this.data.recentKey).map((entry) => ({ label: entry.label, group: entry.model, url: entry.path }));
+  }
+
+  commands() {
+    return (this.data.commands || [])
+      .filter((entry) => entry.url || COMMANDS[entry.command])
+      .map((entry) => ({ ...entry, group: "" }));
   }
 
   views() {
@@ -172,7 +192,13 @@ class Palette {
 
   go(index) {
     const option = this.options[index];
-    if (option) window.location.assign(option.url);
+    if (!option) return;
+    if (option.command) {
+      this.dialog.close();
+      COMMANDS[option.command]();
+    } else {
+      window.location.assign(option.url);
+    }
   }
 
   onKey(event) {

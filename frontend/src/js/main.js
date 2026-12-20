@@ -4,12 +4,14 @@ import { initLogin } from "./login.js";
 import { initMessages } from "./messages.js";
 import { initPalette } from "./palette.js";
 import { initPeek } from "./peek.js";
+import { initRecent } from "./recent.js";
 import { initRelated } from "./related.js";
+import { initShortcuts } from "./shortcuts.js";
 import { initSidebar } from "./sidebar.js";
 import { initViews } from "./views.js";
 
 function start() {
-  for (const init of [initSidebar, initMessages, initPalette, initLogin, initCopy, initViews, initPeek, initRelated]) {
+  for (const init of [initSidebar, initMessages, initPalette, initLogin, initCopy, initViews, initPeek, initRelated, initRecent, initShortcuts]) {
     try {
       // A module may be async: its late errors are logged too.
       Promise.resolve(init()).catch((error) => console.error("[kora]", error));

@@ -88,17 +88,38 @@ def _palette_items(site: AdminSite, available_apps: list[dict[str, Any]]) -> lis
     return items
 
 
-def palette_context(
-    site: AdminSite, available_apps: list[dict[str, Any]], views_key: str = ""
+def _commands(*, doctor_url: str, shortcuts: bool) -> list[dict[str, str]]:
+    """Actions of the palette: a ``command`` run by ``palette.js``, or a ``url``."""
+    commands = [{"label": gettext("Switch the theme"), "command": "theme"}]
+    if shortcuts:
+        commands.append({"label": gettext("Keyboard shortcuts"), "command": "shortcuts"})
+    if doctor_url:
+        commands.append({"label": gettext("Kora Doctor"), "url": doctor_url})
+    commands.append({"label": gettext("Log out"), "command": "logout"})
+    return commands
+
+
+def palette_context(  # noqa: PLR0913 - every argument is one optional part of the palette
+    site: AdminSite,
+    available_apps: list[dict[str, Any]],
+    views_key: str = "",
+    *,
+    recent_key: str = "",
+    doctor_url: str = "",
+    shortcuts: bool = False,
 ) -> dict[str, object]:
     """Build the command palette data, passed to ``palette.js`` with ``json_script``."""
     return {
         "searchUrl": reverse(f"{site.name}:kora_search"),
         "items": _palette_items(site, available_apps),
+        "commands": _commands(doctor_url=doctor_url, shortcuts=shortcuts),
         "viewsKey": views_key,
+        "recentKey": recent_key,
         "strings": {
+            "recent": gettext("Recently viewed"),
             "pages": gettext("Pages"),
             "views": gettext("Saved views"),
+            "actions": gettext("Actions"),
             "objects": gettext("Objects"),
             "searching": gettext("Searching…"),
             "noResults": gettext("No results."),
@@ -120,15 +141,42 @@ def annotate_icons(site: AdminSite, available_apps: list[dict[str, Any]]) -> Non
             entry["kora_icon"] = icon_for_model(model, site._registry.get(model))
 
 
-def views_key(site: AdminSite, request: HttpRequest | None) -> str:
-    """``localStorage`` key of the user's saved views; empty when there is no user.
+def storage_key(site: AdminSite, request: HttpRequest | None, name: str) -> str:
+    """Return a ``localStorage`` key of the user (``kora.<name>.<site>.<pk>``), or "".
 
-    One key per site and user, so that people sharing a browser keep their own views.
+    One key per site and user, so that people sharing a browser keep their own data.
     """
     user = getattr(request, "user", None)
     if user is None or not user.is_authenticated:
         return ""
-    return f"kora.views.{site.name}.{user.pk}"
+    return f"kora.{name}.{site.name}.{user.pk}"
+
+
+def views_key(site: AdminSite, request: HttpRequest | None) -> str:
+    """Return the ``localStorage`` key of the user's saved views; "" without a user."""
+    return storage_key(site, request, "views")
+
+
+def shortcuts_context(site: AdminSite) -> dict[str, object]:
+    """Build the data of the keyboard shortcuts (``shortcuts.js``) and their help."""
+    return {
+        "home": _kora_url(site, "index"),
+        "strings": {
+            "title": gettext("Keyboard shortcuts"),
+            "close": gettext("Close"),
+            "then": gettext("then"),
+            "palette": gettext("Open the command palette"),
+            "search": gettext("Search the list"),
+            "rows": gettext("Next or previous row"),
+            "open": gettext("Open the row"),
+            "select": gettext("Select the row"),
+            "peek": gettext("Quick look at the row"),
+            "add": gettext("Add an object"),
+            "home": gettext("Go to the dashboard"),
+            "save": gettext("Save and continue editing"),
+            "help": gettext("Show this help"),
+        },
+    }
 
 
 def views_context(key: str) -> dict[str, object]:
@@ -150,7 +198,7 @@ def views_context(key: str) -> dict[str, object]:
 
 
 def _kora_url(site: AdminSite, name: str) -> str:
-    """Return the URL of a Kora view on ``site``; empty if its URLs are not installed."""
+    """Return the URL of the view ``name`` of ``site``; empty if its URLs are not installed."""
     try:
         return reverse(f"{site.name}:{name}", current_app=site.name)
     except NoReverseMatch:
@@ -220,6 +268,18 @@ def build_ui_context(
     key = views_key(site, request) if settings.saved_views else ""
     if key:
         context["views"] = views_context(key)
+    shortcuts = settings.keyboard_shortcuts and request is not None
+    if shortcuts:
+        context["shortcuts"] = shortcuts_context(site)
     if settings.command_palette and available_apps:
-        context["palette"] = palette_context(site, available_apps, key)
+        recent = storage_key(site, request, "recent")
+        context["recent_key"] = recent
+        context["palette"] = palette_context(
+            site,
+            available_apps,
+            key,
+            recent_key=recent,
+            doctor_url=str(context.get("doctor_url", "")),
+            shortcuts=shortcuts,
+        )
     return context

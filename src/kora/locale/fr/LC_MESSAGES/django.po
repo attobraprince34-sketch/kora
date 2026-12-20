@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 10:15+0000\n"
+"POT-Creation-Date: 2026-12-20 10:37+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -236,7 +236,7 @@ msgstr "Kora Doctor a trouvé des problèmes de niveau %(level)s ou plus."
 msgid "No user named %(name)s."
 msgstr "Aucun utilisateur nommé %(name)s."
 
-#: management/commands/kora_doctor.py templates/admin/base.html views.py
+#: management/commands/kora_doctor.py templates/admin/base.html ui.py views.py
 msgid "Kora Doctor"
 msgstr "Kora Doctor"
 
@@ -275,7 +275,7 @@ msgstr "Documentation"
 msgid "Change password"
 msgstr "Modifier le mot de passe"
 
-#: templates/admin/base.html
+#: templates/admin/base.html ui.py
 msgid "Log out"
 msgstr "Déconnexion"
 
@@ -431,8 +431,24 @@ msgid "Add %(model)s"
 msgstr "Ajouter %(model)s"
 
 #: ui.py
+msgid "Switch the theme"
+msgstr "Changer de thème"
+
+#: ui.py
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+#: ui.py
+msgid "Recently viewed"
+msgstr "Consultés récemment"
+
+#: ui.py
 msgid "Pages"
 msgstr "Pages"
+
+#: ui.py
+msgid "Actions"
+msgstr "Actions"
 
 #: ui.py
 msgid "Objects"
@@ -458,6 +474,50 @@ msgstr "La recherche a échoué."
 #, python-format
 msgid "Results: %(count)s"
 msgstr "Résultats : %(count)s"
+
+#: ui.py
+msgid "then"
+msgstr "puis"
+
+#: ui.py
+msgid "Open the command palette"
+msgstr "Ouvrir la palette de commandes"
+
+#: ui.py
+msgid "Search the list"
+msgstr "Rechercher dans la liste"
+
+#: ui.py
+msgid "Next or previous row"
+msgstr "Ligne suivante ou précédente"
+
+#: ui.py
+msgid "Open the row"
+msgstr "Ouvrir la ligne"
+
+#: ui.py
+msgid "Select the row"
+msgstr "Sélectionner la ligne"
+
+#: ui.py
+msgid "Quick look at the row"
+msgstr "Aperçu de la ligne"
+
+#: ui.py
+msgid "Add an object"
+msgstr "Ajouter un objet"
+
+#: ui.py
+msgid "Go to the dashboard"
+msgstr "Aller au tableau de bord"
+
+#: ui.py
+msgid "Save and continue editing"
+msgstr "Enregistrer et continuer les modifications"
+
+#: ui.py
+msgid "Show this help"
+msgstr "Afficher cette aide"
 
 #: ui.py
 msgid "Save view"

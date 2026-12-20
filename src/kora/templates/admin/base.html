@@ -62,6 +62,7 @@
   {% block nav-global %}{% endblock %}
 </header>
 {% if kora.palette %}{% include "kora/palette.html" %}{% endif %}
+{% if kora.shortcuts %}{{ kora.shortcuts|json_script:"kora-shortcuts-data" }}{% endif %}
 {% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block nav-sidebar %}{% if kora %}{% include "kora/sidebar.html" %}{% else %}{{ block.super }}{% endif %}{% endblock %}
