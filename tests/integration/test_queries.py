@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 from django.contrib import admin
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
@@ -45,9 +46,12 @@ def _admin_for(model: type, admin_class: type, *, kora: bool) -> Any:
 
 
 def _counts(model_admin: Any, rf: Any, user: User) -> tuple[int, int]:
+    """Queries for 1 then 10 rows, each with an empty cache (row estimates are cached)."""
     _make_shipments(1)
+    cache.clear()
     few = _changelist_queries(model_admin, rf, user)
     _make_shipments(9)
+    cache.clear()
     return few, _changelist_queries(model_admin, rf, user)
 
 
@@ -92,9 +96,11 @@ def test_lookup_path_in_list_display(rf: Any, superuser: User, kora: bool) -> No
 def test_project_shipment_list_through_the_client(client: Any, superuser: User) -> None:
     client.force_login(superuser)
     _make_shipments(1)
+    cache.clear()
     with CaptureQueriesContext(connection) as few:
         assert client.get("/admin/testapp/shipment/").status_code == 200
     _make_shipments(9)
+    cache.clear()
     with CaptureQueriesContext(connection) as many:
         assert client.get("/admin/testapp/shipment/").status_code == 200
     assert len(few) == len(many)
