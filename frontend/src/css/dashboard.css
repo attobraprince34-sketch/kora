@@ -257,6 +257,7 @@ body.kora .kora-skeleton--activity {
 
 /* --- KPI --------------------------------------------------------------------------- */
 body.kora .kora-kpi-main {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -272,6 +273,7 @@ body.kora .kora-kpi-value {
   padding: 0;
   color: var(--kora-text);
   font-size: 2rem;
+  font-size: clamp(1.5rem, 12cqi, 2rem); /* long units ("137,1 Mio.") keep the change on the line */
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
@@ -550,6 +552,14 @@ body.kora .kora-donut__value {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+body.kora .kora-donut__value--m {
+  font-size: 18px;
+}
+
+body.kora .kora-donut__value--s {
+  font-size: 14px;
 }
 
 @keyframes kora-fade-in {

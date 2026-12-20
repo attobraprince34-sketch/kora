@@ -578,6 +578,12 @@ body.kora .kora-doctor-badge {
   white-space: nowrap;
 }
 
+body.kora .kora-doctor-badge__count {
+  margin-inline-start: 2px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 body.kora .kora-doctor-badge--critical {
   background: var(--kd-poor);
   color: var(--kd-poor-fg);

@@ -12,7 +12,8 @@ from django.utils import translation
 import kora
 
 LOCALE = Path(kora.__file__).parent / "locale"
-LANGUAGES = ["en", "fr"]
+LANGUAGES = ["en", "fr", "es", "pt", "de"]
+TRANSLATED = [language for language in LANGUAGES if language != "en"]
 PLACEHOLDER = re.compile(r"%\(\w+\)s")
 
 Key = str | tuple[str, int]
@@ -62,8 +63,9 @@ def test_compiled_catalog_matches_its_source(language: str) -> None:
     assert compiled == translated, f"{language} .mo is stale: run `nox -s i18n`"
 
 
-def test_french_catalog_is_complete_with_the_same_placeholders() -> None:
-    entries, _ = parse_po(_po("fr"))
+@pytest.mark.parametrize("language", TRANSLATED)
+def test_catalog_is_complete_with_the_same_placeholders(language: str) -> None:
+    entries, _ = parse_po(_po(language))
     assert len(entries) > 40
     for key, value in entries.items():
         if key == "":
@@ -84,3 +86,25 @@ def test_kora_strings_are_translated_at_runtime() -> None:
         assert translation.gettext("Command palette") == "Palette de commandes"
         assert translation.ngettext("%(days)s day", "%(days)s days", 30) == "%(days)s jours"
         assert translation.ngettext("%(days)s day", "%(days)s days", 1) == "%(days)s jour"
+
+
+@pytest.mark.parametrize(
+    ("language", "palette", "one_day", "days"),
+    [
+        ("es", "Paleta de comandos", "%(days)s día", "%(days)s días"),
+        ("pt", "Paleta de comandos", "%(days)s dia", "%(days)s dias"),
+        ("de", "Befehlspalette", "%(days)s Tag", "%(days)s Tage"),
+    ],
+)
+def test_new_languages_are_translated_at_runtime(
+    language: str, palette: str, one_day: str, days: str
+) -> None:
+    with translation.override(language):
+        assert translation.gettext("Command palette") == palette
+        assert translation.ngettext("%(days)s day", "%(days)s days", 1) == one_day
+        assert translation.ngettext("%(days)s day", "%(days)s days", 30) == days
+
+
+def test_brazilian_portuguese_falls_back_to_portuguese() -> None:
+    with translation.override("pt-br"):
+        assert translation.gettext("Command palette") == "Paleta de comandos"

@@ -124,7 +124,7 @@ def docs(session: nox.Session) -> None:
     session.run("mkdocs", "build", "--strict")
 
 
-LOCALES = ["en", "fr"]
+LOCALES = ["en", "fr", "es", "pt", "de"]
 
 
 @nox.session(python="3.13")

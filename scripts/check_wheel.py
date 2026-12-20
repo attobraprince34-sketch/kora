@@ -39,6 +39,9 @@ REQUIRED = {
     "kora/locale/fr/LC_MESSAGES/django.mo",
     "kora/locale/fr/LC_MESSAGES/django.po",
     "kora/locale/en/LC_MESSAGES/django.mo",
+    "kora/locale/es/LC_MESSAGES/django.mo",
+    "kora/locale/pt/LC_MESSAGES/django.mo",
+    "kora/locale/de/LC_MESSAGES/django.mo",
 }
 FORBIDDEN_PREFIXES = ("tests/", "frontend/", "example_project/", "docs/")
 

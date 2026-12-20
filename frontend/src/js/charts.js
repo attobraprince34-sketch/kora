@@ -206,6 +206,9 @@ export function donut(segments, total) {
   });
   const value = svg("text", { x: 60, y: 60, "text-anchor": "middle", "dominant-baseline": "central", class: "kora-donut__value" });
   value.textContent = formatCompact(total);
+  // Long units ("17,9 Mio.") get a smaller size so the value stays inside the ring.
+  const size = value.textContent.length;
+  if (size > 5) value.classList.add(size > 7 ? "kora-donut__value--s" : "kora-donut__value--m");
   figure.append(value);
   return figure;
 }

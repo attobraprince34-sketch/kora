@@ -1,0 +1,656 @@
+# Translations of django-kora (pt).
+# This file is distributed under the same license as the django-kora package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-kora\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 12:45+0000\n"
+"PO-Revision-Date: 2026-12-20 00:00+0000\n"
+"Last-Translator: django-kora maintainers\n"
+"Language-Team: pt\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: augment/features/csv_export.py dashboard/payloads.py objects/peek.py
+msgid "Yes"
+msgstr "Sim"
+
+#: augment/features/csv_export.py dashboard/payloads.py objects/peek.py
+msgid "No"
+msgstr "Não"
+
+#: augment/features/csv_export.py
+#, python-format
+msgid "Export selected %(verbose_name_plural)s as CSV"
+msgstr "Exportar %(verbose_name_plural)s selecionados para CSV"
+
+#: augment/features/xlsx_export.py
+#, python-format
+msgid "Export selected %(verbose_name_plural)s as Excel"
+msgstr "Exportar %(verbose_name_plural)s selecionados para Excel"
+
+#: dashboard/builders.py
+#, python-format
+msgid "%(field)s (%(model)s)"
+msgstr "%(field)s (%(model)s)"
+
+#: dashboard/builders.py
+msgid "Activity"
+msgstr "Atividade"
+
+#: dashboard/builders.py
+#, python-format
+msgid "%(model)s by %(field)s"
+msgstr "%(model)s por %(field)s"
+
+#: dashboard/builders.py
+#, python-format
+msgid "Top %(related)s by %(model)s"
+msgstr "Top %(related)s por %(model)s"
+
+#: dashboard/builders.py
+msgid "Recent activity"
+msgstr "Atividade recente"
+
+#: dashboard/custom.py dashboard/payloads.py
+msgid "Other"
+msgstr "Outros"
+
+#: dashboard/payloads.py objects/peek.py
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: dashboard/service.py
+msgid "Estimated"
+msgstr "Estimativa"
+
+#: dashboard/service.py
+msgid "vs. the previous period"
+msgstr "em relação ao período anterior"
+
+#: dashboard/service.py
+msgid "Trend over the period"
+msgstr "Evolução no período"
+
+#: dashboard/service.py
+msgid "Date"
+msgstr "Data"
+
+#: dashboard/service.py
+msgid "Show as a table"
+msgstr "Mostrar como tabela"
+
+#: dashboard/service.py
+msgid "Hide the table"
+msgstr "Ocultar a tabela"
+
+#: dashboard/service.py
+msgid "No data for this period."
+msgstr "Sem dados neste período."
+
+#: dashboard/service.py
+msgid "No recent activity."
+msgstr "Nenhuma atividade recente."
+
+#: dashboard/service.py views.py
+msgid "This widget could not be loaded."
+msgstr "Não foi possível carregar este widget."
+
+#: dashboard/service.py
+msgid "Retry"
+msgstr "Tentar novamente"
+
+#: dashboard/service.py
+msgid "Added"
+msgstr "Adicionado"
+
+#: dashboard/service.py
+msgid "Changed"
+msgstr "Alterado"
+
+#: dashboard/service.py
+msgid "Deleted"
+msgstr "Excluído"
+
+#: doctor/findings.py
+msgid "Info"
+msgstr "Info"
+
+#: doctor/findings.py
+msgid "Warning"
+msgstr "Aviso"
+
+#: doctor/findings.py
+msgid "Critical"
+msgstr "Crítico"
+
+#: doctor/findings.py templates/kora/doctor.html
+msgid "Healthy"
+msgstr "Saudável"
+
+#: doctor/findings.py templates/kora/doctor.html
+msgid "Needs attention"
+msgstr "Requer atenção"
+
+#: doctor/findings.py templates/kora/doctor.html
+msgid "At risk"
+msgstr "Em risco"
+
+#: doctor/page.py
+#, python-format
+msgid "%(count)s critical problem: fix it first."
+msgid_plural "%(count)s critical problems: fix them first."
+msgstr[0] "%(count)s problema crítico: corrija-o primeiro."
+msgstr[1] "%(count)s problemas críticos: corrija-os primeiro."
+
+#: doctor/page.py
+#, python-format
+msgid "No critical problem, %(count)s warning left."
+msgid_plural "No critical problem, %(count)s warnings left."
+msgstr[0] "Nenhum problema crítico, resta %(count)s aviso."
+msgstr[1] "Nenhum problema crítico, restam %(count)s avisos."
+
+#: doctor/page.py
+msgid "Nothing serious: your admin is in good shape."
+msgstr "Nada grave: o seu admin está em boa forma."
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"%(model)s has about %(rows)s rows and %(column)s has no index: the database "
+"reads the whole table for every page."
+msgstr ""
+"%(model)s tem cerca de %(rows)s linhas e %(column)s não tem índice: o banco "
+"de dados lê a tabela inteira a cada página."
+
+#: doctor/rules.py
+#, python-format
+msgid "Filter on %(field)s has no index"
+msgstr "O filtro em %(field)s não tem índice"
+
+#: doctor/rules.py
+#, python-format
+msgid "Ordering by %(field)s has no index"
+msgstr "A ordenação por %(field)s não tem índice"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Searching %(fields)s uses a case-insensitive substring match: on about "
+"%(rows)s rows no ordinary index can serve it."
+msgstr ""
+"A pesquisa em %(fields)s procura um trecho de texto sem diferenciar "
+"maiúsculas: com cerca de %(rows)s linhas nenhum índice comum pode acelerá-la."
+
+#: doctor/rules.py
+msgid "Search scans the whole table"
+msgstr "A pesquisa percorre a tabela inteira"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"%(model)s has no search_fields: its objects cannot be found from the search "
+"box nor the command palette (Ctrl+K)."
+msgstr ""
+"%(model)s não tem search_fields: seus objetos não podem ser encontrados pela "
+"pesquisa nem pela paleta de comandos (Ctrl+K)."
+
+#: doctor/rules.py
+msgid "Not searchable"
+msgstr "Não pesquisável"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"The %(field)s filter lists every %(model)s (about %(rows)s) in the sidebar "
+"of every page of the list."
+msgstr ""
+"O filtro %(field)s lista cada %(model)s (cerca de %(rows)s) na barra lateral "
+"de cada página da lista."
+
+#: doctor/rules.py
+#, python-format
+msgid "Filter on %(field)s loads a large table"
+msgstr "O filtro em %(field)s carrega uma tabela grande"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Column %(column)s ran %(queries)s queries for %(rows)s rows (reading "
+"%(models)s): a page of 100 rows costs about %(page)s extra queries."
+msgstr ""
+"A coluna %(column)s executou %(queries)s consultas para %(rows)s linhas "
+"(leitura de %(models)s): uma página de 100 linhas custa cerca de %(page)s "
+"consultas a mais."
+
+#: doctor/rules.py
+#, python-format
+msgid "Column %(column)s queries for every row"
+msgstr "A coluna %(column)s faz uma consulta por linha"
+
+#: doctor/rules.py
+#, python-format
+msgid ""
+"Turning a %(model)s into text runs a query (reading %(models)s). It happens "
+"on every list, foreign key widget, search result and history entry that "
+"names one."
+msgstr ""
+"Exibir um %(model)s como texto executa uma consulta (leitura de %(models)s). "
+"Isso acontece em cada lista, campo de chave estrangeira, resultado de "
+"pesquisa e entrada do histórico que o cita."
+
+#: doctor/rules.py
+msgid "__str__ runs a query"
+msgstr "__str__ executa uma consulta"
+
+#: management/commands/kora_doctor.py
+#, python-format
+msgid "Kora Doctor found problems at or above %(level)s."
+msgstr "O Kora Doctor encontrou problemas de nível %(level)s ou superior."
+
+#: management/commands/kora_doctor.py
+#, python-format
+msgid "No user named %(name)s."
+msgstr "Nenhum usuário chamado %(name)s."
+
+#: management/commands/kora_doctor.py templates/admin/base.html ui.py views.py
+msgid "Kora Doctor"
+msgstr "Kora Doctor"
+
+#: management/commands/kora_doctor.py
+msgid ""
+"Row checks skipped (N+1 columns, __str__): no superuser found, pass --user."
+msgstr ""
+"Verificações de linhas ignoradas (colunas N+1, __str__): nenhum superusuário "
+"encontrado, use --user."
+
+#: management/commands/kora_doctor.py
+msgid "No problem found."
+msgstr "Nenhum problema encontrado."
+
+#: templates/admin/base.html templates/kora/doctor.html ui.py
+msgid "Close"
+msgstr "Fechar"
+
+#: templates/admin/base.html
+msgid "Toggle navigation"
+msgstr "Mostrar ou ocultar a navegação"
+
+#: templates/admin/base.html
+msgid "Search…"
+msgstr "Pesquisar…"
+
+#: templates/admin/base.html
+msgid "View site"
+msgstr "Ver o site"
+
+#: templates/admin/base.html
+msgid "Documentation"
+msgstr "Documentação"
+
+#: templates/admin/base.html
+msgid "Change password"
+msgstr "Alterar senha"
+
+#: templates/admin/base.html
+msgid "Language"
+msgstr "Idioma"
+
+#: templates/admin/base.html ui.py
+msgid "Log out"
+msgstr "Sair"
+
+#: templates/admin/change_form.html
+msgid "Related objects"
+msgstr "Objetos relacionados"
+
+#: templates/admin/change_list.html ui.py
+msgid "Saved views"
+msgstr "Visualizações salvas"
+
+#: templates/admin/change_list.html
+msgid ""
+"Estimated from database statistics: filter the list to get an exact count."
+msgstr ""
+"Estimativa a partir das estatísticas do banco de dados: filtre a lista para "
+"obter um total exato."
+
+#: templates/admin/change_list.html
+msgid "estimated"
+msgstr "estimativa"
+
+#: templates/admin/login.html
+msgid "Welcome back"
+msgstr "Bem-vindo de volta"
+
+#: templates/admin/login.html
+#, python-format
+msgid "Sign in to continue to %(site)s."
+msgstr "Entre para continuar em %(site)s."
+
+#: templates/admin/login.html
+msgid "Show password"
+msgstr "Mostrar senha"
+
+#: templates/admin/login.html
+msgid "Hide password"
+msgstr "Ocultar senha"
+
+#: templates/admin/login.html
+msgid "Caps Lock is on."
+msgstr "Caps Lock está ativado."
+
+#: templates/kora/dashboard/dashboard.html
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "Olá, %(name)s"
+
+#: templates/kora/dashboard/dashboard.html
+msgid "Period"
+msgstr "Período"
+
+#: templates/kora/dashboard/dashboard.html
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dia"
+msgstr[1] "%(days)s dias"
+
+#: templates/kora/dashboard/widget.html
+msgid "All time"
+msgstr "Desde o início"
+
+#: templates/kora/dashboard/widget.html ui.py
+msgid "Loading…"
+msgstr "Carregando…"
+
+#: templates/kora/doctor.html templates/kora/sidebar.html ui.py
+msgid "Home"
+msgstr "Início"
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(admins)s admin checked"
+msgid_plural "%(admins)s admins checked"
+msgstr[0] "%(admins)s admin verificado"
+msgstr[1] "%(admins)s admins verificados"
+
+#: templates/kora/doctor.html
+msgid "Row checks were skipped."
+msgstr "As verificações de linhas foram ignoradas."
+
+#: templates/kora/doctor.html
+msgid "Copied"
+msgstr "Copiado"
+
+#: templates/kora/doctor.html
+msgid "To fix"
+msgstr "A corrigir"
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(admins)s admin"
+msgid_plural "%(admins)s admins"
+msgstr[0] "%(admins)s admin"
+msgstr[1] "%(admins)s admins"
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(text)s row"
+msgid_plural "%(text)s rows"
+msgstr[0] "%(text)s linha"
+msgstr[1] "%(text)s linhas"
+
+#: templates/kora/doctor.html
+msgid "No problem found"
+msgstr "Nenhum problema encontrado"
+
+#: templates/kora/doctor.html
+msgid "Health"
+msgstr "Saúde"
+
+#: templates/kora/doctor.html
+msgid "Score of each admin"
+msgstr "Pontuação de cada admin"
+
+#: templates/kora/doctor.html
+msgid "Scores by admin"
+msgstr "Pontuações por admin"
+
+#: templates/kora/doctor.html
+msgid "Findings by severity"
+msgstr "Ocorrências por gravidade"
+
+#: templates/kora/doctor.html
+#, python-format
+msgid "%(total)s finding"
+msgid_plural "%(total)s findings"
+msgstr[0] "%(total)s ocorrência"
+msgstr[1] "%(total)s ocorrências"
+
+#: templates/kora/doctor.html
+msgid "Details"
+msgstr "Detalhes"
+
+#: templates/kora/doctor.html
+msgid "Copy"
+msgstr "Copiar"
+
+#: templates/kora/doctor.html
+msgid "No model is registered in this admin."
+msgstr "Nenhum modelo está registrado nesta administração."
+
+#: templates/kora/filters/date_range.html
+#, python-format
+msgid " By %(filter_title)s "
+msgstr " Por %(filter_title)s "
+
+#: templates/kora/filters/date_range.html
+msgid "From"
+msgstr "De"
+
+#: templates/kora/filters/date_range.html
+msgid "To"
+msgstr "Até"
+
+#: templates/kora/filters/date_range.html
+msgid "Apply"
+msgstr "Aplicar"
+
+#: templates/kora/palette.html
+msgid "Command palette"
+msgstr "Paleta de comandos"
+
+#: templates/kora/palette.html
+msgid "Go to a page or search objects…"
+msgstr "Ir para uma página ou pesquisar objetos…"
+
+#: templates/kora/palette.html
+msgid "Go to a page or search objects"
+msgstr "Ir para uma página ou pesquisar objetos"
+
+#: templates/kora/palette.html
+msgid "Results"
+msgstr "Resultados"
+
+#: templates/kora/sidebar.html
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+#: templates/kora/sidebar.html
+msgid "Filter…"
+msgstr "Filtrar…"
+
+#: templates/kora/sidebar.html
+msgid "Filter navigation items"
+msgstr "Filtrar os itens de navegação"
+
+#: templates/kora/sidebar.html
+msgid "Applications"
+msgstr "Aplicações"
+
+#: ui.py
+#, python-format
+msgid "Add %(model)s"
+msgstr "Adicionar %(model)s"
+
+#: ui.py
+msgid "Switch the theme"
+msgstr "Trocar o tema"
+
+#: ui.py
+msgid "Keyboard shortcuts"
+msgstr "Atalhos de teclado"
+
+#: ui.py
+msgid "Recently viewed"
+msgstr "Vistos recentemente"
+
+#: ui.py
+msgid "Pages"
+msgstr "Páginas"
+
+#: ui.py
+msgid "Actions"
+msgstr "Ações"
+
+#: ui.py
+msgid "Objects"
+msgstr "Objetos"
+
+#: ui.py
+msgid "Searching…"
+msgstr "Pesquisando…"
+
+#: ui.py
+msgid "No results."
+msgstr "Nenhum resultado."
+
+#: ui.py
+msgid "Only the first results are shown: refine your search."
+msgstr "Apenas os primeiros resultados são exibidos: refine a sua pesquisa."
+
+#: ui.py
+msgid "The search failed."
+msgstr "A pesquisa falhou."
+
+#: ui.py
+#, python-format
+msgid "Results: %(count)s"
+msgstr "Resultados: %(count)s"
+
+#: ui.py
+msgid "then"
+msgstr "depois"
+
+#: ui.py
+msgid "Open the command palette"
+msgstr "Abrir a paleta de comandos"
+
+#: ui.py
+msgid "Search the list"
+msgstr "Pesquisar na lista"
+
+#: ui.py
+msgid "Next or previous row"
+msgstr "Linha seguinte ou anterior"
+
+#: ui.py
+msgid "Open the row"
+msgstr "Abrir a linha"
+
+#: ui.py
+msgid "Select the row"
+msgstr "Selecionar a linha"
+
+#: ui.py
+msgid "Quick look at the row"
+msgstr "Visualização rápida da linha"
+
+#: ui.py
+msgid "Add an object"
+msgstr "Adicionar um objeto"
+
+#: ui.py
+msgid "Go to the dashboard"
+msgstr "Ir para o painel"
+
+#: ui.py
+msgid "Save and continue editing"
+msgstr "Salvar e continuar editando"
+
+#: ui.py
+msgid "Show this help"
+msgstr "Mostrar esta ajuda"
+
+#: ui.py
+msgid "Save view"
+msgstr "Salvar visualização"
+
+#: ui.py
+msgid "Filter, search or sort the list, then save it as a view."
+msgstr "Filtre, pesquise ou ordene a lista e depois salve-a como visualização."
+
+#: ui.py
+msgid "View name"
+msgstr "Nome da visualização"
+
+#: ui.py
+msgid "Save"
+msgstr "Salvar"
+
+#: ui.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ui.py
+#, python-format
+msgid "Delete the view %(name)s"
+msgstr "Excluir a visualização %(name)s"
+
+#: ui.py
+#, python-format
+msgid "This list already has %(count)s views: delete one first."
+msgstr "Esta lista já tem %(count)s visualizações: exclua uma primeiro."
+
+#: ui.py
+msgid "Your browser does not let Kora keep views."
+msgstr "O seu navegador não permite que o Kora guarde visualizações."
+
+#: ui.py
+msgid "The related objects could not be loaded."
+msgstr "Não foi possível carregar os objetos relacionados."
+
+#: ui.py
+msgid "Add"
+msgstr "Adicionar"
+
+#: ui.py
+#, python-format
+msgid "Add to %(name)s"
+msgstr "Adicionar a %(name)s"
+
+#: ui.py
+#, python-format
+msgid "Quick look at %(name)s"
+msgstr "Visualização rápida de %(name)s"
+
+#: ui.py
+msgid "Quick look"
+msgstr "Visualização rápida"
+
+#: ui.py
+msgid "The object could not be loaded."
+msgstr "Não foi possível carregar o objeto."
+
+#: ui.py
+msgid "Open"
+msgstr "Abrir"
+
+#: ui.py
+msgid "No field to show."
+msgstr "Nenhum campo para exibir."

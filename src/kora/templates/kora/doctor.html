@@ -40,7 +40,7 @@
             <span class="kora-doctor-tile__name">{{ card.report.name }}</span>
             <span class="kora-doctor-tile__label">{{ card.report.label }}{% if card.report.rows is not None %} · {% blocktranslate count rows=card.report.rows with text=card.report.rows_text %}{{ text }} row{% plural %}{{ text }} rows{% endblocktranslate %}{% endif %}</span>
             <span class="kora-doctor-tile__counts">
-              {% for severity, count in card.counts %}<span class="kora-doctor-badge kora-doctor-badge--{{ severity.name|lower }}">{{ count }} {{ severity.label|lower }}</span>{% endfor %}
+              {% for severity, count in card.counts %}<span class="kora-doctor-badge kora-doctor-badge--{{ severity.name|lower }}">{{ severity.label }} <span class="kora-doctor-badge__count">{{ count }}</span></span>{% endfor %}
             </span>
             <span class="kora-doctor-meter" aria-hidden="true"><span class="kora-doctor-meter__bar kora-doctor--{{ card.level }} kora-fill-{{ card.fill }}"></span></span>
             <span class="kora-doctor-tile__score">{{ card.report.score }}/100</span>
