@@ -17,6 +17,7 @@ KORA = {
     "related_objects": True,  # related objects panel of change pages
     "quick_peek": True,  # quick look from change lists
     "keyboard_shortcuts": True,  # /, j, k, n, ?... and Ctrl+S
+    "customize_dashboard": True,  # reorder and hide dashboard widgets
     "estimated_count_threshold": 100_000,
     "fk_autocomplete_threshold": 500,
     "dashboard_cache_ttl": 300,  # seconds
@@ -35,6 +36,7 @@ KORA = {
 | `saved_views` | `bool` | `True` | Show [saved views](change-lists.md#saved-views) on change lists and in the palette. They are kept in the browser. |
 | `related_objects` | `bool` | `True` | Show the [related objects](change-lists.md#related-objects) panel on change pages. |
 | `quick_peek` | `bool` | `True` | Show the [quick look](change-lists.md#quick-look) button on change list rows. |
+| `customize_dashboard` | `bool` | `True` | Let users [reorder and hide](dashboard.md#arrange-the-dashboard) dashboard widgets. The layout is kept in the browser. |
 | `keyboard_shortcuts` | `bool` | `True` | Enable the [keyboard shortcuts](keyboard.md) (`/`, `j`, `k`, `n`, `?`… and `Ctrl S` on forms). |
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
@@ -102,6 +104,9 @@ filtering applies. Results are cached `dashboard_cache_ttl` seconds, shared by a
 users when the admins use Django's own `get_queryset`, per user otherwise. Call
 `kora.dashboard.invalidate()` to drop every cached result (after a bulk import, for
 instance).
+
+Users can reorder and hide widgets, and you can add your own: see
+[Dashboard](dashboard.md).
 
 ## Command palette
 

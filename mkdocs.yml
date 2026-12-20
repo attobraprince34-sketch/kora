@@ -46,6 +46,7 @@ nav:
   - Getting started: getting-started.md
   - Configuration: configuration.md
   - Performance: performance.md
+  - Dashboard: dashboard.md
   - Lists and objects: change-lists.md
   - Keyboard: keyboard.md
   - Kora Doctor: doctor.md
@@ -67,4 +68,5 @@ nav:
       - adr/0013-saved-views-in-the-browser.md
       - adr/0014-related-objects-and-quick-look.md
       - adr/0015-keyboard-shortcuts.md
+      - adr/0016-customisable-dashboard.md
   - Changelog: changelog.md

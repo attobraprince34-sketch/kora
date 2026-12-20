@@ -199,6 +199,7 @@ See ADR 0008. Modules:
 | `queries.py` | ORM aggregations: rows or sums per day (`TruncDate` in the current time zone), totals, group counts. |
 | `payloads.py` | JSON data of each kind, from the admins' querysets. |
 | `cache.py` | Versioned keys, scope (global / per user), generation counter for `invalidate()`. |
+| `custom.py` | Public API of custom widgets: `KpiWidget`, `DistributionWidget`, `ListWidget`, `register`; payload validation. |
 | `service.py` | `DashboardRequest` (visible admins of a request), `dashboard_view`, `widget_payload`. |
 
 Flow: `each_context` adds a `LazyDashboard` to the `kora` context; only
@@ -265,6 +266,19 @@ of commands `palette.js` knows (`theme`, `shortcuts`, `logout`). Recently viewed
 objects live in `localStorage` (key `kora.recent.<site>.<user pk>`, built by
 `ui.storage_key`), written by `recent.js` from the `data-kora-recent` marker of
 change pages. See ADR 0015 and [Keyboard](keyboard.md).
+
+## 8g. Custom widgets and layouts (`dashboard/custom.py`)
+
+`register` validates a `KpiWidget`, `DistributionWidget` or `ListWidget`
+subclass and stores it by key. `DashboardRequest.layout()` adds
+`custom.allowed_specs(request, visible)`: registered widgets whose `models` are
+all visible and whose `has_permission(request)` is true, as `WidgetSpec`s with a
+`key` (id `custom.<key>`). The widget endpoint finds them in that layout and
+calls `Widget.payload`, which formats and validates the developer's values,
+cached per user. Layouts (order and hidden ids) live in `localStorage`, key
+`kora.layout.<site>.<user pk>` (`ui.storage_key`), applied by
+`dashboard-layout.js` before any widget is fetched. See ADR 0016 and
+[Dashboard](dashboard.md).
 
 ## 9. Security model
 

@@ -31,7 +31,7 @@ the line and you are back to the stock admin.
 | | |
 |---|---|
 | **Theme** | One calm design in light and dark on Django's own toggle: icon rail sidebar, a login page with a mascot, your logo and an accent colour every other colour derives from. WCAG 2.2 AA contrast for any accent. |
-| **Dashboard** | KPI cards with trends, the period's activity, distribution rings, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. |
+| **Dashboard** | KPI cards with trends, the period's activity, distribution rings, a top list and recent actions, chosen automatically from your models. Lazy, cached, permission-scoped. Users drag and hide widgets; you add your own in a few lines of Python. |
 | **Command palette** | `Ctrl+K` / `⌘K`: jump to any page, reopen recently viewed objects, run commands (theme, log out…), search objects across every admin that declares `search_fields`. |
 | **Keyboard** | `j` / `k` through list rows, `x` to select, `p` for a quick look, `n` to add, `/` to search, `Ctrl+S` to save, `?` for the list. |
 | **Lists and objects** | Date filters with a "from … to …" range next to Django's shortcuts; saved views (filters, search and ordering under a name, also in `Ctrl+K`); a quick look at any row without leaving the list; and on change pages, the related objects with their count and a link to them. |

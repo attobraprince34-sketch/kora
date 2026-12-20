@@ -29,6 +29,7 @@ No `urls.py` change, no base class, no setting, no migration.
   brand, logo and accent colour, WCAG 2.2 AA contrast whatever the accent.
 * **Dashboard**: KPI cards, activity curve, donuts, top list and recent actions,
   chosen from your models, loaded lazily and only for what each user may see.
+  Users reorder and hide widgets; you add your own. See [Dashboard](dashboard.md).
 * **Command palette** (`Ctrl+K` / `⌘K`): every page, plus object search in the
   admins that declare `search_fields`, recently viewed objects and commands.
 * **Keyboard**: `j` / `k` through rows, `x`, `p`, `n`, `/`, `Ctrl+S` and `?`.
