@@ -1,0 +1,275 @@
+/* One object: the related objects panel of change pages and the quick look. */
+
+/* Related objects: a card after the inlines, one line per relation. */
+body.kora .kora-related {
+  margin: var(--kora-space-5) 0 0;
+  padding: var(--kora-pad-y) var(--kora-pad-x);
+  border: 1px solid var(--kora-card-border);
+  border-radius: var(--kora-radius);
+  background: var(--kora-card-bg);
+  box-shadow: var(--kora-card-shadow);
+}
+
+body.kora #content .kora-related__title {
+  margin: 0 0 var(--kora-space-3);
+  padding: 0;
+  background: none;
+  color: var(--kora-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+body.kora .kora-related__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--kora-space-2);
+  margin: 0;
+  padding: 0;
+}
+
+body.kora .kora-related__item {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--kora-border);
+  border-radius: var(--kora-radius-sm);
+  background: var(--kora-surface);
+}
+
+body.kora #content .kora-related__link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kora-space-3);
+  min-width: 0;
+  padding: 10px var(--kora-space-3);
+  border-radius: var(--kora-radius-sm);
+  color: var(--kora-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.kora #content .kora-related__link:hover {
+  background: var(--kora-surface-2);
+}
+
+body.kora .kora-related__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.kora .kora-related__count {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--kora-accent-soft);
+  color: var(--kora-accent-text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.kora #content .kora-related__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: var(--kora-space-2);
+  padding: 4px 8px;
+  border-radius: var(--kora-radius-sm);
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.kora #content .kora-related__add:hover {
+  background: var(--kora-surface-2);
+  color: var(--kora-accent-text);
+}
+
+body.kora .kora-related__add .kora-icon {
+  width: 14px;
+  height: 14px;
+}
+
+body.kora .kora-related__status {
+  margin: 0;
+  color: var(--kora-danger);
+  font-size: 0.8125rem;
+}
+
+body.kora .kora-related__status:empty {
+  display: none;
+}
+
+/* Quick look: an eye button after the row's link, then a side panel. */
+body.kora .kora-peek-button {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px 0 -4px 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--kora-muted);
+  vertical-align: middle;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--kora-transition), background var(--kora-transition);
+}
+
+body.kora #result_list tr:hover .kora-peek-button,
+body.kora .kora-peek-button:focus-visible {
+  opacity: 1;
+}
+
+body.kora .kora-peek-button:hover {
+  background: var(--kora-accent-soft);
+  color: var(--kora-accent-text);
+}
+
+body.kora .kora-peek-button .kora-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: none) {
+  body.kora .kora-peek-button {
+    opacity: 1;
+  }
+}
+
+body.kora .kora-peek {
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--kora-border);
+  background: var(--kora-surface);
+  color: var(--kora-text);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.2);
+}
+
+body.kora .kora-peek[open] {
+  display: flex;
+  flex-direction: column;
+  animation: kora-peek-in 220ms var(--kora-ease) both;
+}
+
+@keyframes kora-peek-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+body.kora .kora-peek::backdrop {
+  background: rgb(12 12 16 / 0.32);
+}
+
+body.kora .kora-peek__head {
+  display: flex;
+  align-items: center;
+  gap: var(--kora-space-3);
+  padding: var(--kora-space-4) var(--kora-space-5);
+  border-bottom: 1px solid var(--kora-border);
+}
+
+body.kora .kora-peek__title {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--kora-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.kora .kora-peek__close {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--kora-muted);
+  cursor: pointer;
+}
+
+body.kora .kora-peek__close:hover {
+  background: var(--kora-surface-2);
+  color: var(--kora-text);
+}
+
+body.kora .kora-peek__body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--kora-space-4) var(--kora-space-5);
+}
+
+body.kora .kora-peek__fields {
+  display: grid;
+  gap: var(--kora-space-4);
+  margin: 0;
+}
+
+body.kora .kora-peek__field {
+  padding-bottom: var(--kora-space-3);
+  border-bottom: 1px solid var(--kora-border);
+}
+
+body.kora .kora-peek__field:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+body.kora .kora-peek__fields dt {
+  margin: 0;
+  color: var(--kora-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.kora .kora-peek__fields dd {
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--kora-text);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+body.kora .kora-peek__status {
+  margin: 0;
+  color: var(--kora-muted);
+}
+
+/* The id outweighs Django's underline of links (#header a in its :not()). */
+body.kora #kora-peek .kora-peek__open:link,
+body.kora #kora-peek .kora-peek__open:visited {
+  margin: var(--kora-space-4) var(--kora-space-5);
+  align-self: flex-start;
+  border-color: transparent;
+  background: var(--kora-accent);
+  color: var(--kora-accent-fg);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.kora .kora-peek[open] {
+    animation: none;
+  }
+}

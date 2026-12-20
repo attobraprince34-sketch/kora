@@ -214,3 +214,28 @@ def test_date_range_filter(admin_page: Page, monkeypatch: pytest.MonkeyPatch) ->
     form.get_by_role("button", name="Apply").click()
     expect(admin_page.locator("#result_list tbody tr")).to_have_count(2)  # 0 and 5 days old
     assert "created_at__to" not in admin_page.url  # the empty date is left out
+
+
+def test_related_objects_panel(admin_page: Page) -> None:
+    base = admin_page.url
+    admin_page.goto(base + "testapp/customer/")
+    admin_page.get_by_role("link", name="Ada Tester", exact=True).click()
+    panel = admin_page.get_by_role("region", name="Related objects")
+    expect(panel).to_be_visible()
+    expect(panel.get_by_role("link", name=re.compile(r"^Orders\s*1$"))).to_be_visible()
+    panel.get_by_role("link", name=re.compile("^Orders")).click()
+    expect(admin_page.locator("#result_list tbody tr")).to_have_count(1)
+
+
+def test_quick_look_from_a_change_list(admin_page: Page) -> None:
+    admin_page.goto(admin_page.url + "testapp/order/")
+    first = admin_page.locator("#result_list tbody tr").first
+    first.get_by_role("button", name=re.compile("^Quick look at ")).click()
+    dialog = admin_page.get_by_role("dialog")
+    expect(dialog).to_be_visible()
+    expect(dialog.locator("dt", has_text="Customer")).to_be_visible()
+    expect(dialog.get_by_role("link", name="Open")).to_have_attribute(
+        "href", re.compile(r"/change/$")
+    )
+    admin_page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()

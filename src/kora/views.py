@@ -14,6 +14,7 @@ from django.utils.translation import gettext
 from kora.conf import get_settings
 from kora.dashboard import DEFAULT_RANGE, RANGES, widget_payload
 from kora.doctor import Severity, diagnose
+from kora.objects import find_object, peek, related_groups
 from kora.search import MAX_TERM_LENGTH as MAX_SEARCH_LENGTH
 from kora.search import (
     MIN_TERM_LENGTH,
@@ -32,6 +33,9 @@ _IDENTIFIER: Final = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,99}")
 _WIDGET_ID: Final = re.compile(r"[a-z0-9_]{1,100}(?:\.[a-z0-9_]{1,100}){0,3}")
 _WIDGET_PARAMETERS: Final = frozenset({"range"})
 _SEARCH_PARAMETERS: Final = frozenset({"q"})
+_OBJECT_PARAMETERS: Final = frozenset({"model", "id"})
+_MODEL_LABEL: Final = re.compile(r"([A-Za-z_][A-Za-z0-9_]{0,99})\.([A-Za-z_][A-Za-z0-9_]{0,99})")
+MAX_OBJECT_ID_LENGTH: Final = 255
 MAX_TERM_LENGTH: Final = 100
 MAX_PAGE: Final = 100
 
@@ -118,6 +122,50 @@ def global_search(request: HttpRequest, *, site: AdminSite) -> JsonResponse:
                 {"label": hit.label, "model": hit.model, "url": hit.url} for hit in result.hits
             ],
             "truncated": result.truncated,
+        }
+    )
+
+
+def _object_reference(request: HttpRequest) -> tuple[str, str, str]:
+    """Read ``model`` (``app_label.model_name``) and ``id`` (quoted as in admin URLs)."""
+    if set(request.GET) - _OBJECT_PARAMETERS:
+        message = "Unknown parameter."
+        raise BadRequest(message)
+    label = _MODEL_LABEL.fullmatch(request.GET.get("model", ""))
+    object_id = request.GET.get("id", "")
+    if label is None or not 1 <= len(object_id) <= MAX_OBJECT_ID_LENGTH:
+        message = "Invalid object reference."
+        raise BadRequest(message)
+    return label.group(1), label.group(2), object_id
+
+
+def related_objects(request: HttpRequest, *, site: AdminSite) -> JsonResponse:
+    """Count the objects pointing to one object, per relation the user may see."""
+    if not get_settings().related_objects:
+        raise Http404
+    model_admin, obj = find_object(request, site, *_object_reference(request))
+    groups = related_groups(request, site, model_admin, obj)
+    return JsonResponse(
+        {
+            "groups": [
+                {"label": g.label, "count": g.count, "url": g.url, "addUrl": g.add_url}
+                for g in groups
+            ]
+        }
+    )
+
+
+def quick_peek(request: HttpRequest, *, site: AdminSite) -> JsonResponse:
+    """Show the fields of one object, as on its change page, in plain text."""
+    if not get_settings().quick_peek:
+        raise Http404
+    model_admin, obj = find_object(request, site, *_object_reference(request))
+    result = peek(request, site, model_admin, obj)
+    return JsonResponse(
+        {
+            "title": result.title,
+            "url": result.url,
+            "fields": [{"label": f.label, "value": f.value} for f in result.fields],
         }
     )
 

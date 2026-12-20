@@ -149,12 +149,40 @@ def views_context(key: str) -> dict[str, object]:
     }
 
 
-def _doctor_url(site: AdminSite) -> str:
-    """URL of the Kora Doctor page of ``site``; empty if its URLs are not installed."""
+def _kora_url(site: AdminSite, name: str) -> str:
+    """Return the URL of a Kora view on ``site``; empty if its URLs are not installed."""
     try:
-        return reverse(f"{site.name}:kora_doctor", current_app=site.name)
+        return reverse(f"{site.name}:{name}", current_app=site.name)
     except NoReverseMatch:
         return ""
+
+
+def related_context(url: str) -> dict[str, object]:
+    """Build the data of the related objects panel, for ``related.js``."""
+    return {
+        "url": url,
+        "strings": {
+            "error": gettext("The related objects could not be loaded."),
+            "add": gettext("Add"),
+            "addTo": gettext("Add to %(name)s"),
+        },
+    }
+
+
+def peek_context(url: str) -> dict[str, object]:
+    """Build the data of the quick look, for ``peek.js``."""
+    return {
+        "url": url,
+        "strings": {
+            "button": gettext("Quick look at %(name)s"),
+            "title": gettext("Quick look"),
+            "close": gettext("Close"),
+            "loading": gettext("Loading…"),
+            "error": gettext("The object could not be loaded."),
+            "open": gettext("Open"),
+            "empty": gettext("No field to show."),
+        },
+    }
 
 
 def build_ui_context(
@@ -175,7 +203,7 @@ def build_ui_context(
         "icons": _static_or_empty("kora/icons.svg"),
     }
     if settings.doctor and getattr(getattr(request, "user", None), "is_superuser", False):
-        context["doctor_url"] = _doctor_url(site)
+        context["doctor_url"] = _kora_url(site, "kora_doctor")
     if request is not None and settings.dashboard:
         context["dashboard"] = LazyDashboard(request, site, settings)
     if available_apps:
@@ -183,6 +211,12 @@ def build_ui_context(
             annotate_icons(site, available_apps)
         except Exception:
             logger.exception("Kora could not choose the model icons.")
+    related_url = _kora_url(site, "kora_related") if settings.related_objects else ""
+    if related_url:
+        context["related"] = related_context(related_url)
+    peek_url = _kora_url(site, "kora_peek") if settings.quick_peek else ""
+    if peek_url:
+        context["peek"] = peek_context(peek_url)
     key = views_key(site, request) if settings.saved_views else ""
     if key:
         context["views"] = views_context(key)

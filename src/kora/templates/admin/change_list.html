@@ -4,6 +4,9 @@
 {% block search %}{{ block.super }}{% if kora.views and not is_popup %}
 <nav class="kora-views" data-kora-views data-kora-views-title="{{ cl.opts.verbose_name_plural|capfirst }}" aria-label="{% translate 'Saved views' %}"></nav>
 {{ kora.views|json_script:"kora-views-data" }}
+{% endif %}{% if kora.peek and not is_popup %}
+<div hidden data-kora-peek data-model="{{ cl.opts.app_label }}.{{ cl.opts.model_name }}"></div>
+{{ kora.peek|json_script:"kora-peek-data" }}
 {% endif %}{% endblock %}
 
 {% block pagination %}{{ block.super }}{% if kora and cl.paginator.is_estimated %}

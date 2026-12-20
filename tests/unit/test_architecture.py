@@ -25,6 +25,7 @@ LAYERS: dict[str, int] = {
     "augment": 3,
     "dashboard": 3,
     "doctor": 3,
+    "objects": 3,
     "search": 3,
     "checks": 4,
     "views": 4,

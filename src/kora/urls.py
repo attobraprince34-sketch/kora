@@ -32,6 +32,16 @@ def kora_urlpatterns(site: AdminSite) -> list[URLPattern]:
             name="kora_doctor",
         ),
         path(
+            "kora/related/",
+            site.admin_view(partial(views.related_objects, site=site)),
+            name="kora_related",
+        ),
+        path(
+            "kora/peek/",
+            site.admin_view(partial(views.quick_peek, site=site)),
+            name="kora_peek",
+        ),
+        path(
             "kora/search/",
             site.admin_view(partial(views.global_search, site=site)),
             name="kora_search",

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:41+0000\n"
+"POT-Creation-Date: 2026-12-20 10:15+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: en\n"
@@ -15,11 +15,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: augment/features/csv_export.py dashboard/payloads.py
+#: augment/features/csv_export.py dashboard/payloads.py objects/peek.py
 msgid "Yes"
 msgstr ""
 
-#: augment/features/csv_export.py dashboard/payloads.py
+#: augment/features/csv_export.py dashboard/payloads.py objects/peek.py
 msgid "No"
 msgstr ""
 
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Recent activity"
 msgstr ""
 
-#: dashboard/payloads.py
+#: dashboard/payloads.py objects/peek.py
 msgid "Unknown"
 msgstr ""
 
@@ -233,7 +233,7 @@ msgstr ""
 msgid "No problem found."
 msgstr ""
 
-#: templates/admin/base.html
+#: templates/admin/base.html ui.py
 msgid "Close"
 msgstr ""
 
@@ -259,6 +259,10 @@ msgstr ""
 
 #: templates/admin/base.html
 msgid "Log out"
+msgstr ""
+
+#: templates/admin/change_form.html
+msgid "Related objects"
 msgstr ""
 
 #: templates/admin/change_list.html ui.py
@@ -315,7 +319,7 @@ msgstr[1] ""
 msgid "All time"
 msgstr ""
 
-#: templates/kora/dashboard/widget.html
+#: templates/kora/dashboard/widget.html ui.py
 msgid "Loading…"
 msgstr ""
 
@@ -465,4 +469,38 @@ msgstr ""
 
 #: ui.py
 msgid "Your browser does not let Kora keep views."
+msgstr ""
+
+#: ui.py
+msgid "The related objects could not be loaded."
+msgstr ""
+
+#: ui.py
+msgid "Add"
+msgstr ""
+
+#: ui.py
+#, python-format
+msgid "Add to %(name)s"
+msgstr ""
+
+#: ui.py
+#, python-format
+msgid "Quick look at %(name)s"
+msgstr ""
+
+#: ui.py
+msgid "Quick look"
+msgstr ""
+
+#: ui.py
+msgid "The object could not be loaded."
+msgstr ""
+
+#: ui.py
+msgid "Open"
+msgstr ""
+
+#: ui.py
+msgid "No field to show."
 msgstr ""

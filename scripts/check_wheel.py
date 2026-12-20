@@ -29,6 +29,8 @@ REQUIRED = {
     "kora/templates/kora/palette.html",
     "kora/templates/kora/doctor.html",
     "kora/templates/kora/filters/date_range.html",
+    "kora/templates/admin/change_form.html",
+    "kora/objects/peek.py",
     "kora/filters.py",
     "kora/management/commands/kora_doctor.py",
     "kora/locale/fr/LC_MESSAGES/django.mo",

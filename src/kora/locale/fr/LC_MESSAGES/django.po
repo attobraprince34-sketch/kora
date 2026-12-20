@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-kora\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:41+0000\n"
+"POT-Creation-Date: 2026-12-20 10:15+0000\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: django-kora maintainers\n"
 "Language-Team: fr\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
 "1000000 == 0 ? 1 : 2;\n"
 
-#: augment/features/csv_export.py dashboard/payloads.py
+#: augment/features/csv_export.py dashboard/payloads.py objects/peek.py
 msgid "Yes"
 msgstr "Oui"
 
-#: augment/features/csv_export.py dashboard/payloads.py
+#: augment/features/csv_export.py dashboard/payloads.py objects/peek.py
 msgid "No"
 msgstr "Non"
 
@@ -52,7 +52,7 @@ msgstr "Top %(related)s par %(model)s"
 msgid "Recent activity"
 msgstr "Activité récente"
 
-#: dashboard/payloads.py
+#: dashboard/payloads.py objects/peek.py
 msgid "Unknown"
 msgstr "Inconnu"
 
@@ -251,7 +251,7 @@ msgstr ""
 msgid "No problem found."
 msgstr "Aucun problème trouvé."
 
-#: templates/admin/base.html
+#: templates/admin/base.html ui.py
 msgid "Close"
 msgstr "Fermer"
 
@@ -278,6 +278,10 @@ msgstr "Modifier le mot de passe"
 #: templates/admin/base.html
 msgid "Log out"
 msgstr "Déconnexion"
+
+#: templates/admin/change_form.html
+msgid "Related objects"
+msgstr "Objets liés"
 
 #: templates/admin/change_list.html ui.py
 msgid "Saved views"
@@ -336,7 +340,7 @@ msgstr[2] "%(days)s jours"
 msgid "All time"
 msgstr "Depuis le début"
 
-#: templates/kora/dashboard/widget.html
+#: templates/kora/dashboard/widget.html ui.py
 msgid "Loading…"
 msgstr "Chargement…"
 
@@ -488,3 +492,37 @@ msgstr "Cette liste a déjà %(count)s vues : supprimez-en une d'abord."
 #: ui.py
 msgid "Your browser does not let Kora keep views."
 msgstr "Votre navigateur ne permet pas à Kora de garder les vues."
+
+#: ui.py
+msgid "The related objects could not be loaded."
+msgstr "Les objets liés n’ont pas pu être chargés."
+
+#: ui.py
+msgid "Add"
+msgstr "Ajouter"
+
+#: ui.py
+#, python-format
+msgid "Add to %(name)s"
+msgstr "Ajouter dans %(name)s"
+
+#: ui.py
+#, python-format
+msgid "Quick look at %(name)s"
+msgstr "Aperçu de %(name)s"
+
+#: ui.py
+msgid "Quick look"
+msgstr "Aperçu"
+
+#: ui.py
+msgid "The object could not be loaded."
+msgstr "L’objet n’a pas pu être chargé."
+
+#: ui.py
+msgid "Open"
+msgstr "Ouvrir"
+
+#: ui.py
+msgid "No field to show."
+msgstr "Aucun champ à afficher."

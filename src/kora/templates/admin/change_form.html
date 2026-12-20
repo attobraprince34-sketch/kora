@@ -1,0 +1,11 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls %}
+
+{% block after_related_objects %}{{ block.super }}{% if kora.related and change and original and not is_popup %}
+<section class="kora-related" data-kora-related data-model="{{ opts.app_label }}.{{ opts.model_name }}" data-id="{{ original.pk|admin_urlquote }}" aria-labelledby="kora-related-title" hidden>
+  <h2 id="kora-related-title" class="kora-related__title">{% translate 'Related objects' %}</h2>
+  <ul class="kora-related__list"></ul>
+  <p class="kora-related__status" role="status"></p>
+</section>
+{{ kora.related|json_script:"kora-related-data" }}
+{% endif %}{% endblock %}
