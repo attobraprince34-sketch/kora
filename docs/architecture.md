@@ -35,6 +35,7 @@ flowchart TD
     subgraph Services["Service layer"]
         D[dashboard/]
         S[search/]
+        DR[doctor/]
         A[augment/ engine + features]
     end
     subgraph Foundation["Foundation layer"]
@@ -52,6 +53,7 @@ flowchart TD
     A --> I & DB & P
     D --> I & DB & PERM
     S --> I & PERM
+    DR --> I & DB
     P --> DB
     I --> X
     DB --> X
@@ -222,6 +224,16 @@ queries, in `label_lower` order, at most 10 visible admins that declare
 `has_view_permission(request, obj)`. Each model runs in a savepoint; a failure is
 logged and skipped. See ADR 0009.
 
+## 8c. Kora Doctor (`doctor/`)
+
+`diagnose(site, settings, request)` runs the static rules (admin options, model
+indexes, table sizes from `approximate_count`) and, given a request, the row
+checks: `probe` builds the real change list, renders 5 rows and records queries
+with `connection.execute_wrapper`, in a transaction that is always rolled back.
+Every rule is isolated (a failure is logged and skipped). Entry points:
+`manage.py kora_doctor` (layer `management`) and the superuser-only
+`/admin/kora/doctor/` view. See ADR 0012 and [Kora Doctor](doctor.md).
+
 ## 9. Security model
 
 * Every Kora view is registered through `admin_site.admin_view(...)` (staff login,
@@ -264,4 +276,5 @@ templates (`kora/locale/{en,fr}`); the scripts carry none.
 | Augmentation | exception for a model/feature | original admin kept / feature dropped |
 | Counting | catalog query fails | real `count()` |
 | Widget endpoint | query error | JSON `{"error": ...}` → error state in the card; page still renders |
+| Kora Doctor | a rule or a probe raises | finding skipped and logged; the rest of the report is produced |
 | Template context | `kora` key missing (other AdminSite, or `build_ui_context` failed and was logged) | templates render `{{ block.super }}`, i.e. stock Django |

@@ -9,9 +9,10 @@ Kora works without any configuration. Everything below is optional.
 KORA = {
     "brand": "My project",  # default: admin.site.site_header
     "logo": "img/logo.svg",  # static path, default: none
-    "accent": "#18181b",  # accent colour, #rgb or #rrggbb
+    "accent": "#2f5bea",  # accent colour, #rgb or #rrggbb
     "dashboard": True,  # replace the admin index with the dashboard
     "command_palette": True,  # Ctrl+K / Cmd+K palette
+    "doctor": True,  # Kora Doctor page for superusers
     "estimated_count_threshold": 100_000,
     "fk_autocomplete_threshold": 500,
     "dashboard_cache_ttl": 300,  # seconds
@@ -23,9 +24,10 @@ KORA = {
 |---|---|---|---|
 | `brand` | non-empty `str` or `None` | `None` | Name shown in the sidebar. `None` uses `admin.site.site_header`. |
 | `logo` | non-empty `str` or `None` | `None` | Static file path of the logo. |
-| `accent` | `"#rgb"` / `"#rrggbb"` | `"#18181b"` | Accent colour, any value. The default graphite is neutral, so it suits any brand; set your brand colour to make the admin yours. Kora derives every colour of the interface from it, per theme: fills, button and link text that reach WCAG AA on every background, the sidebar and the chart series (ADR 0010, ADR 0011). |
+| `accent` | `"#rgb"` / `"#rrggbb"` | `"#2f5bea"` | Accent colour, any value. The default night blue is calm and suits most brands; set your brand colour to make the admin yours. Kora derives every colour of the interface from it, per theme: fills, button and link text that reach WCAG AA on every background, the sidebar and the chart series (ADR 0010, ADR 0011). |
 | `dashboard` | `bool` | `True` | Enable the dashboard on the admin index. |
 | `command_palette` | `bool` | `True` | Enable the command palette. |
+| `doctor` | `bool` | `True` | Show the [Kora Doctor](doctor.md) page to superusers. The `kora_doctor` command works either way. |
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. `0` disables the cache. |

@@ -22,17 +22,21 @@ themes.
 * **One design, no variants.** Kora ships one layout and one font: Outfit, a
   variable woff2 under the SIL OFL, latin subset. Inter is dropped. The page has
   no gradient: bands, cards, marks and avatars are flat colours.
-* **A neutral default.** The default accent is graphite (`#18181b`, light grey
-  `#e4e4e7` in the dark theme): the admin then suits any project's brand, the way
-  Django's own blue does. Shades of an accent this close to black or white only
-  have room towards the surface, so chart series spread over that range instead.
+* **A calm default.** The default accent is a night blue (`#2f5bea`, brighter
+  `#5b7cfa` in the dark theme): like Django's own blue, it suits most projects'
+  brands. An accent close to black or white only has room for shades towards the
+  surface, so its chart series spread over that range instead.
 * **Every colour derives from `KORA["accent"]`.** `kora/design.py` computes the
   tokens of each theme from the accent:
   * a fill visible at 3:1 on the page;
   * a second accent tone and a soft tint;
   * button text and link text reaching 4.5:1 on every background;
   * the sidebar colours;
-  * five chart series, all shades of the accent.
+  * five chart series: the accent, green, a light shade of the accent, red and a
+    deep shade. Green and red are never neighbours and differ in lightness, so
+    colour-blind readers still tell them apart (`test_design.py` checks every
+    pair under simulated protanopia, deuteranopia and tritanopia). An accent of
+    the same hue as the green or the red takes an accent shade in that slot.
 
   The pure colour arithmetic (mixing, luminance, contrast ratio) lives in
   `kora/colors.py`, layer 0. The tokens travel as one `<meta name="kora-design">`
@@ -47,7 +51,8 @@ themes.
   * KPI trends as a filled SVG area.
 
   Every mark announces its value; the activity chart has a data table one Tab
-  away.
+  away. KPI variations are green when the count rises and red when it falls; the
+  signed number says the same thing.
 * **Model icons.** A Lucide SVG sprite (`icons.svg`, ISC licence) provides the
   sidebar icons. `kora/icons.py` guesses an icon from the model's name, and
   `ModelAdmin.kora_icon` overrides the guess.
@@ -65,7 +70,7 @@ themes.
   stays readable, and the tests prove it.
 * Removing uPlot saves about 50 KB. The figures follow the theme without
   redrawing, but each new chart type has to be written by hand.
-* Projects that relied on the default indigo accent (`#4f46e5`) now get graphite.
+* Projects that relied on the default indigo accent (`#4f46e5`) now get night blue.
   They can set `KORA["accent"]` to keep indigo.
 * This ADR supersedes the part of ADR 0010 that put the colour computations in
   `kora/ui.py`; the WCAG targets of ADR 0010 are unchanged.

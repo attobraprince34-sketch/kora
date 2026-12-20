@@ -6,6 +6,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Kora Doctor (ADR 0012): `manage.py kora_doctor` and a page for superusers
+  (user menu, `/admin/kora/doctor/`) audit every `ModelAdmin`. They report
+  missing indexes on filters and ordering, substring searches on large tables,
+  columns and `__str__` methods that query for every row, models absent from the
+  search, and relation filters over large tables. Each finding has a stable code,
+  a severity, a health score and the code that fixes it. `--format json` and
+  `--fail-on` support CI. New setting `KORA["doctor"]`.
+- Model icons in the sidebar, from a bundled Lucide sprite: guessed from model
+  names, or chosen with `ModelAdmin.kora_icon`.
+
 ### Changed
 
 - New design (ADR 0011): an icon rail sidebar that expands to labels, a greeting
@@ -13,19 +25,17 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   stacked columns, distributions as solid rings, a ranked top list and a compact
   activity table. Flat colours only, no gradients. Outfit replaces Inter.
 - Every colour now derives from `KORA["accent"]` (`kora.design`), with WCAG AA
-  contrast for any accent in both themes. The default accent is a neutral
-  graphite, `#18181b` (light grey in the dark theme), that suits any brand. It was
+  contrast for any accent in both themes. The default accent is a calm night
+  blue, `#2f5bea` (`#5b7cfa` in the dark theme), that suits most brands. It was
   indigo `#4f46e5`.
+- Charts use the accent, green and red (with accent shades), checked for
+  colour-blind readers. KPI variations are green when they rise and red when
+  they fall, and the Kora Doctor score ring turns green when healthy.
 - Login page: two flat bands, a centred card and a mascot that follows the
   username and covers its eyes while the password is typed. The page also has a
   show / hide password button and a Caps Lock warning.
 - The asset budget is now checked per page (CSS, JS, icons and font < 200 KB). The
   dashboard script is a separate file, loaded only on the index.
-
-### Added
-
-- Model icons in the sidebar, from a bundled Lucide sprite: guessed from model
-  names, or chosen with `ModelAdmin.kora_icon`.
 
 ### Removed
 

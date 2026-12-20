@@ -46,6 +46,7 @@ nav:
   - Getting started: getting-started.md
   - Configuration: configuration.md
   - Performance: performance.md
+  - Kora Doctor: doctor.md
   - Architecture: architecture.md
   - Development: development.md
   - Decisions:
@@ -60,4 +61,5 @@ nav:
       - adr/0009-command-palette-and-csv-export.md
       - adr/0010-accessible-colours-i18n-and-e2e.md
       - adr/0011-single-design-derived-colours.md
+      - adr/0012-kora-doctor.md
   - Changelog: changelog.md
