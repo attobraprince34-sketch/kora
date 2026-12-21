@@ -79,3 +79,4 @@ nav:
       - "0016 Custom dashboard widgets": adr/0016-customisable-dashboard.md
       - "0017 Excel export": adr/0017-excel-export.md
       - "0018 Releases with trusted publishing": adr/0018-release-with-trusted-publishing.md
+      - "0019 Image thumbnails and previews": adr/0019-image-thumbnails-and-previews.md

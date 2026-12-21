@@ -13,7 +13,7 @@ and large-table performance fixes. You keep your `ModelAdmin` classes as they ar
 
 ![Kora dashboard](https://raw.githubusercontent.com/attobraprince34-sketch/kora/main/docs/images/dashboard-light.png)
 
-> **Status: 0.2.0, alpha.** Django 4.2 to 6.1, Python 3.10 to 3.14, SQLite, PostgreSQL,
+> **Status: 0.3.0, alpha.** Django 4.2 to 6.1, Python 3.10 to 3.14, SQLite, PostgreSQL,
 > MySQL/MariaDB.
 
 ## Install
@@ -42,6 +42,7 @@ the line and you are back to the stock admin.
 | **Command palette** | `Ctrl+K` / `⌘K`: jump to any page, reopen recently viewed objects, run commands (theme, log out…), search objects across every admin that declares `search_fields`. |
 | **Keyboard** | `j` / `k` through list rows, `x` to select, `p` for a quick look, `n` to add, `/` to search, `Ctrl+S` to save, `?` for the list. |
 | **Lists and objects** | Date filters with a "from … to …" range next to Django's shortcuts; saved views (filters, search and ordering under a name, also in `Ctrl+K`); a quick look at any row without leaving the list; and on change pages, the related objects with their count and a link to them. |
+| **Images** | Models with an `ImageField` get a thumbnail column in their lists, a preview on their forms (also in inlines, and before saving a new image) and in the quick look. No resizing, no dependency; give a lighter URL with `kora_image_url`. |
 | **CSV and Excel export** | "Export as CSV" (streamed) and "Export as Excel" (a real `.xlsx` with typed cells, bold frozen header and filters, no dependency) on every change list, with its columns. |
 | **Kora Doctor** | `manage.py kora_doctor` (and a page for superusers) audits every admin: missing indexes, columns that query for every row, slow searches, unsearchable models. Each problem comes with the code that fixes it. |
 | **Large tables** | No `COUNT(*)` on big unfiltered lists (database estimates), relations joined automatically (no N+1), autocomplete instead of 100,000-option `<select>`s, in forms and inlines. On the demo, a form with a 20,000-customer foreign key renders in 40 ms instead of 2 s ([benchmarks](https://attobraprince34-sketch.github.io/kora/benchmarks/)). |

@@ -1,10 +1,37 @@
 # Lists and objects
 
-Kora adds date filters with a range, saved views and a quick look to change
-lists, and a related objects panel to change pages. None of them needs any
-configuration.
+Kora adds image thumbnails, date filters with a range, saved views and a quick
+look to change lists, and image previews and a related objects panel to change
+pages. None of them needs any configuration.
 
 ![A change list with Kora](images/change-list.png)
+
+## Images
+
+A model with an `ImageField` shows its images without any code (ADR 0019):
+
+* **Change list:** a 40 × 40 thumbnail in the first column, linked to the object
+  like its name. Only when `list_display` is Django's default; a list whose
+  columns you chose stays as it is. CSV and Excel exports write the image's path.
+* **Change form:** the stored image above Django's file input, for every
+  `ImageField` of the form and of its inlines. A newly chosen image is shown
+  before the form is saved; ticking **Clear** dims it.
+* **Quick look:** the image above the fields, when the form shows the image
+  field.
+
+```python
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    kora_image_field = "photo"  # the first ImageField by default; None for none
+
+    def kora_image_url(self, obj):  # optional: a lighter image for lists
+        return obj.photo_small.url if obj.photo_small else None
+```
+
+Kora does not resize images (that would need Pillow and storage): lists load the
+stored files lazily, at a small size. Give `kora_image_url` a resized version
+when the originals are heavy. Disable with the feature keys `image_thumbnails`
+(lists) and `image_preview` (forms), see [Configuration](configuration.md).
 
 ## Date ranges
 
