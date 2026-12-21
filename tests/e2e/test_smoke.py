@@ -324,7 +324,11 @@ def test_thumbnail_column_and_quick_look(admin_page: Page) -> None:
     expect(button).to_have_count(1)
     expect(row.locator(".field-__str__ .kora-peek-button")).to_have_count(1)
     button.click()
-    expect(admin_page.get_by_role("dialog")).to_be_visible()
+    dialog = admin_page.get_by_role("dialog")
+    expect(dialog).to_be_visible()
+    expect(dialog.locator("img.kora-peek__image")).to_have_attribute(
+        "src", "/static/kora/icons.svg"
+    )
 
 
 def test_image_preview_on_the_form(admin_page: Page) -> None:

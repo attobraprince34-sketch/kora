@@ -167,6 +167,7 @@ def quick_peek(request: HttpRequest, *, site: AdminSite) -> JsonResponse:
             "title": result.title,
             "url": result.url,
             "fields": [{"label": f.label, "value": f.value} for f in result.fields],
+            "image": result.image,
         }
     )
 

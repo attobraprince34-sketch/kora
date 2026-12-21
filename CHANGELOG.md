@@ -17,6 +17,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   inlines, shows the stored image above Django's file input, and the newly
   chosen image before saving. Widgets set by `formfield_overrides` are kept.
   Feature `image_preview`.
+- The quick look shows the object's image above its fields, when the change form
+  shows the image field (or the admin gives one with `kora_image_url`).
 - The demo's products have images, drawn by `seed_demo`.
 
 ### Fixed

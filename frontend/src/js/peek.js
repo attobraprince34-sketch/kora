@@ -2,7 +2,8 @@
  * Quick look from change lists: a button next to each row's change link opens a
  * side panel (native modal <dialog>: focus trapped, Escape closes, focus goes
  * back to the button) with the object's fields, fetched as JSON. Values are
- * untrusted data: always inserted with textContent.
+ * untrusted data: always inserted with textContent; the image URL (checked by the
+ * server, ADR 0019) is set as a property, never as HTML.
  */
 import { icon } from "./icons.js";
 
@@ -19,6 +20,16 @@ export function objectId(href, listPath, origin) {
   if (url.origin !== origin || !url.pathname.startsWith(listPath) || !url.pathname.endsWith("/change/")) return "";
   const id = url.pathname.slice(listPath.length, -"/change/".length);
   return id && !id.includes("/") ? id : "";
+}
+
+/* The object's image; decorative (the title names the object), hidden if it fails. */
+function image(src) {
+  const img = element("img", "kora-peek__image");
+  img.alt = "";
+  img.decoding = "async";
+  img.addEventListener("error", () => img.remove());
+  img.src = src;
+  return img;
 }
 
 class PeekPanel {
@@ -77,8 +88,11 @@ class PeekPanel {
   render(result) {
     this.title.textContent = result.title;
     if (result.url) this.open.href = result.url;
+    const parts = [];
+    if (result.image) parts.push(image(result.image));
     if (!result.fields.length) {
-      this.body.replaceChildren(element("p", "kora-peek__status", this.t.empty));
+      parts.push(element("p", "kora-peek__status", this.t.empty));
+      this.body.replaceChildren(...parts);
       return;
     }
     const list = element("dl", "kora-peek__fields");
@@ -87,7 +101,7 @@ class PeekPanel {
       item.append(element("dt", "", field.label), element("dd", "", field.value));
       list.append(item);
     }
-    this.body.replaceChildren(list);
+    this.body.replaceChildren(...parts, list);
   }
 }
 

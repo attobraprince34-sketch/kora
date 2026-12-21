@@ -4,6 +4,9 @@ The fields are those the admin shows for this object (``get_fieldsets``), read
 with Django's own helpers (``lookup_field``, ``display_for_field``), so admin
 methods listed in ``readonly_fields`` are shown as on the change page. Values
 are plain text (tags stripped); fields whose name looks secret are left out.
+
+The object's image (ADR 0019) is shown above the fields when the form shows its
+image field, or when the admin gives an image with ``kora_image_url``.
 """
 
 from __future__ import annotations
@@ -26,6 +29,9 @@ from django.urls import NoReverseMatch, reverse
 from django.utils.html import strip_tags
 from django.utils.text import capfirst
 from django.utils.translation import gettext
+
+from kora.images import ADMIN_URL_HOOK, chosen_image_field, image_url
+from kora.introspection import get_profile
 
 if TYPE_CHECKING:
     from django.contrib.admin import AdminSite, ModelAdmin
@@ -56,6 +62,7 @@ class Peek:
     title: str
     fields: tuple[PeekField, ...]
     url: str
+    image: str | None = None
 
 
 def _text(field: models.Field[Any, Any] | None, attr: Any, value: Any, empty: str) -> str:  # noqa: ANN401 - Django's untyped lookups
@@ -100,4 +107,19 @@ def peek(request: HttpRequest, site: AdminSite, model_admin: ModelAdmin[Any], ob
     """Build the quick look at ``obj``; the caller has checked the view permission."""
     names = flatten_fieldsets(model_admin.get_fieldsets(request, obj))
     fields = [_field(name, obj, model_admin) for name in names[:MAX_FIELDS]]
-    return Peek(str(obj), tuple(field for field in fields if field), _change_url(site, obj))
+    return Peek(
+        str(obj),
+        tuple(field for field in fields if field),
+        _change_url(site, obj),
+        _image(model_admin, obj, names),
+    )
+
+
+def _image(model_admin: ModelAdmin[Any], obj: Model, names: list[str]) -> str | None:
+    """Return the object's image, unless the admin hides its field from the form."""
+    field = chosen_image_field(type(model_admin), get_profile(type(obj)).image_fields)
+    if field is None:
+        return None
+    if field not in names and not callable(getattr(model_admin, ADMIN_URL_HOOK, None)):
+        return None
+    return image_url(model_admin, obj, field)
