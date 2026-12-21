@@ -6,6 +6,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+Images: thumbnails, previews and the quick look (ADR 0019).
+
 ### Added
 
 - Image thumbnails: a change list whose model has an `ImageField` starts with a
@@ -23,6 +27,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Labels of fields made of several inputs (files, split date and time), a
+  `<legend>` on Django 5+, look like the other labels.
 - The quick look button is placed next to the object's name and named after it,
   also when another column (such as a thumbnail) links to the object first.
 
@@ -186,6 +192,7 @@ First release.
 - Dashboard donuts: in narrow cards the legend moves below the chart instead of
   cutting its labels.
 
-[Unreleased]: https://github.com/attobraprince34-sketch/kora/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/attobraprince34-sketch/kora/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/attobraprince34-sketch/kora/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/attobraprince34-sketch/kora/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/attobraprince34-sketch/kora/releases/tag/v0.1.0
