@@ -1,5 +1,12 @@
 # Kora
 
+[![PyPI](https://img.shields.io/pypi/v/django-kora)](https://pypi.org/project/django-kora/)
+[![Python versions](https://img.shields.io/pypi/pyversions/django-kora)](https://pypi.org/project/django-kora/)
+[![Django versions](https://img.shields.io/pypi/djversions/django-kora?label=django)](https://pypi.org/project/django-kora/)
+[![CI](https://github.com/attobraprince34-sketch/kora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/attobraprince34-sketch/kora/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-online-blue)](https://attobraprince34-sketch.github.io/kora/)
+[![License: MIT](https://img.shields.io/pypi/l/django-kora)](https://github.com/attobraprince34-sketch/kora/blob/main/LICENSE)
+
 **A modern, fast, zero-config Django admin.** Add one line to `INSTALLED_APPS`: your
 existing admin gets a new theme, a dashboard, a command palette, CSV and Excel exports
 and large-table performance fixes. You keep your `ModelAdmin` classes as they are.
