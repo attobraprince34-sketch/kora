@@ -117,6 +117,17 @@ class Brand(models.Model):
         return self.name
 
 
+class BrandPhoto(models.Model):
+    """A gallery edited inline on the brand: an image in an inline form."""
+
+    brand = models.ForeignKey(Brand, on_delete=models.CASCADE, related_name="photos")
+    image = models.ImageField(upload_to="photos/")
+    caption = models.CharField(max_length=100, blank=True)
+
+    def __str__(self) -> str:
+        return self.caption or self.image.name
+
+
 class Tag(models.Model):
     """No date field at all."""
 

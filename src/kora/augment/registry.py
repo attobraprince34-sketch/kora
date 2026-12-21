@@ -9,6 +9,7 @@ from kora.augment.features.csv_export import CsvExportFeature
 from kora.augment.features.date_range_filter import DateRangeFilterFeature
 from kora.augment.features.estimated_count import EstimatedCountFeature
 from kora.augment.features.fk_autocomplete import FkAutocompleteFeature
+from kora.augment.features.image_preview import ImagePreviewFeature
 from kora.augment.features.image_thumbnails import ImageThumbnailsFeature
 from kora.augment.features.inline_fk_autocomplete import InlineFkAutocompleteFeature
 from kora.augment.features.select_related import SelectRelatedFeature
@@ -57,6 +58,7 @@ def default_registry() -> FeatureRegistry:
             EstimatedCountFeature(),
             FkAutocompleteFeature(),
             InlineFkAutocompleteFeature(),
+            ImagePreviewFeature(),
             CsvExportFeature(),
             XlsxExportFeature(),
             DateRangeFilterFeature(),

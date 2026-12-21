@@ -11,6 +11,7 @@ import logging
 from typing import TYPE_CHECKING, Any, Final
 from urllib.parse import urlsplit
 
+from django.db.models.fields.files import FieldFile
 from django.utils.html import format_html
 
 if TYPE_CHECKING:
@@ -58,6 +59,22 @@ def is_safe_url(url: str) -> bool:
 def _stored_url(obj: Model, field_name: str) -> str | None:
     file = getattr(obj, field_name)
     return str(file.url) if file else None
+
+
+def file_url(file: object) -> str | None:
+    """Return the safe URL of a stored file (a ``FieldFile``), or ``None``.
+
+    ``None`` for anything else (an upload being validated, an empty value), for an
+    unsafe URL, and when the storage fails (logged).
+    """
+    if not isinstance(file, FieldFile) or not file:
+        return None
+    try:
+        url = str(file.url)
+    except Exception:
+        logger.exception("Kora could not read the URL of the file %r.", file.name)
+        return None
+    return url if is_safe_url(url) else None
 
 
 def image_url(model_admin: ModelAdmin[Any], obj: Model, field_name: str) -> str | None:

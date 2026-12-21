@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 from django.test import override_settings
 from django.utils import timezone
+from PIL import Image
 from tests.e2e.conftest import ENABLED, SKIP_REASON, login
 from tests.testapp.admin import CustomerAdmin
 from tests.testapp.models import Brand
@@ -324,3 +325,23 @@ def test_thumbnail_column_and_quick_look(admin_page: Page) -> None:
     expect(row.locator(".field-__str__ .kora-peek-button")).to_have_count(1)
     button.click()
     expect(admin_page.get_by_role("dialog")).to_be_visible()
+
+
+def test_image_preview_on_the_form(admin_page: Page) -> None:
+    admin_page.goto(admin_page.url + "testapp/brand/add/")
+    preview = admin_page.locator(".field-logo .kora-image-preview")
+    expect(preview).to_be_hidden()
+    png = io.BytesIO()
+    Image.new("RGB", (30, 20), "#2f5bea").save(png, "PNG")
+    logo = admin_page.locator("input[name=logo]")
+    logo.set_input_files({"name": "acme.png", "mimeType": "image/png", "buffer": png.getvalue()})
+    expect(preview).to_be_visible()
+    expect(preview).to_have_attribute("src", re.compile(r"^blob:"))
+    # Not an image: no preview, and Django's validation still answers on save.
+    logo.set_input_files({"name": "notes.txt", "mimeType": "text/plain", "buffer": b"hello"})
+    expect(preview).to_be_hidden()
+    # A row added to the inline later is previewed too (event delegation).
+    admin_page.locator(".add-row a").click()
+    row = admin_page.locator("input[name=photos-1-image]")
+    row.set_input_files({"name": "shop.png", "mimeType": "image/png", "buffer": png.getvalue()})
+    expect(admin_page.locator(".field-image .kora-image-preview").nth(1)).to_be_visible()

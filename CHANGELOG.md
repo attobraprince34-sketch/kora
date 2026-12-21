@@ -13,6 +13,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   is Django's default; exports write the image's path. Choose the field with
   `ModelAdmin.kora_image_field` (`None` for no thumbnail), give a lighter image
   with `kora_image_url(obj)`. Feature `image_thumbnails`, system check `kora.E005`.
+- Image previews on change forms: every `ImageField`, in the form and in its
+  inlines, shows the stored image above Django's file input, and the newly
+  chosen image before saving. Widgets set by `formfield_overrides` are kept.
+  Feature `image_preview`.
 - The demo's products have images, drawn by `seed_demo`.
 
 ### Fixed

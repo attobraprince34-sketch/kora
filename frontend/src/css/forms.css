@@ -61,3 +61,29 @@ body.kora .inline-group .tabular td,
 body.kora .inline-group .tabular th {
   padding: var(--kora-space-2) var(--kora-space-3);
 }
+
+/* Image fields (ADR 0019): the stored image, or the one just chosen, above Django's input */
+body.kora .kora-image-input {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kora-space-2);
+}
+
+body.kora .kora-image-preview {
+  display: block;
+  max-width: min(240px, 100%);
+  max-height: 160px;
+  border: 1px solid var(--kora-border);
+  border-radius: 12px;
+  background: var(--kora-surface-2);
+  object-fit: contain;
+}
+
+body.kora .kora-image-preview[hidden] {
+  display: none;
+}
+
+body.kora .kora-image-input.is-cleared .kora-image-preview {
+  opacity: 0.35;
+}

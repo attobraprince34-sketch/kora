@@ -4,6 +4,7 @@ from django.http import HttpRequest
 
 from tests.testapp.models import (
     Brand,
+    BrandPhoto,
     Category,
     Customer,
     Order,
@@ -19,9 +20,16 @@ class CategoryAdmin(admin.ModelAdmin):
     search_fields = ("name",)
 
 
+class BrandPhotoInline(admin.TabularInline):
+    model = BrandPhoto
+    extra = 1
+
+
 @admin.register(Brand)
 class BrandAdmin(admin.ModelAdmin):
-    """Default columns: Kora adds a thumbnail of ``logo``."""
+    """Default columns: Kora adds a thumbnail of ``logo``; images previewed on the form."""
+
+    inlines = (BrandPhotoInline,)
 
 
 @admin.register(Customer)

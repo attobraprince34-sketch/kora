@@ -43,11 +43,35 @@ def _eligible(inline_class: type) -> bool:
     model: type[Model] | None = getattr(inline_class, "model", None)
     return (
         model is not None
-        and not inline_class.__dict__.get(KORA_INTERNAL, False)
+        and not issubclass(inline_class, FkAutocompleteMixin)
         and getattr(inline_class, "kora_enabled", True) is not False
         and not admin_disabled_features(inline_class) & FEATURE_KEYS
         and not is_customised(inline_class, "formfield_for_foreignkey")
         and bool(get_profile(model).foreign_keys)
+    )
+
+
+def kora_inline_subclass(mixin: type, inline_class: InlineClass) -> InlineClass:
+    """Return ``Kora<Inline>(mixin, inline_class)``.
+
+    ``inline_class`` may already be Kora's (another feature wrapped it): the result
+    keeps the developer's class as ``kora_original_class`` and its name.
+    """
+    original = getattr(inline_class, "kora_original_class", inline_class)
+    return cast(
+        "InlineClass",
+        types.new_class(
+            f"Kora{original.__name__}",
+            (mixin, inline_class),
+            exec_body=lambda ns: ns.update(
+                {
+                    "__module__": original.__module__,
+                    "__qualname__": f"Kora{original.__qualname__}",
+                    KORA_INTERNAL: True,
+                    "kora_original_class": original,
+                }
+            ),
+        ),
     )
 
 
@@ -59,21 +83,7 @@ def augmented_inline(inline_class: InlineClass) -> InlineClass:
     result = inline_class
     try:
         if _eligible(inline_class):
-            result = cast(
-                "InlineClass",
-                types.new_class(
-                    f"Kora{inline_class.__name__}",
-                    (FkAutocompleteMixin, inline_class),
-                    exec_body=lambda ns: ns.update(
-                        {
-                            "__module__": inline_class.__module__,
-                            "__qualname__": f"Kora{inline_class.__qualname__}",
-                            KORA_INTERNAL: True,
-                            "kora_original_class": inline_class,
-                        }
-                    ),
-                ),
-            )
+            result = kora_inline_subclass(FkAutocompleteMixin, inline_class)
     except Exception:
         logger.exception("Kora could not augment the inline %s.", inline_class.__qualname__)
     _SUBCLASSES[inline_class] = result
