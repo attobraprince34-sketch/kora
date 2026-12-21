@@ -70,6 +70,9 @@ object's fields, without leaving the list; **Open** goes to its change page.
   text. At most 40 fields, 10 values per many-to-many field.
 * Fields whose name looks secret (`password`, `token`, `api_key`, `secret`…, as
   in Django's error reports) are left out.
+* The object's image comes first: its first `ImageField` (or `kora_image_field`,
+  see [Configuration](configuration.md#per-admin-attributes)), only if the form
+  shows that field, or the URL given by `kora_image_url`.
 * The object comes from the admin's `get_object()`, so from
   `get_queryset(request)`, and needs `has_view_permission(request, obj)`.
 
