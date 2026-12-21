@@ -108,6 +108,7 @@ def test_registry_rejects_duplicated_keys() -> None:
 def test_default_registry_order() -> None:
     assert default_registry().keys == (
         "smart_list_display",
+        "image_thumbnails",
         "select_related",
         "estimated_count",
         "fk_autocomplete",
@@ -123,6 +124,7 @@ def test_enabled_for_respects_settings_and_admin() -> None:
     settings = KoraSettings(disabled_features=frozenset({"select_related", "fk_autocomplete"}))
     assert [f.key for f in registry.enabled_for(_ctx(Plain, settings))] == [
         "smart_list_display",
+        "image_thumbnails",
         "estimated_count",
         "inline_fk_autocomplete",
         "csv_export",
@@ -134,6 +136,7 @@ def test_enabled_for_respects_settings_and_admin() -> None:
         kora_disabled_features = ("smart_list_display", "estimated_count")
 
     assert [f.key for f in registry.enabled_for(_ctx(OptOut))] == [
+        "image_thumbnails",
         "select_related",
         "fk_autocomplete",
         "inline_fk_autocomplete",
@@ -142,6 +145,7 @@ def test_enabled_for_respects_settings_and_admin() -> None:
         "date_range_filter",
     ]
     assert [f.key for f in registry.enabled_for(_ctx(OptOut, settings))] == [
+        "image_thumbnails",
         "inline_fk_autocomplete",
         "csv_export",
         "xlsx_export",

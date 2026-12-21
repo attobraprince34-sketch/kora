@@ -12,6 +12,7 @@ from django.test import override_settings
 from django.utils import timezone
 from tests.e2e.conftest import ENABLED, SKIP_REASON, login
 from tests.testapp.admin import CustomerAdmin
+from tests.testapp.models import Brand
 
 from kora.filters import DateRangeListFilter
 
@@ -304,3 +305,22 @@ def test_excel_export(admin_page: Page) -> None:
     assert '<t xml:space="preserve">Customer</t>' in sheet
     assert sheet.count("Tester</t>") == 2  # Ada, Adaline
     assert 't="b"' in sheet  # "Is vip" stays a boolean
+
+
+# The live server serves static files only: point the image at one of Kora's.
+@override_settings(MEDIA_URL="/static/kora/")
+def test_thumbnail_column_and_quick_look(admin_page: Page) -> None:
+    Brand.objects.create(name="Acme", logo="icons.svg")
+    admin_page.goto(admin_page.url + "testapp/brand/")
+    row = admin_page.locator("#result_list tbody tr").first
+    thumbnail = row.locator("img.kora-thumb")
+    expect(thumbnail).to_have_attribute("src", "/static/kora/icons.svg")
+    box = thumbnail.bounding_box()
+    assert box is not None
+    assert (box["width"], box["height"]) == pytest.approx((40, 40), abs=0.5)  # sub-pixel layout
+    # The eye button names the object and sits next to its name, not under the image.
+    button = row.get_by_role("button", name="Quick look at Acme")
+    expect(button).to_have_count(1)
+    expect(row.locator(".field-__str__ .kora-peek-button")).to_have_count(1)
+    button.click()
+    expect(admin_page.get_by_role("dialog")).to_be_visible()

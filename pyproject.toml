@@ -49,6 +49,7 @@ test = [
     "pytest>=8.3",
     "pytest-django>=4.9",
     "pytest-cov>=6.0",
+    "Pillow>=11.0",  # ImageField in the test app and the demo; never a Kora dependency
 ]
 postgres = ["psycopg[binary]>=3.2"]
 e2e = ["playwright>=1.49"]

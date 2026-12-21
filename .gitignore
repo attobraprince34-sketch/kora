@@ -16,3 +16,4 @@ node_modules/
 site/
 *.sqlite3
 .env
+example_project/media/

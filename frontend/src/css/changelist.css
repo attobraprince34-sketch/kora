@@ -85,6 +85,30 @@ body.kora #result_list tbody tr.selected th {
   background: var(--kora-accent-soft);
 }
 
+/* Image thumbnails (ADR 0019): a fixed box, so rows do not move while images load */
+body.kora #result_list .column-kora_thumbnail,
+body.kora #result_list .field-kora_thumbnail {
+  width: 40px;
+  padding-right: 0;
+}
+
+body.kora #result_list .field-kora_thumbnail a:has(> .kora-thumb) {
+  display: block;
+  width: 40px;
+  line-height: 0;
+}
+
+body.kora .kora-thumb {
+  display: block;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--kora-border);
+  border-radius: 8px;
+  background: var(--kora-surface-2);
+  object-fit: cover;
+}
+
 /* Filters panel */
 body.kora #changelist-filter {
   position: sticky;

@@ -12,13 +12,17 @@ import random
 from dataclasses import dataclass, field
 from datetime import timedelta
 from decimal import Decimal
+from io import BytesIO
 from typing import TYPE_CHECKING, Any
 
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand, CommandError
 from django.core.management.color import no_style
 from django.db import connection, transaction
 from django.utils import timezone
 from django.utils.text import slugify
+from PIL import Image, ImageDraw, ImageFont
 
 from shop.models import Category, Customer, Order, OrderLine, Product
 
@@ -172,6 +176,24 @@ NOUNS = [
     "Speaker",
     "Watch",
 ]
+CATEGORY_COLOURS = (
+    "#2f5bea",
+    "#0f766e",
+    "#b45309",
+    "#15803d",
+    "#be123c",
+    "#7c3aed",
+    "#0369a1",
+    "#a16207",
+    "#4d7c0f",
+    "#c2410c",
+    "#9d174d",
+    "#334155",
+)
+"""One flat colour per category, in the order of ``CATEGORIES``."""
+IMAGE_SIZE = 160
+NO_IMAGE_EVERY = 20
+"""One product in 20 has no image, to show the empty cell."""
 ORDER_STATUSES = (("pending", 8), ("paid", 32), ("shipped", 52), ("cancelled", 8))
 PRODUCT_STATUSES = (("published", 80), ("draft", 12), ("archived", 8))
 
@@ -212,7 +234,8 @@ class Command(BaseCommand):
             if options["reset"]:
                 self._reset()
             categories = self._categories()
-            products = self._products(rng, categories, options["products"], now)
+            images = _draw_images(categories)
+            products = self._products(rng, categories, images, options["products"], now)
             customers = self._customers(rng, options["customers"], now)
             self._orders(rng, customers, products, options["orders"], now)
             self._reset_sequences()
@@ -233,17 +256,25 @@ class Command(BaseCommand):
 
     @staticmethod
     def _products(
-        rng: random.Random, categories: list[Category], count: int, now: datetime
+        rng: random.Random,
+        categories: list[Category],
+        images: dict[tuple[int, str], str],
+        count: int,
+        now: datetime,
     ) -> list[tuple[int, Decimal]]:
         rows = []
         for pk in range(1, count + 1):
             price = Decimal(rng.randint(199, 49_900)) / 100
+            # Same draws, in the same order, as before images: the data set is unchanged.
+            adjective, noun = rng.choice(ADJECTIVES), rng.choice(NOUNS)
+            category = rng.choice(categories)
             rows.append(
                 Product(
                     pk=pk,
-                    name=f"{rng.choice(ADJECTIVES)} {rng.choice(NOUNS)} {pk}",
+                    name=f"{adjective} {noun} {pk}",
                     sku=f"SKU-{pk:06d}",
-                    category=rng.choice(categories),
+                    category=category,
+                    image="" if pk % NO_IMAGE_EVERY == 0 else images[category.pk, noun],
                     price=price,
                     stock=rng.randint(0, 500),
                     status=_weighted(rng, PRODUCT_STATUSES),
@@ -312,6 +343,23 @@ class Command(BaseCommand):
         with connection.cursor() as cursor:
             for statement in connection.ops.sequence_reset_sql(no_style(), models):
                 cursor.execute(statement)
+
+
+def _draw_images(categories: list[Category]) -> dict[tuple[int, str], str]:
+    """Write one flat PNG per category and noun (its initial), and return their names."""
+    font = ImageFont.load_default(size=IMAGE_SIZE // 2)
+    names = {}
+    for category, colour in zip(categories, CATEGORY_COLOURS, strict=True):
+        for noun in NOUNS:
+            image = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), colour)
+            centre = IMAGE_SIZE / 2
+            ImageDraw.Draw(image).text((centre, centre), noun[0], "#ffffff", font, anchor="mm")
+            buffer = BytesIO()
+            image.save(buffer, "PNG", optimize=True)
+            name = f"products/{category.slug}-{noun.lower()}.png"
+            default_storage.delete(name)
+            names[category.pk, noun] = default_storage.save(name, ContentFile(buffer.getvalue()))
+    return names
 
 
 def _weighted(rng: random.Random, choices: tuple[tuple[str, int], ...]) -> str:

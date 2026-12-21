@@ -6,6 +6,20 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Image thumbnails: a change list whose model has an `ImageField` starts with a
+  40 × 40 thumbnail, linked to the object like its name. Only when `list_display`
+  is Django's default; exports write the image's path. Choose the field with
+  `ModelAdmin.kora_image_field` (`None` for no thumbnail), give a lighter image
+  with `kora_image_url(obj)`. Feature `image_thumbnails`, system check `kora.E005`.
+- The demo's products have images, drawn by `seed_demo`.
+
+### Fixed
+
+- The quick look button is placed next to the object's name and named after it,
+  also when another column (such as a thumbnail) links to the object first.
+
 ## [0.2.0] - 2026-12-21
 
 First release on PyPI.

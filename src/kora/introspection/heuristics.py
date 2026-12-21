@@ -129,6 +129,11 @@ def foreign_keys(fields: Iterable[Field]) -> tuple[ForeignKeyInfo, ...]:
     return tuple(found)
 
 
+def image_fields(fields: Iterable[Field]) -> tuple[str, ...]:
+    """``ImageField`` columns, in declaration order (the first is shown by default)."""
+    return tuple(f.name for f in fields if _is_plain(f) and isinstance(f, models.ImageField))
+
+
 def is_sensitive(field: Field) -> bool:
     """Whether the field name suggests a secret (password, token…)."""
     name = field.name.lower()

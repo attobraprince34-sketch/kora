@@ -15,7 +15,8 @@ from django.core import checks
 from kora import compat
 from kora.augment.registry import default_registry
 from kora.conf import get_setting_issues, get_settings
-from kora.introspection.heuristics import date_override, numeric_fields
+from kora.images import ADMIN_FIELD
+from kora.introspection.heuristics import date_override, image_fields, numeric_fields
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -87,6 +88,7 @@ def model_admin_messages(
     messages: list[checks.CheckMessage] = []
     for model, model_admin in registry.items():
         messages += _date_field_messages(model, type(model_admin))
+        messages += _image_field_messages(model, type(model_admin))
         messages += _disabled_features_messages(type(model_admin))
         messages += _kpi_sum_messages(model, type(model_admin))
         messages += _dashboard_messages(type(model_admin))
@@ -105,6 +107,21 @@ def _date_field_messages(model: type[Model], admin_class: type) -> list[checks.C
             "Kora falls back to automatic detection.",
             obj=admin_class,
             id="kora.E002",
+        )
+    ]
+
+
+def _image_field_messages(model: type[Model], admin_class: type) -> list[checks.CheckMessage]:
+    name = getattr(admin_class, ADMIN_FIELD, None)
+    if name is None or name in image_fields(model._meta.concrete_fields):
+        return []
+    return [
+        checks.Error(
+            f"{ADMIN_FIELD} = {name!r} is not an ImageField of {model._meta.label}; "
+            "Kora shows its first ImageField instead.",
+            hint="Name an ImageField of the model, or set None to show no image.",
+            obj=admin_class,
+            id="kora.E005",
         )
     ]
 

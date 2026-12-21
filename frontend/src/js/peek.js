@@ -100,7 +100,9 @@ export function initPeek() {
   let panel = null;
   const listPath = window.location.pathname;
   for (const tr of table.tBodies[0].rows) {
-    const link = [...tr.querySelectorAll("a[href]")].find((a) => objectId(a.href, listPath, window.location.origin));
+    const links = [...tr.querySelectorAll("a[href]")].filter((a) => objectId(a.href, listPath, window.location.origin));
+    // The link that names the object: a thumbnail (ADR 0019) also links to it, without text.
+    const link = links.find((a) => a.textContent.trim()) ?? links[0];
     if (!link) continue;
     const id = objectId(link.href, listPath, window.location.origin);
     const name = link.textContent.trim();

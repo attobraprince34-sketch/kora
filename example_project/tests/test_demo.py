@@ -9,6 +9,7 @@ import os
 import zipfile
 from io import BytesIO, StringIO
 from pathlib import Path
+from typing import Any
 
 import pytest
 from django.contrib.auth.models import User
@@ -40,6 +41,12 @@ def _fingerprint() -> str:
 def admin_client(client: Client) -> Client:
     client.force_login(User.objects.create_superuser("admin", "admin@example.com", "admin"))
     return client
+
+
+@pytest.fixture(autouse=True)
+def _media(settings: Any, tmp_path: Path) -> None:
+    """The seed draws product images: keep them out of the project folder."""
+    settings.MEDIA_ROOT = tmp_path / "media"
 
 
 @pytest.fixture
@@ -124,6 +131,17 @@ def test_palette_search_and_exports(admin_client: Client) -> None:
         sheet = workbook.read("xl/worksheets/sheet1.xml").decode()
     response.close()
     assert sheet.count("<row ") == 6
+
+
+@pytest.mark.usefixtures("seeded")
+def test_products_show_their_image(admin_client: Client, settings: Any) -> None:
+    product = Product.objects.order_by("pk").first()
+    assert product is not None
+    assert product.image.name.startswith("products/")
+    assert (Path(settings.MEDIA_ROOT) / product.image.name).read_bytes()[:4] == b"\x89PNG"
+    assert Product.objects.filter(image="").count() == 700 // 20
+    html = admin_client.get("/admin/shop/product/").content.decode()
+    assert f'class="kora-thumb" src="/media/{product.image.name}"' in html
 
 
 @pytest.mark.usefixtures("seeded")

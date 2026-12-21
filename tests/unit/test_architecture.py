@@ -18,6 +18,7 @@ LAYERS: dict[str, int] = {
     "xlsx": 0,
     "design": 1,
     "icons": 1,
+    "images": 1,
     "introspection": 1,
     "db": 1,
     "filters": 2,

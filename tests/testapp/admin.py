@@ -3,6 +3,7 @@ from django.db.models import QuerySet
 from django.http import HttpRequest
 
 from tests.testapp.models import (
+    Brand,
     Category,
     Customer,
     Order,
@@ -16,6 +17,11 @@ from tests.testapp.models import (
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     search_fields = ("name",)
+
+
+@admin.register(Brand)
+class BrandAdmin(admin.ModelAdmin):
+    """Default columns: Kora adds a thumbnail of ``logo``."""
 
 
 @admin.register(Customer)

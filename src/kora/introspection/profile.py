@@ -28,6 +28,7 @@ class ModelProfile:
     numeric_fields: tuple[str, ...] = ()
     foreign_keys: tuple[ForeignKeyInfo, ...] = ()
     searchable_fields: tuple[str, ...] = ()
+    image_fields: tuple[str, ...] = ()
 
     @property
     def label(self) -> str:
@@ -51,6 +52,7 @@ def build_profile(model: type[Model], date_field: str | None = None) -> ModelPro
         numeric_fields=heuristics.numeric_fields(fields),
         foreign_keys=heuristics.foreign_keys(fields),
         searchable_fields=heuristics.searchable_fields(fields),
+        image_fields=heuristics.image_fields(fields),
     )
 
 

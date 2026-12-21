@@ -53,6 +53,7 @@ class Product(models.Model):
     stock = models.PositiveIntegerField(default=0)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     released_on = models.DateField(null=True, blank=True)
+    image = models.ImageField(upload_to="products/", blank=True)
 
     def __str__(self) -> str:
         return self.name

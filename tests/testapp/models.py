@@ -106,6 +106,17 @@ class Shipment(models.Model):
         return f"Shipment #{self.pk}"
 
 
+class Brand(models.Model):
+    """Two image fields: Kora shows the first one by default."""
+
+    name = models.CharField(max_length=100)
+    logo = models.ImageField(upload_to="brands/", blank=True)
+    banner = models.ImageField(upload_to="banners/", blank=True)
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class Tag(models.Model):
     """No date field at all."""
 

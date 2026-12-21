@@ -29,6 +29,7 @@ from django.utils.translation import gettext, gettext_lazy
 
 from kora import compat
 from kora.augment.base import AugmentContext, Feature, is_customised
+from kora.augment.features.image_thumbnails import image_field_of_column
 from kora.introspection.relations import select_related_paths
 
 if TYPE_CHECKING:
@@ -105,8 +106,15 @@ def typed_cell(model_admin: ModelAdmin[Any], obj: Model, name: Column) -> Typed:
 
 
 def export_columns(model_admin: ModelAdmin[Any], request: HttpRequest) -> list[Column]:
-    """Return the change list's columns, without the action checkbox."""
-    return [n for n in model_admin.get_list_display(request) if n != _CHECKBOX]
+    """Return the change list's columns, without the action checkbox.
+
+    Kora's thumbnail column is exported as its image field: the file's path.
+    """
+    return [
+        image_field_of_column(model_admin, name) or name
+        for name in model_admin.get_list_display(request)
+        if name != _CHECKBOX
+    ]
 
 
 def headers(
