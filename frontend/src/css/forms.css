@@ -12,7 +12,10 @@ body.kora fieldset .form-row:last-child {
   border-bottom: 0;
 }
 
-body.kora .aligned label {
+/* Fields made of several inputs (files, split date and time) are fieldsets whose
+   label is a <legend> on Django 5+: styled like the other labels. */
+body.kora .aligned label,
+body.kora .aligned fieldset > legend {
   color: var(--kora-text);
   font-weight: 500;
 }
