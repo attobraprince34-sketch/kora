@@ -41,7 +41,7 @@ KORA = {
 | `estimated_count_threshold` | `int ≥ 0` | `100000` | Above this many rows, unfiltered change lists use an estimated count. |
 | `fk_autocomplete_threshold` | `int ≥ 0` | `500` | Above this many related rows, a foreign key is rendered as an autocomplete. |
 | `dashboard_cache_ttl` | `int ≥ 0` | `300` | Cache duration of dashboard aggregations, in seconds. `0` disables the cache. |
-| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `select_related`, `estimated_count`, `fk_autocomplete`, `inline_fk_autocomplete`, `csv_export`, `xlsx_export`, `date_range_filter`. Disabling `fk_autocomplete` disables it in inlines too. |
+| `disabled_features` | list of `str` | `[]` | Feature keys disabled for every model: `smart_list_display`, `image_thumbnails`, `select_related`, `estimated_count`, `fk_autocomplete`, `inline_fk_autocomplete`, `csv_export`, `xlsx_export`, `date_range_filter`. Disabling `fk_autocomplete` disables it in inlines too. |
 
 Settings are read once and cached. Invalid values never raise at runtime: the
 default value is used and a system check reports the problem.
@@ -59,7 +59,17 @@ class OrderAdmin(admin.ModelAdmin):
     kora_dashboard = True  # force inclusion (False: exclusion)
     kora_disabled_features = ["smart_list_display"]
     kora_icon = "truck"  # sidebar icon (a Lucide name shipped in icons.svg)
+    kora_image_field = "photo"  # image shown as a thumbnail (None: no thumbnail)
+
+    def kora_image_url(self, obj):  # optional: a lighter image than the stored file
+        return obj.photo_thumbnail.url if obj.photo_thumbnail else None
 ```
+
+Without `kora_image_field`, Kora shows the model's first `ImageField`. It never
+resizes images: a list shows the stored files at 40 × 40 pixels, loaded lazily. When
+the project already has smaller versions (easy-thumbnails, sorl-thumbnail, a CDN
+resizer), return their URL from `kora_image_url`; only relative and `http(s)` URLs
+are used.
 
 Without `kora_icon`, Kora guesses an icon from the model's name (`Order` gets a
 shopping cart, `Customer` a person…). An unknown name is ignored with a warning in
@@ -78,6 +88,7 @@ the `kora` logger.
 | `kora.E002` | Error | A `ModelAdmin.kora_date_field` does not name a `DateField`/`DateTimeField` of its model (automatic detection is used). |
 | `kora.E003` | Error | A `ModelAdmin.kora_kpi_sum` is not a list of numeric fields of its model (invalid names are ignored). |
 | `kora.E004` | Error | A `ModelAdmin.kora_dashboard` is not `True`, `False` or `None` (ignored). |
+| `kora.E005` | Error | A `ModelAdmin.kora_image_field` does not name an `ImageField` of its model (the first `ImageField` is shown). |
 
 Silence a check with Django's `SILENCED_SYSTEM_CHECKS`, e.g. `["kora.W003"]`.
 
